@@ -1,0 +1,1155 @@
+{
+  "id": "44b0930e-b871-1deb-cbc5-1d5394654ceb::44b0930e-b871-1deb-24bd-266773972f6f",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "44b0930e-b871-1deb-cbc5-1d5394654ceb",
+    "encounter_id": "44b0930e-b871-1deb-24bd-266773972f6f",
+    "encounter_reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f",
+    "date": "2026-03-25T15:00:00-04:00",
+    "status": "finished",
+    "visit_type": "Follow-up encounter (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 2,
+      "Observation": 13,
+      "Procedure": 2,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 3
+    },
+    "visit_title": "Postpartum hidradenitis suppurativa flare — breastfeeding medication safety visit"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "44b0930e-b871-1deb-cbc5-1d5394654ceb",
+      "name": [
+        {
+          "use": "official",
+          "family": "Holt",
+          "given": [
+            "Brianna"
+          ],
+          "prefix": [
+            "Mrs."
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1998-10-14",
+      "address": [
+        {
+          "city": "Columbus",
+          "state": "OH",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "M",
+            "display": "Married"
+          }
+        ],
+        "text": "Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 5,
+        "Encounter": 14,
+        "Observation": 26,
+        "Procedure": 8,
+        "DiagnosticReport": 6,
+        "MedicationRequest": 5,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Postpartum state (finding)",
+        "Normal pregnancy (finding)"
+      ],
+      "medication_labels": [
+        "Clindamycin phosphate 1% Topical Gel",
+        "Doxycycline Hyclate 100 MG Oral Capsule",
+        "Cephalexin 500 MG Oral Capsule",
+        "Prenatal vitamins"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "44b0930e-b871-1deb-24bd-266773972f6f",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "44b0930e-b871-1deb-24bd-266773972f6f"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up encounter (procedure)"
+            }
+          ],
+          "text": "Follow-up encounter (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb",
+        "display": "Mrs. Brianna Holt"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-03-25T15:00:00-04:00",
+            "end": "2026-03-25T15:30:00-04:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999997239",
+            "display": "Dr. Alana Cortez"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-03-25T15:00:00-04:00",
+        "end": "2026-03-25T15:30:00-04:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|af2299b8-2da8-20de-78e9-9556e0552c1f",
+            "display": "COLUMBUS FAMILY DERMATOLOGY"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|723e80ad-be5c-1fed-1939-ed7ef0c6aedb",
+        "display": "COLUMBUS FAMILY DERMATOLOGY"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "44b0930e-b871-1deb-f1c2-0194cb7b738a",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "onsetDateTime": "2020-08-01",
+          "recordedDate": "2026-03-25T15:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            },
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "40983000",
+                  "display": "Structure of skin of trunk (body structure)"
+                }
+              ],
+              "text": "Structure of skin of trunk (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage I-II, previously well-controlled on topical clindamycin and intermittent doxycycline (held during pregnancy); postpartum flare of bilateral inframammary and axillary folds, 8 weeks postpartum, exclusively breastfeeding."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "44b0930e-b871-1deb-14cc-c956c873ca4c",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "118185001",
+                "display": "Postpartum state (finding)"
+              }
+            ],
+            "text": "Postpartum state (finding)"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "onsetDateTime": "2026-01-28",
+          "recordedDate": "2026-03-25T15:00:00-04:00"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-4ee7-494639f16765",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 37.1,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-b6b3-04186b0007d0",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 16,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-9ef4-08df5347f250",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 84,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-b5b9-153982bf2f67",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 98,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-e411-260ad7aaf5a7",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 76,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 118,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-ae5c-104c20d2a7d6",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 71.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-8ef5-e5ebe78d5434",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 160.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-4c2c-5a8cd0144073",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 27.7,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-d1a4-9b51a1b08bdc",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 5,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-ae95-3a8f69d5b295",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "266919005",
+                "display": "Never smoked tobacco (finding)"
+              }
+            ],
+            "text": "Never smoked tobacco (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-bb72-209dcc0b3001",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 16.8,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-2c82-8348aaeee55a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 26,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "44b0930e-b871-1deb-5ac9-d5f80cf19378",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "55758-7",
+                "display": "Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]"
+              }
+            ],
+            "text": "PHQ-2 postpartum depression screen"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "valueQuantity": {
+            "value": 1,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "44b0930e-b871-1deb-fadd-2642d0d25358",
+          "status": "completed",
+          "code": {
+            "text": "Extended counseling on lactation-compatible HS medication options and friction/moisture reduction strategies"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "performedDateTime": "2026-03-25T15:00:00-04:00"
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "44b0930e-b871-1deb-bde8-584cb4f5662e",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "171207006",
+                "display": "Depression screening (procedure)"
+              }
+            ],
+            "text": "PHQ-2 postpartum depression screening administered"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "performedDateTime": "2026-03-25T15:00:00-04:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "44b0930e-b871-1deb-c0f2-7258f4181d56",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "effectiveDateTime": "2026-03-25T15:00:00-04:00",
+          "issued": "2026-03-25T15:00:00.156-04:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|224aacf3-d3a4-6472-dd77-ac820a2d138c",
+              "display": "RIVERBEND CLINICAL LABORATORY"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:44b0930e-b871-1deb-bb72-209dcc0b3001",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:44b0930e-b871-1deb-2c82-8348aaeee55a",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "44b0930e-b871-1deb-4ba2-4a8470ab2138",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1000048",
+                "display": "Clindamycin phosphate 1% Topical Gel"
+              }
+            ],
+            "text": "Clindamycin phosphate 1% Topical Gel"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "authoredOn": "2026-03-25T15:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996748",
+            "display": "Dr. Alana Cortez"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Apply to affected inframammary and axillary skin twice daily; minimal systemic absorption, compatible with breastfeeding"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "44b0930e-b871-1deb-4f93-6113dec0e366",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "308191",
+                "display": "Cephalexin 500 MG Oral Capsule"
+              }
+            ],
+            "text": "Cephalexin 500 MG Oral Capsule"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "authoredOn": "2026-03-25T15:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996748",
+            "display": "Dr. Alana Cortez"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 500 mg by mouth three times daily for 10 days if topical therapy insufficient after 1 week; well-established as compatible with breastfeeding"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "44b0930e-b871-1deb-88e2-17a83a33802c",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "197806",
+                "display": "Ibuprofen 400 MG Oral Tablet"
+              }
+            ],
+            "text": "Ibuprofen 400 MG Oral Tablet"
+          },
+          "subject": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-cbc5-1d5394654ceb"
+          },
+          "encounter": {
+            "reference": "urn:uuid:44b0930e-b871-1deb-24bd-266773972f6f"
+          },
+          "authoredOn": "2026-03-25T15:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996748",
+            "display": "Dr. Alana Cortez"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 400 mg by mouth every 6-8 hours as needed for pain; preferred analgesic in lactation due to minimal transfer into breast milk"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "PT: Sorry, just one second, she finally fell asleep and I don't want to jostle her.\nDR: Take all the time you need. There's no rush at all today.\nPT: Okay, we're okay. Thank you. She's perfect, and I'm running on maybe four broken hours of sleep a night, so if I space out mid-sentence, that's why.\nDR: Congratulations again. How many weeks is she now?\nPT: Eight weeks tomorrow.\nDR: That milestone snuck up fast. What's brought you in today, no rush, take it in whatever order makes sense.\nPT: My HS is back, and honestly worse than before I got pregnant. Both sides under my breasts and my armpits are just angry. Sore lumps, a couple are starting to drain.\nDR: I'm sorry, that's a lot to carry on top of a newborn. When did you first notice it coming back?\nPT: Maybe three weeks ago. It was so calm the whole pregnancy, I actually thought maybe it was gone for good, which I know now was wishful thinking.\nDR: Pregnancy hormones do suppress HS for a lot of people, and then postpartum, especially with breastfeeding, hormones shift again and flares are really common. The friction and moisture from nursing and pumping doesn't help the inframammary area specifically, either.\nPT: That makes sense, actually, because it's worst exactly where the nursing bra sits.\nDR: That tracks perfectly with what we see. Are you breastfeeding exclusively right now?\nPT: Yes, exclusively, and that's actually my big worry coming in today: whatever you give me, does it end up in my milk? I don't want to mess anything up for her.\nDR: That is such a good and common question, and I want to walk through it carefully so you feel confident, not just told \"it's fine.\"\nPT: Please, yes. I've been half-scared to even take Tylenol.\nDR: Let's start simple. For pain, ibuprofen is actually the preferred option while breastfeeding, even more so than acetaminophen in some respects, because very little of it transfers into milk. So that's a safe go-to.\nPT: Oh, good, I've actually been avoiding that one specifically because I saw something scary online.\nDR: A lot of scary things online aren't well sourced, unfortunately. For the actual HS treatment, I want to start with topical clindamycin gel. That stays mostly on the skin, minimal absorption into your bloodstream, and essentially negligible in breast milk. That's my first choice for you.\nPT: Okay, that feels manageable.\nDR: If that alone isn't enough within about a week, the next safe option is an oral antibiotic called cephalexin, which is very well studied in breastfeeding. It's actually one of the most commonly used antibiotics in nursing mothers, considered quite safe.\nPT: What about the doxycycline I used before I got pregnant? Can I go back to that?\nDR: Good memory that you were on it before. Doxycycline is a bit more nuanced. It's absolutely contraindicated during pregnancy because of effects on fetal bone and teeth, but breastfeeding is actually different from pregnancy exposure. Current data suggests short courses are probably compatible, since doxycycline binds calcium in breast milk and very little active drug likely reaches the baby, but a lot of clinicians, myself included, still prefer to reach for cephalexin or the topical option first while nursing, just because we have more reassuring long-term safety data with those.\nPT: So it's not off the table, just not your first choice.\nDR: Exactly right, that's a good way to put it. If we get to a point where those other options aren't cutting it, we can revisit doxycycline with you and make an informed decision together, but I don't think we need to go there today.\nPT: Okay, I feel a lot better having an actual explanation instead of just \"ask your doctor.\"\nDR: You deserve the actual explanation, not just a blanket answer. Let's look at the areas now, can I take a look?\nPT: Yeah, go ahead.\nDR: Okay... several tender inflamed nodules under both breasts, a couple starting to drain a small amount, and some in both armpits, though those look milder. Nothing looks like it needs draining today, this looks manageable with topical treatment plus the backup antibiotic plan.\nPT: That's a relief, I was worried you'd say I need a procedure with a newborn at home.\nDR: Not today, no. A few practical things that can help a lot alongside medication: a well-fitted, breathable nursing bra without underwire digging into the inframammary fold, changing out of damp nursing pads promptly, and pat-drying rather than rubbing that area after showers or leaks.\nPT: I've definitely been living in the same bra for like two weeks because laundry has not been a priority, I'll be honest.\nDR: No judgment at all, that is extremely normal right now. Even switching between two or three breathable options and laundering more often when you can will help some.\nPT: Okay. Is there anything about this that could affect my milk supply, or hurt her some other way I'm not thinking of?\nDR: No, HS itself doesn't affect milk supply or quality, and none of what I'm prescribing today would either. Nursing directly over an area with a small amount of drainage isn't dangerous to her, though if a lump is right where she'd be latching, we can talk about pumping from that side temporarily until it's calmer, just for your comfort as much as anything.\nPT: That's actually a relief, I was picturing worst-case scenarios at three in the morning.\nDR: Very understandable, sleep deprivation makes everything feel scarier. Speaking of which, how are you doing otherwise, mood, sleep, all of it?\nPT: Tired. Overwhelmed some days. But okay, I think, nothing like postpartum depression or anything, just normal new-mom exhausted.\nDR: I'm going to do a quick screening just to be sure, it's routine and takes thirty seconds... Okay, that came back low risk, which is reassuring, but please reach out anytime if that changes, even a little.\nPT: I will, thank you for asking.\nDR: Of course. One more practical thing: are you taking any supplements or over-the-counter things right now, just so I have the full picture before I prescribe anything?\nPT: Just my prenatal vitamin still, and I take a probiotic sometimes when my stomach feels off.\nDR: Both fine alongside everything we discussed today, no interactions there. And how's the pumping and feeding routine going otherwise, is there anything making the flare worse day to day that we haven't covered?\nPT: Honestly the underwire in my nursing bras has probably been rubbing right where the worst spots are. I didn't put that together until you mentioned friction earlier.\nDR: That's a really common contributor, glad we connected the dots. A soft, wireless nursing bra, even just for a few weeks while this calms down, could genuinely help alongside the medication.\nPT: I actually have a couple of the soft ones from right after delivery, I just switched back to the underwire ones because I thought they gave better support for pumping.\nDR: Totally understandable trade-off, but for the next few weeks I'd lean toward the soft ones, even if support feels slightly worse, just to take pressure off those folds while they heal.\nPT: Okay, I can do that, I still have them in a drawer somewhere.\nDR: Perfect. Let's start the clindamycin gel today, use the cephalexin only if things aren't better in about a week, ibuprofen as needed for pain, and I'll see you back in three weeks to check in, sooner if it's getting worse or you develop a fever.\nPT: Okay. Thank you so much, I came in kind of panicked and I'm leaving with an actual plan.\nDR: That's exactly what I want. You're doing a great job juggling a lot right now.",
+  "note": "**Subjective:** Brianna Holt is a 27-year-old woman, 8 weeks postpartum and exclusively breastfeeding, with a history of hidradenitis suppurativa (Hurley Stage I-II, bilateral axillae and inframammary folds) previously well-controlled on topical clindamycin and intermittent doxycycline prior to pregnancy. HS was quiescent throughout pregnancy (doxycycline appropriately discontinued given pregnancy contraindication) but flared approximately 5 weeks postpartum with new painful bilateral inframammary and axillary nodules, several beginning to drain, in the setting of nursing-related friction and moisture. Her primary concern today is medication safety while breastfeeding; she reports having avoided even acetaminophen due to online misinformation. She denies concerning postpartum mood symptoms beyond expected sleep-deprivation fatigue; screens low risk on PHQ-2 today.\n\n**Objective:** Well-appearing, fatigued, engaged and reassured throughout visit. Vitals stable, afebrile. Skin exam: several tender inflamed nodules bilateral inframammary folds with scant drainage from two lesions; milder inflammatory nodules bilateral axillae without drainage; no fluctuant collections requiring drainage today. CRP 16.8 mg/L, ESR 26 mm/h (mildly-moderately elevated, consistent with active flare). PHQ-2 postpartum depression screen: 1/6 (low risk).\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — postpartum flare, breastfeeding\nPostpartum recurrence after quiescence during pregnancy, in the setting of nursing-related friction/moisture to the inframammary folds; extensive counseling provided on breastfeeding-compatible medication options.\n- Start topical clindamycin 1% gel to affected areas twice daily — minimal systemic absorption, considered safe and first-line while breastfeeding.\n- If inadequate improvement in 1 week, escalate to cephalexin 500 mg three times daily for 10 days — well-established compatibility with lactation.\n- Doxycycline discussed as a nuanced option: contraindicated in pregnancy but with reassuring, if more limited, lactation safety data for short courses; deferred as a later option rather than first-line today, to be revisited collaboratively if needed.\n- Ibuprofen 400 mg every 6-8 hours as needed for pain, preferred analgesic in lactation given minimal milk transfer.\n- Practical counseling: breathable, well-fitted nursing bras, prompt changing of damp nursing pads, gentle pat-drying of inframammary folds; reassured that HS and its treatment today do not affect milk supply or safety of direct nursing, with temporary pumping from an affected side as an option for comfort if a lesion is near the latch site.\n- Follow-up in 3 weeks, sooner if worsening or fever develops.\n\n### Postpartum state (finding)\n8 weeks postpartum, exclusively breastfeeding; PHQ-2 postpartum depression screen negative today (1/6).\n- Routine postpartum mood monitoring counseling provided; encouraged to reach out anytime for any change in mood or sleep beyond expected fatigue.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• Your hidradenitis suppurativa has flared postpartum, mainly under both breasts and in both armpits — this is common after pregnancy, especially while breastfeeding\n• Which medications are safe to use while nursing, since that was your main worry today\n• Simple bra/clothing and hygiene changes that can help reduce flares in the inframammary area\n\nNext steps\n• Start clindamycin gel on the affected areas twice a day — this is a topical medicine considered safe while breastfeeding\n• If it's not improving in about a week, start the backup antibiotic (cephalexin) that was prescribed — this is one of the most well-studied, safe antibiotics for breastfeeding mothers\n• Ibuprofen is safe and preferred for pain relief while breastfeeding — use as needed\n• Try a breathable, well-fitted nursing bra, change damp nursing pads promptly, and gently pat the area dry rather than rubbing\n• None of today's plan affects your milk supply or safety for direct nursing; if a sore lump is right at a latch site, pumping from that side temporarily is a reasonable comfort option\n• Your postpartum mood screening today was reassuring (low risk) — please reach out anytime if that changes\n• Follow-up in 3 weeks, or sooner if it's getting worse or you develop a fever",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

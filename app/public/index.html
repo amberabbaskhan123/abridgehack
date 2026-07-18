@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyrelith — a private front door for living with HS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#eae4da; --panel:#f4efe7; --ink:#2b2430; --cream:#faf5ef;
+    --rose:#a84d63; --rose-light:#e7b7c3; --rose-tint:#ede5ee;
+    --sage:#87997f; --sage-text:#6f8367; --sage-tint:#eaefe4;
+    --amber:#dfae5f; --amber-text:#b3822f; --amber-tint:#f7e9dd;
+    --slate:#5f7891; --slate-tint:#e8ecef; --neutral-tint:#f0e8dd;
+    --border:rgba(43,36,48,.1); --muted:rgba(43,36,48,.55);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif; font-size:13.5px;
+    display:flex; flex-direction:column; align-items:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    flex:1; width:100%; max-width:760px; padding:28px 22px 20px;
+    display:flex; flex-direction:column;
+  }
+  .brandbar{display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
+  .brand{
+    font-family:'Lora',serif; font-weight:600; font-size:17px;
+    letter-spacing:.22em; text-transform:uppercase;
+  }
+  .brand .dot{color:var(--rose);}
+  .demo-pill{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--amber-text); background:var(--amber-tint);
+    border:1px solid rgba(179,130,47,.25); border-radius:99px; padding:4px 11px;
+    white-space:nowrap;
+  }
+  .hero{margin:auto 0; padding:48px 0 40px; text-align:center;}
+  .hero .rule{
+    width:44px; height:2px; background:var(--rose); opacity:.8;
+    margin:0 auto 26px; border-radius:2px;
+  }
+  h1{
+    font-family:'Lora',serif; font-weight:500; font-size:clamp(27px,5.4vw,38px);
+    line-height:1.18; letter-spacing:-.005em; max-width:520px; margin:0 auto;
+  }
+  h1 em{font-style:italic; color:var(--rose);}
+  .sub{margin:14px auto 0; max-width:440px; font-size:14.5px; color:var(--muted); line-height:1.55;}
+  .cards{display:flex; gap:14px; margin-top:40px;}
+  .card{
+    flex:1; display:block; text-decoration:none; color:inherit; text-align:left;
+    border-radius:20px; padding:24px 22px 22px; transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    border:2px solid rgba(43,36,48,.12); background:#fff;
+  }
+  .card:hover{transform:translateY(-2px); border-color:var(--rose); box-shadow:0 10px 26px rgba(43,36,48,.08);}
+  .card.dark{background:var(--ink); color:var(--cream); border-color:var(--ink);}
+  .card.dark:hover{border-color:var(--rose);}
+  .card .icon{
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+  }
+  .card.light .icon{background:var(--rose-tint);}
+  .card.dark .icon{background:rgba(168,77,99,.35);}
+  .card .micro{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--rose); margin-bottom:6px;
+  }
+  .card.dark .micro{color:var(--rose-light);}
+  .card h2{font-family:'Lora',serif; font-weight:500; font-size:20px; margin-bottom:7px;}
+  .card p{font-size:13px; line-height:1.55; color:var(--muted);}
+  .card.dark p{color:rgba(250,245,239,.62);}
+  .card .go{
+    margin-top:16px; font-size:12px; font-weight:600; color:var(--rose);
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .card.dark .go{color:var(--rose-light);}
+  footer{
+    padding:18px 0 6px; text-align:center;
+    font-size:11.5px; color:var(--muted); letter-spacing:.02em;
+  }
+  @media (max-width:620px){
+    .cards{flex-direction:column;}
+    .hero{padding:34px 0 28px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar">
+    <div class="brand">Vyrelith<span class="dot">.</span></div>
+    <div class="demo-pill">HS Triage · Demo</div>
+  </div>
+
+  <div class="hero">
+    <div class="rule"></div>
+    <h1>A private front door for <em>living with HS</em>.</h1>
+    <p class="sub">Check in however you feel today, in your own words. Vyrelith keeps the record, watches for flares, and shows your care team exactly what changed.</p>
+
+    <div class="cards">
+      <a class="card light" href="patient.html">
+        <div class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a84d63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div class="micro">For patients</div>
+        <h2>I&rsquo;m checking in</h2>
+        <p>Tell Vyrelith how things are — pain, new spots, drainage, anything. No forms, no portal voice.</p>
+        <span class="go">Start a check-in &rarr;</span>
+      </a>
+      <a class="card dark" href="clinician.html">
+        <div class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e7b7c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="micro">For care teams</div>
+        <h2>Clinician console</h2>
+        <p>Delta-first review: what changed since the last update, flags with their evidence, and anything odd against the chart.</p>
+        <span class="go">Open the console &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>Hackathon demo &middot; synthetic data only</footer>
+</div>
+</body>
+</html>

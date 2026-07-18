@@ -1,0 +1,1194 @@
+{
+  "id": "da2733d3-ded8-9933-8916-d5cd0be268dd::da2733d3-ded8-9933-d8e2-9dd13ee9d874",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "da2733d3-ded8-9933-8916-d5cd0be268dd",
+    "encounter_id": "da2733d3-ded8-9933-d8e2-9dd13ee9d874",
+    "encounter_reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874",
+    "date": "2025-12-11T10:30:00-05:00",
+    "status": "finished",
+    "visit_type": "Dermatology consultation for skin condition",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 3,
+      "Observation": 13,
+      "Procedure": 3,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 2
+    },
+    "visit_title": "New dermatology consult \u2014 perianal and gluteal hidradenitis suppurativa, longstanding and untreated"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "da2733d3-ded8-9933-8916-d5cd0be268dd",
+      "name": [
+        {
+          "use": "official",
+          "family": "Deleon",
+          "given": [
+            "Marcus"
+          ],
+          "prefix": [
+            "Mr."
+          ]
+        }
+      ],
+      "gender": "male",
+      "birthDate": "1967-06-08",
+      "address": [
+        {
+          "city": "Tampa",
+          "state": "FL",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "M",
+            "display": "Married"
+          }
+        ],
+        "text": "Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 6,
+        "Encounter": 9,
+        "Observation": 18,
+        "Procedure": 6,
+        "DiagnosticReport": 4,
+        "MedicationRequest": 4,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Prediabetes",
+        "Smoker (finding)",
+        "Essential hypertension (disorder)"
+      ],
+      "medication_labels": [
+        "Doxycycline Hyclate 100 MG Oral Capsule",
+        "Clindamycin phosphate 1% Topical Gel",
+        "Lisinopril 10 MG Oral Tablet"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "da2733d3-ded8-9933-d8e2-9dd13ee9d874",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185349003",
+              "display": "Dermatology consultation for skin condition"
+            }
+          ],
+          "text": "Dermatology consultation for skin condition"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd",
+        "display": "Mr. Marcus Deleon"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2025-12-11T10:30:00-05:00",
+            "end": "2025-12-11T11:05:00-05:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999999211",
+            "display": "Dr. Helen Okonjo"
+          }
+        }
+      ],
+      "period": {
+        "start": "2025-12-11T10:30:00-05:00",
+        "end": "2025-12-11T11:05:00-05:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|78e5b672-bcdd-5570-a288-a5279ffc9b88",
+            "display": "TAMPA BAY DERMATOLOGY ASSOCIATES"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|0381fc81-1703-9dfe-778c-9d164e8bab58",
+        "display": "TAMPA BAY DERMATOLOGY ASSOCIATES"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "da2733d3-ded8-9933-ebed-d74ce1f4f191",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "onsetDateTime": "2005-01-01",
+          "recordedDate": "2025-12-11T10:30:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            },
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "44963003",
+                  "display": "Perianal skin structure (body structure)"
+                }
+              ],
+              "text": "Perianal skin structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage II, gluteal cleft and perianal region with an actively draining sinus tract x3 weeks; approximately 20-year history, previously unevaluated due to embarrassment about lesion location."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "da2733d3-ded8-9933-b1a2-d9119e50b989",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "15777000",
+                "display": "Prediabetes"
+              }
+            ],
+            "text": "Prediabetes"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "onsetDateTime": "2025-12-11",
+          "recordedDate": "2025-12-11T10:30:00-05:00"
+        },
+        {
+          "resourceType": "Condition",
+          "id": "da2733d3-ded8-9933-b574-8c7a1dae5a01",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "77176002",
+                "display": "Smoker (finding)"
+              }
+            ],
+            "text": "Smoker (finding)"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "onsetDateTime": "1985-01-01",
+          "recordedDate": "2025-12-11T10:30:00-05:00"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-446d-d70db8c41059",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 37.3,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-cc26-6c7554395ab5",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 17,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-b160-ab14a7f701b9",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 90,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-96f1-77f0b06bfbf7",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 96,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-92c8-ddf3f6e31684",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 90,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 142,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-451e-6105e6c43ac3",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 98.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-cf9a-69d33dbd73a2",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 175.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-f0e5-b4404940de5a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 32.0,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-0415-b29a753baeac",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 6,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-846b-0f7a5a8d30da",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "449868002",
+                "display": "Current every day smoker (finding)"
+              }
+            ],
+            "text": "Current every day smoker (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-ca13-736e494ef85b",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 22.7,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-59b5-648103fb24bd",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 31,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "da2733d3-ded8-9933-c806-3ad384d9f99a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "4548-4",
+                "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+              }
+            ],
+            "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "valueQuantity": {
+            "value": 6.0,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "da2733d3-ded8-9933-4f7f-f49d3b584a53",
+          "status": "completed",
+          "code": {
+            "text": "Hurley staging performed: Stage II assigned, gluteal/perianal region"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "performedDateTime": "2025-12-11T10:30:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            }
+          ]
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "da2733d3-ded8-9933-cdf7-a201fc7b3ba7",
+          "status": "completed",
+          "code": {
+            "text": "Focused perianal and digital rectal examination to assess for fistula-in-ano versus HS sinus tract"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "performedDateTime": "2025-12-11T10:30:00-05:00",
+          "outcome": {
+            "text": "No palpable induration tracking toward the anal canal; findings most consistent with HS sinus tract rather than cryptoglandular or Crohn's-related fistula, though colorectal evaluation recommended given anatomic complexity"
+          }
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "da2733d3-ded8-9933-59cc-3c56784a2ce1",
+          "status": "completed",
+          "code": {
+            "text": "Smoking cessation counseling, brief and direct, tied to HS-specific risk"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "performedDateTime": "2025-12-11T10:30:00-05:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "da2733d3-ded8-9933-1704-956a2598a663",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "effectiveDateTime": "2025-12-11T10:30:00-05:00",
+          "issued": "2025-12-11T10:30:00.998-05:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|8aebab41-36bc-4697-0067-9b27256615b5",
+              "display": "GREATER METRO CLINICAL LAB"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:da2733d3-ded8-9933-ca13-736e494ef85b",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:da2733d3-ded8-9933-59b5-648103fb24bd",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "da2733d3-ded8-9933-fc58-e1927dc43461",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "200371",
+                "display": "Doxycycline Hyclate 100 MG Oral Capsule"
+              }
+            ],
+            "text": "Doxycycline Hyclate 100 MG Oral Capsule"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "authoredOn": "2025-12-11T10:30:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999991584",
+            "display": "Dr. Helen Okonjo"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 100 mg by mouth twice daily for 12 weeks"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "da2733d3-ded8-9933-d637-dfb94ae96e87",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1000048",
+                "display": "Clindamycin phosphate 1% Topical Gel"
+              }
+            ],
+            "text": "Clindamycin phosphate 1% Topical Gel"
+          },
+          "subject": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-8916-d5cd0be268dd"
+          },
+          "encounter": {
+            "reference": "urn:uuid:da2733d3-ded8-9933-d8e2-9dd13ee9d874"
+          },
+          "authoredOn": "2025-12-11T10:30:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999991584",
+            "display": "Dr. Helen Okonjo"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Apply to affected gluteal/perianal skin twice daily"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "PT: My wife made this appointment. Just so that's on the record.\nDR: Noted. I'm Dr. Okonjo, I'll thank her later. What's going on?\nPT: It's, okay, it's a skin thing. Lower back-ish area.\nDR: Lower back, or south of that?\nPT: ...South of that. Been on and off for years.\nDR: How many years, roughly?\nPT: Twenty-ish. Started in my late thirties.\nDR: And what changed this week that got you in my chair instead of just hers at home?\nPT: One spot's been draining for about three weeks straight. Doesn't quit. I drive for a living, so sitting all day isn't optional.\nDR: Rough combination. Draining how, steady, or on and off?\nPT: Steady-ish. Enough laundry that my wife's noticed, put it that way.\nDR: Understood. This room's heard weirder than laundry, for what it's worth.\nPT: Good to know.\nDR: Same spot every time, or does it move around?\nPT: Mostly the same spot. Sometimes it creeps toward the inner thigh.\nDR: Ever had one lanced or drained before?\nPT: Once, in an ER, years back. Guy cut it, gave me a pill, sent me on my way. No real explanation.\nDR: Common story. One flare gets treated, nobody connects the dots. I think that's what happened here. Mind if I take a look?\nPT: That's what I'm paying for. Let's do it.\nDR: I'll step out, you get settled on the table, gown's there if you want it.\nPT: Fine.\nDR: [returning] Alright. There's an actively draining opening in the gluteal cleft, and I can feel a couple of firm, cord-like tracks under the skin nearby, those are tunnels, not just one spot. Some rope-like scarring too, which tells me this has flared and healed and flared again for a long time.\nPT: So it's bad.\nDR: It's established. This is hidradenitis suppurativa, HS for short. Not an infection, not a hygiene thing, and it's one of the most under-diagnosed conditions I see, mostly because of exactly where it likes to show up.\nPT: Not exactly a conversation starter.\nDR: Rarely is. A couple of direct questions before I go further: any Crohn's, chronic diarrhea, blood in your stool?\nPT: None of that. Everything down there works fine, believe it or not.\nDR: Good, that helps rule out a few things. I checked around the anus specifically, and nothing tracks into the canal itself, which is what you'd expect with a fistula. This looks like an HS tract instead, but that area's anatomically tight enough that I want a colorectal surgeon to confirm it.\nPT: More doctors.\nDR: I know. Call it the toll for twenty years of not mentioning it.\nPT: Fair.\nDR: Treatment: doxycycline, 100 milligrams, twice a day, twelve weeks. Plus clindamycin gel on the area, also twice daily.\nPT: Twelve weeks of pills for two decades of this.\nDR: It's not treating today's flare, it's calming the whole process down. If this doesn't get you far enough, there are stronger options after: biologics, similar to what's used for other inflammatory diseases.\nPT: Okay.\nDR: Two more things, quick. Your weight puts your BMI at 32, and that range tends to make HS worse. Not a lecture, just a fact for the file.\nPT: Noted.\nDR: And you smoke.\nPT: Here we go.\nDR: Not going to make a project out of it. But this particular disease answers to quitting better than almost anything else does, better than most of the medications we've got, honestly.\nPT: Does it matter how many a day?\nDR: Less than you'd think. Even cutting back moves the needle. When you want help, we've got it: patches, medication, whatever fits. Your call on timing.\nPT: I'll chew on it. My wife's already building a case against my cigarettes.\nDR: Then she's ahead of both of us.\nPT: Ha.\nDR: One more item: your labs today put you in the prediabetes range. Not urgent, but worth a word to your regular doctor.\nPT: Add it to the list.\nDR: Last thing: referral to colorectal surgery, meds started today, follow-up here in six weeks to check the drainage.\nPT: How long till it stops leaking?\nDR: A few weeks, usually, before you notice real change. If it's worse before six weeks, call, don't wait it out.\nPT: Alright. Thanks.\nDR: See you in six.\nPT: She's going to say she was right.\nDR: She was.",
+  "note": "**Subjective:** Marcus Deleon is a 58-year-old man presenting for new dermatology consultation, prompted by his spouse, for a chronic gluteal/perianal skin condition present intermittently for approximately 20 years, previously evaluated only once during an ED visit years ago with incision and antibiotics and no further workup. He was notably reluctant and used indirect language when describing the affected area, requiring gentle, direct questioning to clarify anatomic location. He reports an actively draining lesion in the gluteal cleft for the past 3 weeks with associated discomfort sitting for prolonged periods, clinically significant given his occupation as a driver. He denies GI symptoms (no chronic diarrhea, hematochezia, or known IBD history). He is a longstanding current smoker; exact pack-year quantification deferred but engaged once the discussion tied smoking directly to his own disease course rather than smoking in general. He became more forthcoming over the course of the visit once rapport was established and the diagnosis was framed matter-of-factly rather than as a lecture.\n\n**Objective:** Overweight/obese-appearing man (BMI 32.0) in no acute distress. Focused gluteal/perianal exam performed: actively draining sinus tract ostium in the gluteal cleft, palpable cord-like subcutaneous tracts suggesting interconnected tunneling, and rope-like scarring consistent with longstanding disease \u2014 Hurley Stage II assigned. Focused perianal/digital rectal exam performed to assess for fistula-in-ano: no palpable tract extending toward the anal canal, findings more consistent with an HS sinus tract than a cryptoglandular or Crohn's-related fistula, though anatomic complexity in this region warrants colorectal surgical confirmation. CRP 22.7 mg/L (elevated), ESR 31 mm/h (elevated), HbA1c 6.0% (prediabetic range).\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) \u2014 Hurley Stage II, gluteal/perianal region, previously unevaluated\nApproximately 20-year history of recurrent lesions in this region, never previously diagnosed or systematically treated, with delay in care attributable in part to embarrassment about lesion location; currently with an actively draining sinus tract x3 weeks.\n- Start doxycycline 100 mg twice daily for a 12-week course.\n- Start clindamycin phosphate 1% topical gel to the affected area twice daily.\n- Referral placed to colorectal surgery to confirm distinction from fistula-in-ano given anatomic complexity of the perianal region, and to evaluate for possible future surgical intervention (deroofing/excision) if medical therapy is insufficient.\n- Discussed treatment escalation pathway (biologic therapy) if inadequate response at follow-up.\n- BMI 32, discussed as an additional modifiable factor associated with HS severity; no separate weight-management referral made today.\n- Follow-up in 6 weeks to assess drainage, pain, and treatment response; instructed to call sooner if worsening.\n\n### Smoker (finding)\nLongstanding current smoker; brief, direct counseling provided regarding the specific, strong association between tobacco use and HS severity/treatment resistance.\n- Cessation resources offered for whenever patient is ready to use them; revisit at follow-up.\n\n### Prediabetes\nNew finding on today's labs (HbA1c 6.0%).\n- Recommended follow-up with primary care for further evaluation and management.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n\u2022 A chronic skin condition called hidradenitis suppurativa (HS), affecting the area between the buttocks and near the anus, present for many years without a clear diagnosis\n\u2022 We checked carefully to make sure this is HS and not a different condition called a fistula, and it looks like HS, but we are referring you to a colorectal surgeon to confirm\n\u2022 Smoking has a strong, specific link to how severe this condition gets\n\u2022 Your BMI (32) came up too, as one more factor that can make HS harder to control\n\nNext steps\n\u2022 Start doxycycline 100 mg twice a day for a full 12-week course\n\u2022 Apply clindamycin gel to the affected area twice a day\n\u2022 A referral has been placed to colorectal surgery for further evaluation\n\u2022 Blood work today showed early signs of prediabetes; please follow up with your primary care doctor about this\n\u2022 If you're ready to talk about quitting smoking, the resources are there whenever you want them\n\u2022 Follow-up here in 6 weeks to check on drainage and pain; call sooner if it gets worse before then",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "checkins": [
+    {
+      "at": "2026-07-18T21:54:41.707Z",
+      "patient_message": "hey. rough weekend. the usual spot under my left arm is angry again, like a hot golf ball, id say 7 out of 10. but also i noticed a new bump behind my ear which ive never had before?? also i stopped the doxycycline on tuesday because it was upsetting my stomach, didnt tell anyone yet. no fever i think.",
+      "agent": {
+        "reply": "I'm sorry the weekend was rough — a 7/10 flare under your arm is genuinely hard to deal with. I've logged that, and also the new bump behind your ear, which I'm flagging for your dermatology team since that's not a spot we've tracked before. Thanks for telling me about stopping the doxycycline on Tuesday — that's really helpful to know, and it's best to check in with your care team about the stomach upset rather than deciding on your own whether to restart it.",
+        "follow_up_questions": [
+          "Can you check your temperature and let us know if you see any redness spreading outward or red streaking near the sore spot?",
+          "Is the new bump behind your ear on the left or right, and is it tender, growing, or draining anything?",
+          "Is the spot under your left arm draining anything right now, and if so, does it look clear, blood-tinged, or thicker/cloudy?"
+        ],
+        "record_update": {
+          "pain_0_10": 7,
+          "symptoms": [
+            {
+              "name": "inflamed nodule at chronic sinus site",
+              "location": "left axilla",
+              "severity_0_10": 7,
+              "status": "worsening"
+            },
+            {
+              "name": "new bump",
+              "location": "behind ear (side unspecified)",
+              "severity_0_10": null,
+              "status": "new"
+            }
+          ],
+          "sites": [
+            "left axilla",
+            "behind ear (unconfirmed laterality)"
+          ],
+          "drainage": "unknown",
+          "new_lesion_count": 1,
+          "systemic": [],
+          "triggers": [],
+          "meds_taken": [
+            "doxycycline discontinued since Tuesday (GI upset, not previously reported)"
+          ],
+          "med_adherence": "missed",
+          "functional_impact": "patient describes a 'rough weekend' due to the flare; no further detail given",
+          "mood": "reports a 'rough weekend' — worth a gentle check-in given known HS-related mood burden"
+        },
+        "flags": [
+          {
+            "type": "anomaly",
+            "severity": "watch",
+            "rationale": "New bump behind the ear is not a documented HS site for this patient (chart sites are bilateral axillae and groin only) and has never been reported before.",
+            "evidence": [
+              "new bump behind my ear which ive never had before??"
+            ]
+          },
+          {
+            "type": "flare",
+            "severity": "watch",
+            "rationale": "Known chronic left axillary sinus/nodule site is markedly worse (7/10, described as a 'hot golf ball'), consistent with an active HS flare at a documented Hurley II site.",
+            "evidence": [
+              "the usual spot under my left arm is angry again, like a hot golf ball, id say 7 out of 10",
+              "left axilla with two draining sinus tract ostia, an actively inflamed tender nodule (chart)"
+            ]
+          },
+          {
+            "type": "med_adherence",
+            "severity": "watch",
+            "rationale": "Patient self-discontinued doxycycline (started as a 12-week course) 5+ days ago due to GI side effects and had not informed the clinic until now.",
+            "evidence": [
+              "i stopped the doxycycline on tuesday because it was upsetting my stomach, didnt tell anyone yet"
+            ]
+          },
+          {
+            "type": "systemic",
+            "severity": "watch",
+            "rationale": "Fever status is uncertain ('no fever i think') rather than confirmed, and should be verified given the worsening local flare.",
+            "evidence": [
+              "no fever i think"
+            ]
+          }
+        ],
+        "anomalies": [
+          "New bump behind the ear — not among this patient's documented HS sites (bilateral axillae, groin); needs clinician assessment to characterize."
+        ],
+        "advice": [
+          "Reach out to your dermatology team soon to report the doxycycline stomach upset — they can advise on next steps rather than restarting or staying off it without guidance.",
+          "Keep an eye on your temperature and watch for spreading redness or red streaking near the sore spot; if that happens, seek care urgently.",
+          "Loose, breathable clothing and avoiding friction over the left underarm area may help with comfort in the meantime.",
+          "Mention the new bump behind your ear at your next contact with the clinic so it can be looked at directly."
+        ],
+        "escalation": "urgent_visit",
+        "clinician_summary": "Hurley II HS patient reports significant worsening of the known left axillary sinus/nodule (7/10) plus a new, undocumented bump behind the ear, and self-discontinued doxycycline 5+ days ago for GI upset without notifying the practice; fever status unconfirmed. Recommend earlier-than-scheduled contact to assess both sites, confirm afebrile status, and address antibiotic intolerance."
+      }
+    },
+    {
+      "at": "2026-07-18T21:55:46.439Z",
+      "patient_message": "ok update. temp is 100.6 tonight. the underarm one started leaking thick yellowish stuff and the skin around it looks redder and feels hot, maybe spreading a little. pain more like 8 now. ear bump is right side, small, tender, not draining. still off the doxy.",
+      "agent": {
+        "reply": "Marisol, thank you for the detailed update — a fever along with new warmth, redness that seems to be spreading, and thicker drainage from the spot under your arm is something we want a clinician to see in person today, not wait on. Please go to urgent care or the ER now rather than waiting for your follow-up. I've also noted the tender spot behind your right ear so it gets checked at the same visit, and please let them know you stopped the doxycycline last Tuesday due to stomach upset.",
+        "follow_up_questions": [
+          "Do you have a way to get to urgent care or the ER right now, or do you need help arranging that?",
+          "Are you having any chills, dizziness, or a racing heartbeat along with the fever?"
+        ],
+        "record_update": {
+          "pain_0_10": 8,
+          "symptoms": [
+            {
+              "name": "inflamed nodule/sinus site with purulent drainage and spreading erythema",
+              "location": "left axilla",
+              "severity_0_10": 8,
+              "status": "worsening"
+            },
+            {
+              "name": "tender bump, small, non-draining",
+              "location": "right postauricular area (behind right ear)",
+              "severity_0_10": null,
+              "status": "new"
+            }
+          ],
+          "sites": [
+            "left axilla",
+            "right postauricular area (behind right ear)"
+          ],
+          "drainage": "purulent",
+          "new_lesion_count": 1,
+          "systemic": [
+            "fever"
+          ],
+          "triggers": [],
+          "meds_taken": [
+            "doxycycline still discontinued since last Tuesday (GI upset); not restarted"
+          ],
+          "med_adherence": "missed",
+          "functional_impact": "pain increased to 8/10; flare worsening at known chronic site alongside new systemic symptom (fever)",
+          "mood": "previously described weekend as 'rough' amid flare; no new mood detail given tonight"
+        },
+        "flags": [
+          {
+            "type": "infection",
+            "severity": "emergency",
+            "rationale": "Fever (100.6F) plus spreading redness/warmth and new thick purulent drainage at the known left axillary chronic sinus site, with pain escalating to 8/10 — meets criteria for urgent/emergency in-person evaluation for possible secondary infection.",
+            "evidence": [
+              "temp is 100.6 tonight",
+              "leaking thick yellowish stuff",
+              "skin around it looks redder and feels hot, maybe spreading a little",
+              "pain more like 8 now"
+            ]
+          },
+          {
+            "type": "systemic",
+            "severity": "emergency",
+            "rationale": "Fever now confirmed at 100.6F, escalated from an unconfirmed status in the prior check-in, co-occurring with worsening local signs.",
+            "evidence": [
+              "temp is 100.6 tonight"
+            ]
+          },
+          {
+            "type": "med_adherence",
+            "severity": "urgent",
+            "rationale": "Patient remains off the 12-week doxycycline course (self-discontinued last Tuesday for GI upset) while the treated site is now showing signs of worsening infection.",
+            "evidence": [
+              "still off the doxy"
+            ]
+          },
+          {
+            "type": "anomaly",
+            "severity": "watch",
+            "rationale": "Right postauricular tender bump remains an undocumented HS site (chart sites are bilateral axillae and groin only); now clarified as small, tender, non-draining, but still needs clinician characterization.",
+            "evidence": [
+              "ear bump is right side, small, tender, not draining"
+            ]
+          }
+        ],
+        "anomalies": [
+          "Tender bump behind the right ear is not among this patient's documented HS sites (bilateral axillae, groin) and needs in-person clinician assessment to characterize."
+        ],
+        "advice": [
+          "Please go to urgent care or the ER today given the fever and spreading redness — don't wait for the scheduled follow-up.",
+          "Recheck your temperature in a couple of hours and keep track of any changes.",
+          "Bring your medication list and mention you stopped doxycycline last Tuesday when you're seen.",
+          "Try to avoid tight clothing or friction over the sore area until it's evaluated."
+        ],
+        "escalation": "emergency",
+        "clinician_summary": "Hurley II HS patient, off doxycycline since last Tuesday, now reports fever 100.6F with spreading erythema/warmth and new purulent drainage at the chronic left axillary sinus site (pain 8/10) — concerning for secondary infection, recommend same-day in-person evaluation; also has a new, undocumented tender right postauricular nodule (non-draining) needing characterization."
+      }
+    }
+  ]
+}

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyrelith — check in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#eae4da; --panel:#f4efe7; --ink:#2b2430; --cream:#faf5ef;
+    --rose:#a84d63; --rose-light:#e7b7c3; --rose-tint:#ede5ee;
+    --sage:#87997f; --sage-text:#6f8367; --sage-tint:#eaefe4;
+    --amber:#dfae5f; --amber-text:#b3822f; --amber-tint:#f7e9dd;
+    --slate:#5f7891; --slate-tint:#e8ecef; --neutral-tint:#f0e8dd;
+    --border:rgba(43,36,48,.1); --muted:rgba(43,36,48,.55);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif; font-size:13.5px;
+    display:flex; flex-direction:column; overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .micro{font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted);}
+
+  header.top{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 20px; border-bottom:1px solid var(--border); flex:0 0 auto;
+  }
+  .brand{
+    font-family:'Lora',serif; font-weight:600; font-size:14px;
+    letter-spacing:.22em; text-transform:uppercase; text-decoration:none;
+  }
+  .brand span{color:var(--rose);}
+
+  /* account chip */
+  .account{position:relative;}
+  .acct-btn{
+    display:flex; align-items:center; gap:9px;
+    border:1px solid var(--border); background:rgba(255,255,255,.6);
+    border-radius:99px; padding:4px 13px 4px 4px; cursor:pointer;
+    font:600 12.5px 'Archivo',sans-serif; color:var(--ink);
+    transition:border-color .15s, background .15s;
+  }
+  .acct-btn:hover{border-color:var(--rose); background:#fff;}
+  .avatar{
+    width:28px; height:28px; border-radius:50%; background:var(--rose); color:var(--cream);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+    font-family:'Lora',serif; font-size:13px; font-weight:600;
+  }
+  .acct-btn .chev{font-size:9px; color:var(--muted); transition:transform .15s;}
+  .acct-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  .acct-menu{
+    position:absolute; right:0; top:calc(100% + 8px); min-width:216px; z-index:30;
+    background:#fff; border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 12px 30px rgba(43,36,48,.14); padding:6px; display:none;
+  }
+  .acct-menu.open{display:block; animation:rise .18s ease both;}
+  .acct-menu .micro{padding:6px 10px 5px;}
+  .acct-item{
+    display:flex; align-items:center; gap:9px; width:100%; text-align:left;
+    border:none; background:none; border-radius:10px; padding:7px 10px; cursor:pointer;
+    font:500 12.5px 'Archivo',sans-serif; color:var(--ink);
+  }
+  .acct-item:hover{background:var(--neutral-tint);}
+  .acct-item.sel{background:var(--rose-tint);}
+  .acct-item .avatar{width:24px; height:24px; font-size:11.5px;}
+  .acct-item .who{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .acct-item .age{font-size:11px; color:var(--muted); font-weight:600;}
+
+  #errbar{
+    display:none; align-items:center; gap:10px; flex:0 0 auto;
+    margin:10px 20px 0; padding:9px 14px; border-radius:12px;
+    background:var(--rose-tint); border:1px solid rgba(168,77,99,.3);
+    color:var(--rose); font-size:12.5px; font-weight:500;
+  }
+  #errbar.show{display:flex;}
+  #errbar button{
+    margin-left:auto; border:1px solid rgba(168,77,99,.4); background:#fff; color:var(--rose);
+    border-radius:99px; padding:4px 12px; font:600 11.5px 'Archivo',sans-serif; cursor:pointer;
+  }
+
+  .layout{
+    flex:1; display:flex; gap:0; min-height:0;
+    width:100%; max-width:1020px; margin:0 auto;
+  }
+  aside.rail{
+    width:252px; flex:0 0 auto; padding:20px 16px 20px 20px;
+    overflow-y:auto; display:flex; flex-direction:column; gap:18px;
+  }
+  .rail-head{font-family:'Lora',serif; font-size:17px; font-weight:500; margin-top:4px;}
+  .rail-sub{font-family:'Lora',serif; font-style:italic; font-size:13px; color:var(--muted); margin-top:5px; line-height:1.5;}
+
+  /* My record card */
+  .record{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    overflow:hidden;
+  }
+  .record summary{
+    list-style:none; cursor:pointer; padding:12px 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .record summary::-webkit-details-marker{display:none;}
+  .record summary .micro{color:var(--ink); opacity:.75;}
+  .record summary .caret{margin-left:auto; font-size:10px; color:var(--muted); transition:transform .15s;}
+  .record[open] summary .caret{transform:rotate(180deg);}
+  .record .body{padding:2px 14px 14px; display:flex; flex-direction:column; gap:12px;}
+  .dial{display:flex; align-items:center; gap:12px;}
+  .dial .num{
+    width:52px; height:52px; border-radius:50%; background:#fff; border:2px solid var(--rose);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Lora',serif; font-size:21px; font-weight:600; color:var(--rose); flex:0 0 auto;
+  }
+  .dial .cap{font-size:12px; color:var(--muted); line-height:1.4;}
+  .symrow{display:flex; align-items:center; gap:8px; font-size:12.5px; padding:3px 0;}
+  .symrow .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .symrow .loc{color:var(--muted); font-size:11px;}
+  .bar{width:56px; height:5px; border-radius:99px; background:rgba(43,36,48,.1); overflow:hidden; flex:0 0 auto;}
+  .bar i{display:block; height:100%; border-radius:99px; background:var(--sage);}
+  .bar.mid i{background:var(--amber);}
+  .bar.hi i{background:var(--rose);}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip-site{
+    font-size:11px; font-weight:600; background:var(--neutral-tint);
+    border:1px solid var(--border); border-radius:6px; padding:3px 8px;
+  }
+  .meds-line{font-size:12px; color:var(--muted); line-height:1.5;}
+  .rec-label{font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:5px;}
+
+  main.chatcol{flex:1; min-width:0; display:flex; flex-direction:column; border-left:1px solid var(--border);}
+  #chat{flex:1; overflow-y:auto; padding:22px 22px 10px; display:flex; flex-direction:column; gap:4px;}
+  #chat .empty{
+    margin:auto; text-align:center; max-width:340px;
+    font-family:'Lora',serif; font-style:italic; font-size:19px; color:var(--muted); line-height:1.5;
+  }
+  .stamp{align-self:center; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:rgba(43,36,48,.4); margin:14px 0 8px;}
+  .bubble{max-width:78%; padding:10px 14px; font-size:13.5px; line-height:1.5; margin:3px 0; animation:rise .3s ease both; overflow-wrap:break-word;}
+  .bubble.patient{
+    align-self:flex-end; background:var(--rose); color:var(--cream);
+    border-radius:16px 16px 4px 16px;
+  }
+  .bubble.agent{
+    align-self:flex-start; background:#fff; border:1px solid rgba(43,36,48,.08);
+    border-radius:16px 16px 16px 4px;
+  }
+  .bubble.err{
+    align-self:flex-start; background:var(--neutral-tint); border:1px solid var(--border);
+    border-radius:16px 16px 16px 4px; color:var(--muted); font-size:12.5px;
+  }
+  .bubble.err button{
+    display:inline-block; margin-left:6px; border:1px solid var(--border); background:#fff; color:var(--ink);
+    border-radius:99px; padding:3px 11px; font:600 11.5px 'Archivo',sans-serif; cursor:pointer;
+  }
+  .scaret{
+    display:inline-block; width:2px; height:1em; margin-left:3px;
+    background:var(--rose); vertical-align:text-bottom;
+    animation:blinkc 1s steps(1) infinite;
+  }
+  .thinking{
+    align-self:flex-start; display:flex; align-items:center; gap:8px; margin:6px 0;
+    font-size:12px; color:var(--rose); font-weight:500; animation:pulse 1.4s ease-in-out infinite;
+  }
+  .thinking .orb{width:8px; height:8px; border-radius:50%; background:var(--rose);}
+  .fups{align-self:flex-start; display:flex; flex-wrap:wrap; gap:6px; max-width:82%; margin:4px 0 2px; animation:rise .3s ease both;}
+  .fup{
+    border:1px solid rgba(168,77,99,.35); background:var(--rose-tint); color:var(--rose);
+    border-radius:99px; padding:6px 13px; font:600 12px 'Archivo',sans-serif; cursor:pointer;
+    transition:background .15s, transform .15s; text-align:left;
+  }
+  .fup:hover{background:#fff; transform:translateY(-1px);}
+  .advice{
+    align-self:flex-start; max-width:82%; margin:6px 0;
+    background:var(--sage-tint); border:1px solid rgba(111,131,103,.28); border-radius:14px;
+    padding:12px 15px; animation:rise .3s ease both;
+  }
+  .advice .micro{color:var(--sage-text); margin-bottom:7px;}
+  .advice ul{list-style:none; display:flex; flex-direction:column; gap:6px;}
+  .advice li{display:flex; gap:8px; font-size:12.5px; line-height:1.45; color:var(--ink);}
+  .advice li::before{content:"✓"; color:var(--sage-text); font-weight:700; flex:0 0 auto;}
+
+  /* care-team notification confirmations */
+  .notif{
+    align-self:flex-start; max-width:82%; margin:5px 0 2px;
+    background:var(--sage-tint); border:1px solid rgba(111,131,103,.28); border-radius:14px;
+    padding:11px 15px 12px; animation:rise .3s ease both;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .notif .micro{color:var(--sage-text);}
+  .notif-row{display:flex; align-items:center; gap:8px; font-size:12.5px; line-height:1.4; color:var(--ink);}
+  .notif-row .tick{color:var(--sage-text); font-weight:700; flex:0 0 auto;}
+  .notif-row .to{font-weight:600; min-width:0;}
+  .notif-chip{
+    flex:0 0 auto; border-radius:6px; padding:2px 7px;
+    font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .notif-chip.u-routine{background:var(--slate-tint); color:var(--slate); border:1px solid rgba(95,120,145,.3);}
+  .notif-chip.u-urgent{background:var(--amber-tint); color:var(--amber-text); border:1px solid rgba(179,130,47,.35);}
+  .notif-chip.u-emergency{background:var(--rose); color:var(--cream); border:1px solid var(--rose);}
+  .notif-note{font-size:11.5px; color:var(--sage-text); font-style:italic; font-family:'Lora',serif;}
+
+  .esc-banner{
+    align-self:stretch; margin:8px 0 2px; border-radius:12px; padding:11px 15px;
+    font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:9px;
+    animation:rise .3s ease both;
+  }
+  .esc-banner .micro{margin:0;}
+  .esc-routine{background:var(--slate-tint); border:1px solid rgba(95,120,145,.3); color:var(--slate);}
+  .esc-routine .micro{color:var(--slate);}
+  .esc-urgent{background:var(--amber-tint); border:1px solid rgba(179,130,47,.35); color:var(--amber-text);}
+  .esc-urgent .micro{color:var(--amber-text);}
+  .esc-emergency{background:var(--rose); border:1px solid var(--rose); color:var(--cream);}
+  .esc-emergency .micro{color:var(--cream);}
+
+  .composer{
+    flex:0 0 auto; padding:12px 22px 16px; border-top:1px solid var(--border);
+    display:flex; gap:10px; align-items:flex-end; background:rgba(255,255,255,.35);
+  }
+  .composer textarea{
+    flex:1; resize:none; border:1px solid rgba(43,36,48,.14); border-radius:16px;
+    background:#fff; padding:11px 15px; font:400 13.5px/1.45 'Archivo',sans-serif; color:var(--ink);
+    min-height:44px; max-height:120px; outline:none; transition:border-color .15s;
+  }
+  .composer textarea:focus{border-color:var(--rose);}
+  .composer textarea:disabled{opacity:.55;}
+  .composer button{
+    flex:0 0 auto; border:none; background:var(--ink); color:var(--cream);
+    border-radius:99px; padding:12px 20px; font:600 13px 'Archivo',sans-serif; cursor:pointer;
+    transition:transform .15s, opacity .15s;
+  }
+  .composer button:hover:not(:disabled){transform:translateY(-1px);}
+  .composer button:disabled{opacity:.45; cursor:default;}
+
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  @keyframes pulse{0%,100%{opacity:.35;} 50%{opacity:1;}}
+  @keyframes blinkc{50%{opacity:0;}}
+
+  @media (max-width:760px){
+    body{overflow:auto;}
+    .layout{flex-direction:column;}
+    aside.rail{width:100%; padding:14px 16px 4px; overflow:visible;}
+    .rail-hello{display:none;}
+    main.chatcol{border-left:none; border-top:1px solid var(--border); min-height:0;}
+    #chat{padding:16px 14px 8px;}
+    .composer{padding:10px 14px 14px;}
+    .bubble{max-width:88%;}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Vyrelith<span>.</span></a>
+  <div class="account" id="account" hidden>
+    <button class="acct-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="avatar" id="acctAvatar"></span>
+      <span id="acctName"></span>
+      <span class="chev">&#9660;</span>
+    </button>
+    <div class="acct-menu" id="acctMenu" role="menu"></div>
+  </div>
+</header>
+
+<div id="errbar" role="alert"><span id="errtext">Couldn&rsquo;t reach Vyrelith just now.</span><button id="errretry" type="button">Try again</button></div>
+
+<div class="layout">
+  <aside class="rail">
+    <div class="rail-hello">
+      <div class="rail-head" id="railHello">Hello</div>
+      <div class="rail-sub">This is your private space to check in with your care team.</div>
+    </div>
+    <details class="record" id="recordCard" hidden>
+      <summary><span class="micro">My record</span><span class="caret">&#9660;</span></summary>
+      <div class="body" id="recordBody"></div>
+    </details>
+  </aside>
+
+  <main class="chatcol">
+    <div id="chat">
+      <div class="empty" id="chatEmpty">One moment&hellip;</div>
+    </div>
+    <div class="composer">
+      <textarea id="ta" rows="1" placeholder="How are things today? Your own words are perfect." disabled></textarea>
+      <button id="sendBtn" type="button" disabled>Send &#8593;</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- helpers ----------
+  function el(tag, cls){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    for (var i = 2; i < arguments.length; i++){
+      var k = arguments[i];
+      if (k == null || k === false) continue;
+      if (Array.isArray(k)) { for (var j = 0; j < k.length; j++) if (k[j] != null) n.append(k[j]); }
+      else n.append(k.nodeType ? k : document.createTextNode(String(k)));
+    }
+    return n;
+  }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString([], {month:"short", day:"numeric"}) + " · " +
+           d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  }
+  function api(path, opts){
+    return fetch(path, opts).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  var LS_KEY = "vyrelith.lastPatient";
+  function lsGet(){ try { return localStorage.getItem(LS_KEY); } catch(e){ return null; } }
+  function lsSet(id){ try { localStorage.setItem(LS_KEY, id); } catch(e){} }
+
+  // ---------- state ----------
+  var patients = [];
+  var patientId = null;
+  var detail = null;
+  var pending = false;
+
+  var chatBox    = document.getElementById("chat");
+  var ta         = document.getElementById("ta");
+  var sendBtn    = document.getElementById("sendBtn");
+  var errbar     = document.getElementById("errbar");
+  var errtext    = document.getElementById("errtext");
+  var errretry   = document.getElementById("errretry");
+  var recordCard = document.getElementById("recordCard");
+  var recordBody = document.getElementById("recordBody");
+  var accountBox = document.getElementById("account");
+  var acctBtn    = document.getElementById("acctBtn");
+  var acctAvatar = document.getElementById("acctAvatar");
+  var acctName   = document.getElementById("acctName");
+  var acctMenu   = document.getElementById("acctMenu");
+  var railHello  = document.getElementById("railHello");
+
+  var errRetryFn = null;
+  function showError(msg, retryFn){
+    errtext.textContent = msg;
+    errRetryFn = retryFn || null;
+    errretry.style.display = retryFn ? "" : "none";
+    errbar.classList.add("show");
+  }
+  function hideError(){ errbar.classList.remove("show"); }
+  errretry.addEventListener("click", function(){ hideError(); if (errRetryFn) errRetryFn(); });
+
+  // ---------- account chip (logged-in patient) ----------
+  function currentPatient(){
+    return patients.find(function(x){ return x.id === patientId; }) || null;
+  }
+  function firstName(){
+    var p = currentPatient();
+    return p ? String(p.name).split(" ")[0] : "there";
+  }
+  function initialOf(name){
+    var s = String(name || "").trim();
+    return s ? s.charAt(0).toUpperCase() : "?";
+  }
+
+  function renderAccount(){
+    var p = currentPatient();
+    if (!p){ accountBox.hidden = true; return; }
+    accountBox.hidden = false;
+    acctAvatar.textContent = initialOf(p.name);
+    acctName.textContent = firstName();
+    railHello.textContent = "Hello, " + firstName();
+    acctMenu.textContent = "";
+    acctMenu.append(el("div","micro","Switch patient"));
+    patients.forEach(function(q){
+      var item = el("button","acct-item" + (q.id === patientId ? " sel" : ""),
+        el("span","avatar", initialOf(q.name)),
+        el("span","who", q.name),
+        el("span","age", q.age != null ? q.age : ""));
+      item.type = "button";
+      item.setAttribute("role","menuitem");
+      item.addEventListener("click", function(){
+        closeMenu();
+        selectPatient(q.id);
+      });
+      acctMenu.append(item);
+    });
+  }
+
+  function openMenu(){
+    acctMenu.classList.add("open");
+    acctBtn.setAttribute("aria-expanded","true");
+  }
+  function closeMenu(){
+    acctMenu.classList.remove("open");
+    acctBtn.setAttribute("aria-expanded","false");
+  }
+  acctBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if (acctMenu.classList.contains("open")) closeMenu(); else openMenu();
+  });
+  document.addEventListener("click", function(e){
+    if (!accountBox.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeMenu();
+  });
+
+  // ---------- patient bootstrap ----------
+  function pickDefaultPatient(){
+    var urlId = new URLSearchParams(location.search).get("patient");
+    var valid = function(id){ return id && patients.some(function(p){ return p.id === id; }); };
+    if (valid(urlId)) return urlId;
+    var stored = lsGet();
+    if (valid(stored)) return stored;
+    return patients.length ? patients[0].id : null;
+  }
+
+  function syncUrl(){
+    var u = new URL(location.href);
+    u.searchParams.set("patient", patientId);
+    history.replaceState(null, "", u);
+  }
+
+  function loadPatients(){
+    api("/api/patients").then(function(list){
+      hideError();
+      patients = list;
+      patientId = pickDefaultPatient();
+      if (!patientId){
+        chatBox.textContent = "";
+        chatBox.append(el("div","empty","No one’s enrolled yet."));
+        return;
+      }
+      syncUrl();
+      lsSet(patientId);
+      renderAccount();
+      loadDetail();
+    }).catch(function(){
+      showError("Couldn’t reach Vyrelith just now — nothing’s lost.", loadPatients);
+    });
+  }
+
+  function selectPatient(id){
+    if (pending || id === patientId) return;
+    patientId = id;
+    syncUrl();
+    lsSet(id);
+    renderAccount();
+    loadDetail();
+  }
+
+  function loadDetail(){
+    ta.disabled = true; sendBtn.disabled = true;
+    chatBox.textContent = "";
+    chatBox.append(el("div","empty","One moment…"));
+    api("/api/patients/" + encodeURIComponent(patientId)).then(function(d){
+      hideError();
+      detail = d;
+      renderChat();
+      renderRecord();
+      ta.disabled = false; sendBtn.disabled = false;
+    }).catch(function(){
+      showError("Couldn’t load your check-ins right now.", loadDetail);
+    });
+  }
+
+  // ---------- chat rendering ----------
+  function escBanner(escalation){
+    if (!escalation || escalation === "none") return null;
+    var map = {
+      routine_visit: ["esc-routine", "Heads up", "Worth booking a visit"],
+      urgent_visit:  ["esc-urgent", "Please note", "Your care team has been alerted and will reach out"],
+      emergency:     ["esc-emergency", "Important", "Please seek urgent care now — your care team has been notified"]
+    };
+    var m = map[escalation];
+    if (!m) return null;
+    return el("div","esc-banner " + m[0], el("span","micro",m[1]), el("span",null,m[2]));
+  }
+
+  // "✓ Sent to …" confirmations — connected-workflow copy only.
+  // Never renders clinician_summary / flags / anomalies.
+  function notifCard(agent){
+    var list = agent && agent.notifications;
+    if (!Array.isArray(list) || !list.length) return null;
+    var card = el("div","notif", el("div","micro","Your care team is in the loop"));
+    list.forEach(function(n){
+      var urg = String((n && n.urgency) || "routine").toLowerCase();
+      if (urg !== "urgent" && urg !== "emergency") urg = "routine";
+      card.append(el("div","notif-row",
+        el("span","tick","✓"),
+        el("span","to","Sent to " + ((n && n.to) || "your care team")),
+        el("span","notif-chip u-" + urg, urg)));
+    });
+    card.append(el("div","notif-note","Delivered — their team will see this."));
+    return card;
+  }
+
+  // Everything that follows the reply bubble (used after streaming too).
+  function renderAgentExtras(agent, container){
+    var a = agent || {};
+    var notif = notifCard(a);
+    if (notif) container.append(notif);
+    if (Array.isArray(a.follow_up_questions) && a.follow_up_questions.length){
+      var row = el("div","fups");
+      a.follow_up_questions.forEach(function(q){
+        var c = el("button","fup", q);
+        c.type = "button";
+        c.addEventListener("click", function(){
+          ta.value = 'Re "' + q + '": ' + ta.value;
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = ta.value.length;
+        });
+        row.append(c);
+      });
+      container.append(row);
+    }
+    if (Array.isArray(a.advice) && a.advice.length){
+      var ul = el("ul");
+      a.advice.forEach(function(item){ ul.append(el("li",null,item)); });
+      container.append(el("div","advice", el("div","micro","Things that might help"), ul));
+    }
+    var banner = escBanner(a.escalation);
+    if (banner) container.append(banner);
+  }
+
+  function renderAgentParts(agent, container){
+    var a = agent || {};
+    if (a.reply) container.append(el("div","bubble agent", a.reply));
+    renderAgentExtras(a, container);
+  }
+
+  function renderCheckin(c, container){
+    if (c.at) container.append(el("div","stamp", fmtTime(c.at)));
+    container.append(el("div","bubble patient", c.patient_message || ""));
+    renderAgentParts(c.agent, container);
+  }
+
+  function renderChat(){
+    chatBox.textContent = "";
+    var cs = (detail && detail.checkins) || [];
+    if (!cs.length){
+      chatBox.append(el("div","empty",
+        "Hi " + firstName() + " — whenever you’re ready, tell Vyrelith how things are going."));
+      return;
+    }
+    cs.forEach(function(c){ renderCheckin(c, chatBox); });
+    scrollDown();
+  }
+
+  function scrollDown(){ chatBox.scrollTop = chatBox.scrollHeight; }
+
+  // ---------- my record ----------
+  function latestRecord(){
+    var cs = (detail && detail.checkins) || [];
+    for (var i = cs.length - 1; i >= 0; i--){
+      if (cs[i].agent && cs[i].agent.record_update) return cs[i].agent;
+    }
+    return null;
+  }
+
+  function sevBar(sev){
+    var s = Math.max(0, Math.min(10, Number(sev) || 0));
+    var b = el("div","bar" + (s >= 7 ? " hi" : s >= 4 ? " mid" : ""));
+    var f = el("i");
+    f.style.width = (s * 10) + "%";
+    b.append(f);
+    return b;
+  }
+
+  function renderRecord(){
+    var agent = latestRecord();
+    if (!agent){ recordCard.hidden = true; return; }
+    var r = agent.record_update;
+    recordCard.hidden = false;
+    recordBody.textContent = "";
+
+    if (r.pain_0_10 != null){
+      recordBody.append(el("div","dial",
+        el("div","num", r.pain_0_10),
+        el("div","cap","Pain right now, out of 10")));
+    }
+    if (Array.isArray(r.symptoms) && r.symptoms.length){
+      var wrap = el("div");
+      wrap.append(el("div","rec-label","How things feel"));
+      r.symptoms.forEach(function(s){
+        wrap.append(el("div","symrow",
+          el("span","nm", s.name || "", s.location ? el("span","loc", " · " + s.location) : null),
+          sevBar(s.severity_0_10)));
+      });
+      recordBody.append(wrap);
+    }
+    if (Array.isArray(r.sites) && r.sites.length){
+      var sc = el("div");
+      sc.append(el("div","rec-label","Places on my body"));
+      var chips = el("div","chips");
+      r.sites.forEach(function(site){ chips.append(el("span","chip-site", site)); });
+      sc.append(chips);
+      recordBody.append(sc);
+    }
+    if (Array.isArray(r.meds_taken) && r.meds_taken.length){
+      var mc = el("div");
+      mc.append(el("div","rec-label","My medicines"));
+      mc.append(el("div","meds-line", r.meds_taken.join(" · ")));
+      recordBody.append(mc);
+    }
+    var banner = escBanner(agent.escalation);
+    if (banner) recordBody.append(banner);
+  }
+
+  // ---------- SSE stream consumption ----------
+  // Parses `event:` / `data:` frames from a fetch body. Frames are separated
+  // by a blank line; we buffer raw text and only dispatch on "\n\n", so frames
+  // split across network chunks reassemble correctly. Falls back to plain JSON
+  // when the server hasn't been upgraded (content-type check).
+  function postCheckin(body, handlers){
+    return fetch("/api/checkins", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(body)
+    }).then(function(r){
+      var ct = (r.headers.get("content-type") || "").toLowerCase();
+      if (ct.indexOf("text/event-stream") === -1){
+        // Non-SSE fallback: v1 JSON shape {checkin, delta}
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().then(function(res){ handlers.done(res); });
+      }
+      if (!r.ok || !r.body) throw new Error("HTTP " + r.status);
+
+      var reader = r.body.getReader();
+      var dec = new TextDecoder();
+      var buf = "";
+      var settled = false;
+
+      function dispatch(frame){
+        if (settled) return;
+        var ev = "message", dataLines = [];
+        frame.split("\n").forEach(function(line){
+          if (line.lastIndexOf("event:", 0) === 0) ev = line.slice(6).trim();
+          else if (line.lastIndexOf("data:", 0) === 0) dataLines.push(line.slice(5).replace(/^ /, ""));
+        });
+        if (!dataLines.length) return;
+        var data;
+        try { data = JSON.parse(dataLines.join("\n")); } catch(e){ return; }
+        if (ev === "reply_delta"){
+          handlers.delta(typeof data.text === "string" ? data.text : "");
+        } else if (ev === "done"){
+          settled = true;
+          handlers.done(data);
+        } else if (ev === "error"){
+          settled = true;
+          handlers.fail(new Error(data.message || "stream error"));
+        }
+      }
+
+      function drain(){
+        // Normalize CRLF each pass; a trailing "\r" pairs with the next chunk's "\n".
+        buf = buf.replace(/\r\n/g, "\n");
+        var idx;
+        while (!settled && (idx = buf.indexOf("\n\n")) !== -1){
+          var frame = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          dispatch(frame);
+        }
+      }
+
+      function pump(){
+        return reader.read().then(function(step){
+          if (step.done){
+            buf += dec.decode();
+            drain();
+            if (buf.trim()) dispatch(buf.replace(/\r\n/g, "\n")); // final frame w/o trailing blank line
+            if (!settled) throw new Error("stream ended without done");
+            return;
+          }
+          buf += dec.decode(step.value, {stream:true});
+          drain();
+          if (settled){ reader.cancel().catch(function(){}); return; }
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  // ---------- sending ----------
+  var thinkingNode = null;
+  function showThinking(){
+    thinkingNode = el("div","thinking", el("span","orb"), "Vyrelith is taking a look…");
+    chatBox.append(thinkingNode);
+    scrollDown();
+  }
+  function hideThinking(){
+    if (thinkingNode){ thinkingNode.remove(); thinkingNode = null; }
+  }
+
+  function setPending(v){
+    pending = v;
+    ta.disabled = v;
+    sendBtn.disabled = v;
+  }
+
+  function send(message, alreadyShown){
+    if (!patientId || pending) return;
+    var msg = (message != null ? message : ta.value).trim();
+    if (!msg) return;
+
+    var empty = document.getElementById("chatEmpty");
+    if (empty) empty.remove();
+    var placeholder = chatBox.querySelector(".empty");
+    if (placeholder) placeholder.remove();
+
+    setPending(true);
+    ta.value = "";
+    if (!alreadyShown){
+      chatBox.append(el("div","stamp", fmtTime(new Date().toISOString())));
+      chatBox.append(el("div","bubble patient", msg));
+    }
+    showThinking(); // pre-first-token wait only
+
+    var streamBubble = null, streamTextNode = null, streamCaret = null, streamText = "";
+    var finished = false;
+
+    function onDelta(text){
+      if (finished || !text) return;
+      if (!streamBubble){
+        hideThinking(); // first token arrived — the live bubble takes over
+        streamTextNode = document.createTextNode("");
+        streamCaret = el("span","scaret");
+        streamBubble = el("div","bubble agent", streamTextNode, streamCaret);
+        chatBox.append(streamBubble);
+      }
+      streamText += text;
+      streamTextNode.nodeValue = streamText;
+      scrollDown();
+    }
+
+    function onDone(res){
+      if (finished) return;
+      finished = true;
+      hideThinking();
+      setPending(false);
+      if (detail){
+        detail.checkins = detail.checkins || [];
+        detail.checkins.push(res.checkin);
+      }
+      var agent = (res.checkin && res.checkin.agent) || {};
+      if (streamBubble){
+        if (streamCaret) streamCaret.remove();
+        var finalReply = agent.reply != null ? String(agent.reply) : streamText;
+        if (finalReply !== streamText) streamTextNode.nodeValue = finalReply;
+        renderAgentExtras(agent, chatBox); // structured extras beneath the streamed reply
+      } else {
+        renderAgentParts(agent, chatBox); // JSON fallback / no deltas seen
+      }
+      renderRecord();
+      scrollDown();
+      ta.focus();
+    }
+
+    function onFail(){
+      if (finished) return;
+      finished = true;
+      hideThinking();
+      setPending(false);
+      if (streamBubble) streamBubble.remove(); // partial reply wasn't persisted
+      var retryBtn = el("button",null,"Try again");
+      retryBtn.type = "button";
+      var bubble = el("div","bubble err",
+        "That didn’t go through, but your note is safe. ", retryBtn);
+      retryBtn.addEventListener("click", function(){
+        bubble.remove();
+        send(msg, true);
+      });
+      chatBox.append(bubble);
+      scrollDown();
+    }
+
+    postCheckin({ patientId: patientId, message: msg },
+                { delta: onDelta, done: onDone, fail: onFail })
+      .catch(onFail);
+  }
+
+  sendBtn.addEventListener("click", function(){ send(); });
+  ta.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+  });
+  ta.addEventListener("input", function(){
+    ta.style.height = "auto";
+    ta.style.height = Math.min(120, ta.scrollHeight) + "px";
+  });
+
+  loadPatients();
+})();
+</script>
+</body>
+</html>

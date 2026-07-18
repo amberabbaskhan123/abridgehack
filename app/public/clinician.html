@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyrelith — clinician console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#eae4da; --panel:#f4efe7; --ink:#2b2430; --cream:#faf5ef;
+    --rose:#a84d63; --rose-light:#e7b7c3; --rose-tint:#ede5ee;
+    --sage:#87997f; --sage-text:#6f8367; --sage-tint:#eaefe4;
+    --amber:#dfae5f; --amber-text:#b3822f; --amber-tint:#f7e9dd;
+    --slate:#5f7891; --slate-tint:#e8ecef; --neutral-tint:#f0e8dd;
+    --border:rgba(43,36,48,.1); --muted:rgba(43,36,48,.55);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif; font-size:13px;
+    display:flex; flex-direction:column; overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .micro{font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted);}
+
+  /* ---------- header ---------- */
+  header.top{
+    flex:0 0 auto; background:var(--ink); color:var(--cream);
+    display:flex; align-items:center; gap:14px; padding:12px 18px;
+  }
+  .brand{
+    font-family:'Lora',serif; font-weight:600; font-size:13.5px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--cream); text-decoration:none;
+    white-space:nowrap;
+  }
+  .brand em{font-style:normal; color:var(--rose-light);}
+  header .divider{opacity:.35;}
+  header .sub{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:rgba(250,245,239,.55); white-space:nowrap;
+  }
+  .hd-right{margin-left:auto; display:flex; align-items:center; gap:10px;}
+  #updChip{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--sage-tint); background:rgba(135,153,127,.18); border:1px solid rgba(135,153,127,.45);
+    border-radius:99px; padding:4px 11px; opacity:0; transition:opacity .4s; pointer-events:none;
+  }
+  #updChip.show{opacity:1;}
+
+  /* custom patient dropdown */
+  .dd{position:relative;}
+  .dd-btn{
+    display:flex; align-items:center; gap:9px; cursor:pointer;
+    background:rgba(250,245,239,.08); color:var(--cream);
+    border:1px solid rgba(250,245,239,.25); border-radius:99px; padding:7px 14px;
+    font:600 12.5px 'Archivo',sans-serif; min-width:200px; transition:border-color .15s;
+  }
+  .dd-btn:hover{border-color:var(--rose-light);}
+  .dd-btn .caret{margin-left:auto; font-size:9px; opacity:.6;}
+  .dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+  .dot.none{background:var(--sage);}
+  .dot.routine_visit{background:var(--slate);}
+  .dot.urgent_visit{background:var(--amber);}
+  .dot.emergency{background:var(--rose); box-shadow:0 0 0 3px rgba(168,77,99,.3);}
+  /* on the white dropdown list, #dfae5f is ~2:1 against #fff — use the dark amber there */
+  .dd-list .dot.urgent_visit{background:var(--amber-text);}
+  .dd-list{
+    display:none; position:absolute; right:0; top:calc(100% + 8px); z-index:50;
+    background:#fff; color:var(--ink); border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 14px 34px rgba(43,36,48,.18); min-width:280px; max-height:60vh; overflow-y:auto;
+    padding:6px;
+  }
+  .dd.open .dd-list{display:block;}
+  .dd-row{
+    display:flex; align-items:center; gap:9px; width:100%; text-align:left; cursor:pointer;
+    background:none; border:none; border-radius:9px; padding:9px 11px;
+    font:500 12.5px 'Archivo',sans-serif; color:var(--ink);
+  }
+  .dd-row:hover{background:var(--neutral-tint);}
+  .dd-row.sel{background:var(--rose-tint);}
+  .dd-row .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .dd-row .meta{font-size:11px; color:var(--muted); font-weight:600; white-space:nowrap;}
+  .dd-row .flags{
+    font-size:10.5px; font-weight:700; color:var(--rose); background:var(--rose-tint);
+    border-radius:6px; padding:2px 7px; white-space:nowrap;
+  }
+  .dd-row .flags.zero{color:var(--muted); background:var(--neutral-tint);}
+
+  /* ---------- tab bar ---------- */
+  .tabbar{
+    flex:0 0 auto; display:flex; align-items:center; gap:8px;
+    width:100%; max-width:1440px; margin:0 auto; padding:12px 18px 0;
+  }
+  .tab{
+    display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    border:1px solid rgba(43,36,48,.18); background:transparent; color:var(--muted);
+    border-radius:99px; padding:7px 16px;
+    font:700 11px 'Archivo',sans-serif; letter-spacing:.05em; text-transform:uppercase;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab:hover{border-color:var(--ink); color:var(--ink);}
+  .tab.active{background:var(--ink); border-color:var(--ink); color:var(--cream);}
+  .tabdot{width:7px; height:7px; border-radius:50%; background:var(--amber); animation:pulse 1.4s ease-in-out infinite;}
+
+  /* ---------- error bar ---------- */
+  #errbar{
+    display:none; align-items:center; gap:10px; flex:0 0 auto;
+    margin:10px 18px 0; padding:9px 14px; border-radius:12px;
+    background:var(--rose-tint); border:1px solid rgba(168,77,99,.3);
+    color:var(--rose); font-size:12.5px; font-weight:500;
+  }
+  #errbar.show{display:flex;}
+  #errbar button{
+    margin-left:auto; border:1px solid rgba(168,77,99,.4); background:#fff; color:var(--rose);
+    border-radius:99px; padding:4px 12px; font:600 11.5px 'Archivo',sans-serif; cursor:pointer;
+  }
+
+  /* ---------- views ---------- */
+  .views{flex:1; min-height:0; width:100%; max-width:1440px; margin:0 auto; padding:12px 18px 16px;}
+  .view{height:100%; min-height:0;}
+  .view[hidden]{display:none !important;}
+  #viewToday{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:14px;}
+  .tcol{min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding-bottom:8px;}
+  #viewChart,#viewTrace{overflow-y:auto;}
+  #viewChart .inner{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:12px; padding-bottom:8px; min-height:100%;}
+  #viewTrace .inner{max-width:840px; margin:0 auto; display:flex; flex-direction:column; gap:14px; padding-bottom:8px; min-height:100%;}
+
+  .card{
+    background:#fff; border:1px solid var(--border); border-radius:14px; padding:15px 16px;
+    animation:rise .3s ease both;
+  }
+  .card.panel{background:var(--panel);}
+  .card h3{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:10px;
+  }
+  .empty{
+    margin:auto; padding:40px 24px; text-align:center; max-width:360px; align-self:center;
+    font-family:'Lora',serif; font-style:italic; font-size:18px; color:var(--muted); line-height:1.55;
+  }
+  .empty.small{font-size:14.5px; padding:20px 10px; margin:0 auto;}
+  .card .empty.small{margin:0 auto;}
+
+  /* ---------- chart tab ---------- */
+  .pt-name{font-family:'Lora',serif; font-size:20px; font-weight:500; margin-bottom:3px;}
+  .pt-demo{font-size:12px; color:var(--muted); margin-bottom:10px;}
+  .hurley{
+    display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--rose); background:var(--rose-tint); border-radius:6px; padding:3px 9px;
+  }
+  .listrows{display:flex; flex-direction:column; gap:6px;}
+  .listrows .li{display:flex; gap:8px; font-size:12.5px; line-height:1.45;}
+  .listrows .li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--rose); opacity:.6; margin-top:6px; flex:0 0 auto;}
+  .kv{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px solid rgba(43,36,48,.06); font-size:12.5px;}
+  .kv:last-child{border-bottom:none;}
+  .kv .k{color:var(--muted);}
+  .kv .v{font-weight:600; text-align:right;}
+  details.note{background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden;}
+  details.note summary{
+    list-style:none; cursor:pointer; padding:13px 16px; display:flex; align-items:center; gap:8px;
+  }
+  details.note summary::-webkit-details-marker{display:none;}
+  details.note summary .caret{margin-left:auto; font-size:9px; color:var(--muted); transition:transform .15s;}
+  details.note[open] summary .caret{transform:rotate(180deg);}
+  .notebody{padding:0 16px 15px; font-size:12.5px; line-height:1.55;}
+  .notebody .visitmeta{font-size:11.5px; color:var(--muted); margin-bottom:9px;}
+  .md h3,.md h4,.md h5,.md h6{
+    font:700 10.5px 'Archivo',sans-serif; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--rose); margin:11px 0 4px;
+  }
+  .md p{margin:5px 0;}
+  .md ul{margin:5px 0 5px 16px;}
+  .md li{margin:2px 0;}
+  .avs{margin-top:12px; background:var(--sage-tint); border:1px solid rgba(111,131,103,.25); border-radius:10px; padding:10px 12px;}
+  .avs .micro{color:var(--sage-text); margin-bottom:5px;}
+
+  /* ---------- today: alert strip ---------- */
+  .alert-strip{
+    background:var(--ink); color:var(--cream); border-radius:16px; padding:14px 16px;
+    display:flex; flex-direction:column; gap:9px; animation:rise .3s ease both;
+  }
+  .alert-strip .micro{color:rgba(250,245,239,.55);}
+  .notif-chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .notif{
+    display:inline-flex; align-items:center; gap:8px; border-radius:99px; padding:5px 6px 5px 13px;
+    font-size:11.5px; font-weight:600; color:var(--cream);
+    background:rgba(250,245,239,.1); border:1px solid rgba(250,245,239,.28);
+  }
+  .notif .u{
+    font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    border-radius:99px; padding:2px 8px;
+  }
+  .u-routine{background:var(--slate-tint); color:var(--slate);}
+  .u-urgent{background:var(--amber-tint); color:var(--amber-text);}
+  .u-emergency{background:var(--rose); color:var(--cream); box-shadow:0 0 0 1px rgba(250,245,239,.35);}
+  .alert-esc{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;}
+  .alert-esc .dot{box-shadow:0 0 0 2px rgba(250,245,239,.15);}
+
+  /* ---------- today: big flag cards ---------- */
+  .bigflag{border-radius:16px; padding:16px 18px; border:1px solid var(--border); background:#fff; animation:rise .3s ease both;}
+  .bigflag .fhead{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+  .bigflag .ftype{font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;}
+  .bigflag .fsev{
+    font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:99px; padding:2px 9px; background:rgba(255,255,255,.7); border:1px solid rgba(43,36,48,.12);
+  }
+  .bigflag .frat{font-size:13.5px; line-height:1.55; margin-bottom:10px;}
+  .evq{
+    font-family:'Lora',serif; font-style:italic; font-size:13px; line-height:1.5; color:var(--rose);
+    padding:3px 0 3px 12px; border-left:2px solid rgba(168,77,99,.35); margin:4px 0;
+  }
+  .evc{display:flex; gap:7px; font-size:12.5px; line-height:1.5; color:rgba(43,36,48,.75); margin:3px 0;}
+  .evc .glyph{flex:0 0 auto; font-size:11px; color:var(--slate); padding-top:1px;}
+  .bigflag.sev-info{background:var(--slate-tint); border-color:rgba(95,120,145,.3);}
+  .bigflag.sev-info .ftype{color:var(--slate);}
+  .bigflag.sev-watch{background:var(--amber-tint); border-color:rgba(179,130,47,.35);}
+  .bigflag.sev-watch .ftype{color:var(--amber-text);}
+  .bigflag.sev-urgent{background:var(--rose-tint); border-color:rgba(168,77,99,.35);}
+  .bigflag.sev-urgent .ftype{color:var(--rose);}
+  .bigflag.sev-emergency{background:var(--rose); border-color:var(--rose); color:var(--cream);}
+  .bigflag.sev-emergency .ftype{color:var(--cream);}
+  .bigflag.sev-emergency .fsev{background:rgba(43,36,48,.25); border-color:rgba(250,245,239,.4); color:var(--cream);}
+  .bigflag.sev-emergency .evq{color:var(--cream); border-left-color:rgba(250,245,239,.4);}
+  .bigflag.sev-emergency .evc{color:rgba(250,245,239,.95);}
+  .bigflag.sev-emergency .evc .glyph{color:rgba(250,245,239,.7);}
+  .bigflag.sev-emergency .ev-label{color:rgba(250,245,239,.95);}
+
+  /* ---------- today: delta ---------- */
+  .since-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:2px;}
+  .since-head .title{
+    font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink);
+  }
+  .since-head .vs{font-size:11.5px; color:var(--muted);}
+  .summary-quote{
+    font-family:'Lora',serif; font-style:italic; font-size:16.5px; line-height:1.5;
+    color:var(--ink); border-left:3px solid var(--rose); padding:2px 0 2px 14px; margin:4px 0 2px;
+  }
+  .esc-banner{
+    border-radius:12px; padding:11px 15px; font-size:12.5px; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .esc-banner .micro{margin:0;}
+  .esc-routine_visit{background:var(--slate-tint); border:1px solid rgba(95,120,145,.3); color:var(--slate);}
+  .esc-routine_visit .micro{color:var(--slate);}
+  .esc-urgent_visit{background:var(--amber-tint); border:1px solid rgba(179,130,47,.35); color:var(--amber-text);}
+  .esc-urgent_visit .micro{color:var(--amber-text);}
+  .esc-emergency{background:var(--rose); border:1px solid var(--rose); color:var(--cream);}
+  .esc-emergency .micro{color:var(--cream);}
+  .esc-none{background:var(--sage-tint); border:1px solid rgba(111,131,103,.3); color:var(--sage-text);}
+  .esc-none .micro{color:var(--sage-text);}
+
+  .chgwrap{border-bottom:1px solid rgba(43,36,48,.06);}
+  .chgwrap:last-child{border-bottom:none;}
+  .chgwrap .chg{border-bottom:none;}
+  .chg{display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid rgba(43,36,48,.06); font-size:13px;}
+  .chg:last-child{border-bottom:none;}
+  .chg .lbl{font-weight:600; min-width:120px;}
+  .chg .vals{flex:1; min-width:0; display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .chg .before{color:var(--muted);}
+  .chg .arrow{color:var(--muted); font-size:11px;}
+  .chg .after{font-weight:700;}
+  .chg.d-worse .after{color:var(--rose);}
+  .chg.d-better .after,.chg.d-resolved .after{color:var(--sage-text);}
+  .chg.d-new .after{color:var(--amber-text);}
+  .chg.d-same .after{color:var(--muted); font-weight:500;}
+  .dirchip{
+    font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:6px; padding:2px 7px; flex:0 0 auto;
+  }
+  .d-worse .dirchip{background:var(--rose-tint); color:var(--rose);}
+  .d-better .dirchip,.d-resolved .dirchip{background:var(--sage-tint); color:var(--sage-text);}
+  .d-new .dirchip{background:var(--amber-tint); color:var(--amber-text);}
+  .d-same .dirchip{background:var(--neutral-tint); color:var(--muted);}
+  .chg-quote{
+    font-family:'Lora',serif; font-style:italic; font-size:12px; line-height:1.5;
+    color:rgba(168,77,99,.8); padding:0 2px 9px 130px;
+  }
+
+  details.flag{border-radius:10px; overflow:hidden; border:1px solid transparent;}
+  details.flag summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px;
+    font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    border-radius:6px; padding:5px 11px;
+  }
+  details.flag summary::-webkit-details-marker{display:none;}
+  details.flag[open] summary{border-radius:6px 6px 0 0;}
+  .sev-info summary{background:var(--slate-tint); color:var(--slate);}
+  .sev-watch summary{background:var(--amber-tint); color:var(--amber-text);}
+  .sev-urgent summary{background:var(--rose-tint); color:var(--rose);}
+  .sev-emergency summary{background:var(--rose); color:var(--cream);}
+  details.flag .fbody{
+    background:#fff; border:1px solid var(--border); border-top:none;
+    border-radius:0 0 10px 10px; padding:10px 12px; font-size:12.5px; line-height:1.5;
+  }
+  .fbody .rationale{margin-bottom:7px;}
+  .ev-label{font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .fbody ul{margin-left:16px;}
+  .fbody li{margin:2px 0; color:rgba(43,36,48,.75);}
+  .flagwrap{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;}
+  .cleared{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:11.5px; color:var(--sage-text);}
+  .cleared .c{
+    font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--sage-tint); border-radius:6px; padding:3px 8px; text-decoration:line-through;
+  }
+
+  .anomalies{
+    background:#fff; border:1px solid rgba(179,130,47,.45); border-left:4px solid var(--amber);
+    border-radius:14px; padding:14px 16px; box-shadow:0 6px 18px rgba(223,174,95,.14);
+  }
+  .anomalies h3{color:var(--amber-text); display:flex; align-items:center; gap:7px; margin-bottom:8px;}
+  .anomalies h3 .warn{
+    width:16px; height:16px; border-radius:50%; background:var(--amber-tint);
+    color:var(--amber-text); font-size:11px; display:inline-flex; align-items:center; justify-content:center;
+    font-weight:700; letter-spacing:0;
+  }
+  .anomalies ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .anomalies li{display:flex; gap:9px; font-size:12.5px; line-height:1.5;}
+  .anomalies li::before{content:"◆"; color:var(--amber); font-size:9px; margin-top:4px; flex:0 0 auto;}
+
+  /* ---------- today: what they said ---------- */
+  .said{display:flex; flex-direction:column; gap:6px;}
+  .said .pmsg{align-self:flex-end;}
+
+  /* ---------- today: timeline ---------- */
+  .tl-head{
+    font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--muted); margin:8px 0 0;
+  }
+  details.trow{background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden;}
+  details.trow summary{
+    list-style:none; cursor:pointer; padding:11px 14px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  details.trow summary::-webkit-details-marker{display:none;}
+  details.trow summary .when{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap;}
+  details.trow summary .oneline{
+    flex:1 1 200px; min-width:0; font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  details.trow.small summary{padding:8px 12px;}
+  details.trow.small summary .when{font-size:10px;}
+  details.trow.small summary .oneline{font-size:11.5px; color:rgba(43,36,48,.75);}
+  .minichips{display:flex; gap:5px; flex-wrap:wrap;}
+  .minichip{
+    font-size:10px; font-weight:700; border-radius:6px; padding:2px 7px; white-space:nowrap;
+  }
+  .minichip.d-worse{background:var(--rose-tint); color:var(--rose);}
+  .minichip.d-better,.minichip.d-resolved{background:var(--sage-tint); color:var(--sage-text);}
+  .minichip.d-new{background:var(--amber-tint); color:var(--amber-text);}
+  .minichip.d-same{background:var(--neutral-tint); color:var(--muted);}
+  .trow .tbody{border-top:1px solid rgba(43,36,48,.07); padding:13px 14px; display:flex; flex-direction:column; gap:12px;}
+  .pmsg{
+    background:var(--rose); color:var(--cream); border-radius:16px 16px 4px 16px;
+    padding:10px 14px; font-size:12.5px; line-height:1.5; max-width:520px; align-self:flex-end;
+  }
+  .tsec-label{font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted);}
+
+  /* ---------- today: current state (side) ---------- */
+  .rec-table{display:flex; flex-direction:column;}
+  .rrow{display:flex; gap:10px; padding:7px 0; border-bottom:1px solid rgba(43,36,48,.06); font-size:12.5px;}
+  .rrow:last-child{border-bottom:none;}
+  .rrow .k{width:96px; flex:0 0 auto; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding-top:1px;}
+  .rrow .v{flex:1; min-width:0; line-height:1.45;}
+  .painbig{font-family:'Lora',serif; font-size:22px; font-weight:600; color:var(--rose); line-height:1;}
+  .painbig small{font-size:12px; color:var(--muted); font-family:'Archivo',sans-serif; font-weight:600;}
+  .symrow{display:flex; align-items:center; gap:8px; padding:2px 0; font-size:12.5px;}
+  .symrow .nm{flex:1; min-width:0;}
+  .symrow .loc{color:var(--muted); font-size:11px;}
+  .symrow .st{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted);}
+  .symrow .st.worsening,.symrow .st.new{color:var(--rose);}
+  .symrow .st.improving,.symrow .st.resolved{color:var(--sage-text);}
+  .bar{width:52px; height:5px; border-radius:99px; background:rgba(43,36,48,.1); overflow:hidden; flex:0 0 auto;}
+  .bar i{display:block; height:100%; border-radius:99px; background:var(--sage);}
+  .bar.mid i{background:var(--amber);}
+  .bar.hi i{background:var(--rose);}
+  .chips{display:flex; flex-wrap:wrap; gap:5px;}
+  .chip-site{font-size:11px; font-weight:600; background:var(--neutral-tint); border:1px solid var(--border); border-radius:6px; padding:2px 8px;}
+
+  /* "just updated" delta highlighting (current state) —
+     never repaint escalation banners: their variant colors must stay paired */
+  .upd:not(.esc-banner){background:var(--amber-tint); border-left:2px solid var(--amber);}
+  .upd.e-worse{border-left-color:var(--rose);}
+  .upd.e-better{border-left-color:var(--sage);}
+  .upd.e-new{border-left-color:var(--amber);}
+  .rrow.upd,.symrow.upd{border-radius:0 8px 8px 0; padding-left:8px; padding-right:6px;}
+  .rrow.upd{border-bottom-color:transparent;}
+  .chip-site.upd{border-radius:6px; border-color:rgba(179,130,47,.4); color:var(--amber-text);}
+  .chip-site.upd .sitenew{font-size:9px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--amber-text); margin-left:5px;}
+  .updchip{
+    font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:5px; padding:1px 7px; background:rgba(255,255,255,.85);
+    border:1px solid rgba(43,36,48,.1); flex:0 0 auto; align-self:center;
+  }
+  .updchip.u-worse{color:var(--rose);}
+  .updchip.u-better{color:var(--sage-text);}
+  .updchip.u-new{color:var(--amber-text);}
+  .esc-banner .updchip{margin-left:auto;}
+  .flagnew{
+    font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    background:rgba(255,255,255,.88); color:var(--amber-text);
+    border-radius:5px; padding:1px 6px; margin-left:2px;
+  }
+  .firstnote{
+    font-family:'Lora',serif; font-style:italic; font-size:12.5px; color:var(--amber-text);
+    margin-top:8px; padding-top:8px; border-top:1px dashed rgba(179,130,47,.4);
+  }
+  .amsg{
+    background:#fff; border:1px solid rgba(43,36,48,.08); border-radius:16px 16px 16px 4px;
+    padding:10px 14px; font-size:12.5px; line-height:1.5; max-width:520px; align-self:flex-start;
+  }
+
+  /* ---------- agent trace tab ---------- */
+  .tracecard{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 16px;
+    display:flex; flex-direction:column; gap:10px; animation:rise .3s ease both;
+  }
+  .trhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .trhead .twhen{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); white-space:nowrap;}
+  .trhead .tone{flex:1; min-width:0; font-size:12.5px; color:rgba(43,36,48,.75); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .tsteps{display:flex; flex-direction:column; gap:8px;}
+  .tstep{background:#fff; border:1px solid var(--border); border-radius:12px; padding:11px 13px; display:flex; gap:11px;}
+  .tstep.crit{border-left:3px solid var(--rose);}
+  .tstep .num{font-family:'Lora',serif; font-size:13px; color:var(--muted); flex:0 0 16px; text-align:right; padding-top:2px;}
+  .tstep .tsbody{flex:1; min-width:0;}
+  .tline{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .ttag{font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:6px; padding:2px 7px; flex:0 0 auto;}
+  .tag-intake{background:#ede5ee; color:#a84d63;}
+  .tag-chart{background:#e8ecef; color:#5f7891;}
+  .tag-signals{background:#f7e9dd; color:#b3822f;}
+  .tag-criteria{background:#fff; color:#a84d63; border:1px solid #e7b7c3;}
+  .tag-route{background:#eaefe4; color:#6f8367;}
+  .tag-safety{background:#f0e8dd; color:rgba(43,36,48,.65);}
+  .ttitle{font-size:14px; font-weight:600;}
+  .tdetail{font-size:13px; line-height:1.5; color:rgba(43,36,48,.8); margin-top:3px;}
+  .citepills{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;}
+  .citepill{
+    font-size:11px; font-weight:500; border-radius:99px; padding:2px 10px;
+    background:var(--neutral-tint); border:1px solid var(--border);
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .citepill.pt{font-family:'Lora',serif; font-style:italic; background:var(--rose-tint); color:var(--rose); border-color:rgba(168,77,99,.25);}
+  .trace-pending{font-family:'Lora',serif; font-style:italic; font-size:13.5px; color:var(--muted); animation:pulse 1.6s ease-in-out infinite;}
+  .trace-failed{font-family:'Lora',serif; font-style:italic; font-size:13px; color:var(--muted);}
+
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  @keyframes pulse{0%,100%{opacity:.35;} 50%{opacity:1;}}
+
+  @media (max-width:1020px){
+    body{overflow:auto;}
+    .views{padding:12px;}
+    .view{height:auto; overflow:visible;}
+    #viewToday{display:flex; flex-direction:column;}
+    .tcol{overflow:visible;}
+    .chg-quote{padding-left:12px;}
+    .dd-btn{min-width:0;}
+    header.top{flex-wrap:wrap; row-gap:8px;}
+    header .sub{display:none;}
+    .tabbar{padding:10px 12px 0;}
+  }
+/* "just updated" treatment — everything the model touched in the newest check-in */
+/* excludes .esc-banner: repainting a banner #f7e9dd left its cream/slate/sage text
+   light-on-light — banners keep their own bg and get the box-shadow glow below */
+.upd:not(.esc-banner){ background:#f7e9dd; border-left:2px solid #dfae5f; border-radius:0 8px 8px 0; }
+.upd.d-worse:not(.esc-banner){ border-left-color:#a84d63; }
+.upd.d-better:not(.esc-banner), .upd.d-resolved:not(.esc-banner){ border-left-color:#87997f; }
+.rrow.upd, .symrow.upd{ padding-left:8px; margin-left:-10px; padding-right:6px; }
+.chip-site.upd{ border:1px solid #dfae5f; background:#f7e9dd; }
+.updchip{ display:inline-block; margin-left:6px; padding:1px 7px; border-radius:99px;
+  font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  background:#dfae5f; color:#2b2430; vertical-align:middle; flex:none; }
+.updchip.d-worse{ background:#a84d63; color:#faf5ef; }
+.updchip.d-better, .updchip.d-resolved{ background:#87997f; color:#faf5ef; }
+.flag.upd{ border-left-width:2px; }
+.esc-banner.upd{ box-shadow:0 0 0 2px rgba(223,174,95,.35); }
+.basenote{ margin-top:4px; color:rgba(43,36,48,.55); font-style:italic; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Vyrelith <em>&middot;</em> Clinician Console</a>
+  <span class="sub">Delta-first review · HS triage</span>
+  <div class="hd-right">
+    <span id="updChip">Updated</span>
+    <div class="dd" id="dd">
+      <button class="dd-btn" id="ddBtn" type="button">
+        <span class="dot none" id="ddDot" hidden></span>
+        <span id="ddLabel">Select patient&hellip;</span>
+        <span class="caret">&#9660;</span>
+      </button>
+      <div class="dd-list" id="ddList"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Console views">
+  <button class="tab active" id="tabToday" type="button">Today</button>
+  <button class="tab" id="tabChart" type="button">Chart</button>
+  <button class="tab" id="tabTrace" type="button">Agent trace <span class="tabdot" id="traceTabDot" hidden></span></button>
+</nav>
+
+<div id="errbar" role="alert"><span id="errtext">Couldn&rsquo;t reach the server.</span><button id="errretry" type="button">Retry</button></div>
+
+<div class="views">
+  <section class="view" id="viewToday">
+    <main class="tcol" id="todayMain">
+      <div class="empty">Select a patient to review today&rsquo;s picture.</div>
+    </main>
+    <aside class="tcol" id="todaySide">
+      <div class="empty small">Current state appears here.</div>
+    </aside>
+  </section>
+  <section class="view" id="viewChart" hidden>
+    <div class="inner" id="chartCol">
+      <div class="empty small">Select a patient to load their chart.</div>
+    </div>
+  </section>
+  <section class="view" id="viewTrace" hidden>
+    <div class="inner" id="traceCol">
+      <div class="empty small">Agent traces appear here after a check-in.</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- helpers ----------
+  function el(tag, cls){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    for (var i = 2; i < arguments.length; i++){
+      var k = arguments[i];
+      if (k == null || k === false) continue;
+      if (Array.isArray(k)) { for (var j = 0; j < k.length; j++) if (k[j] != null) n.append(k[j]); }
+      else n.append(k.nodeType ? k : document.createTextNode(String(k)));
+    }
+    return n;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtDT(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return String(iso || "");
+    return d.toLocaleDateString([], {month:"short", day:"numeric"}) + " · " +
+           d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  }
+  function fmtD(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return String(iso || "");
+    return d.toLocaleDateString([], {month:"short", day:"numeric", year:"numeric"});
+  }
+  function api(path, opts){
+    return fetch(path, opts).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function fmtVal(v){
+    if (v == null || v === "") return "—";
+    if (Array.isArray(v)) return v.length ? v.map(fmtVal).join(", ") : "none";
+    if (typeof v === "object") return Object.keys(v).map(function(k){ return k + ": " + fmtVal(v[k]); }).join(", ");
+    return String(v).replace(/_/g, " ");
+  }
+  function nameOf(x){
+    if (x == null) return "";
+    if (typeof x === "string") return x;
+    return x.name || x.display || x.text || x.label ||
+           (x.code && (x.code.text || x.code.display)) || fmtVal(x);
+  }
+
+  // minimal markdown (headings / bold / italics / lists) — escapes FIRST, so safe
+  function mdInline(s){
+    return s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\n]+)\*/g, "<i>$1</i>");
+  }
+  function mdToHtml(md){
+    var lines = esc(String(md)).split(/\r?\n/), out = [], inList = false;
+    function closeList(){ if (inList){ out.push("</ul>"); inList = false; } }
+    for (var i = 0; i < lines.length; i++){
+      var t = lines[i].trim();
+      var h = t.match(/^(#{1,4})\s+(.*)$/);
+      if (h){ closeList(); var lvl = Math.min(6, h[1].length + 2); out.push("<h"+lvl+">"+mdInline(h[2])+"</h"+lvl+">"); continue; }
+      var li = t.match(/^[-*]\s+(.*)$/);
+      if (li){ if (!inList){ out.push("<ul>"); inList = true; } out.push("<li>"+mdInline(li[1])+"</li>"); continue; }
+      if (!t){ closeList(); continue; }
+      closeList(); out.push("<p>"+mdInline(t)+"</p>");
+    }
+    closeList();
+    return out.join("");
+  }
+
+  function sevBar(sev){
+    var s = Math.max(0, Math.min(10, Number(sev) || 0));
+    var b = el("div","bar" + (s >= 7 ? " hi" : s >= 4 ? " mid" : ""));
+    var f = el("i"); f.style.width = (s * 10) + "%";
+    b.append(f);
+    return b;
+  }
+
+  var ESC_TEXT = {
+    routine_visit: "Routine visit advised",
+    urgent_visit:  "Urgent visit — contact within 48h",
+    emergency:     "Emergency — patient told to seek urgent care now",
+    none:          "De-escalated — no visit needed"
+  };
+  function escalationBanner(before, after){
+    var b = el("div","esc-banner esc-" + (after || "none"),
+      el("span","micro","Escalation"),
+      el("span",null, fmtVal(before) + " → " + fmtVal(after) + " · " + (ESC_TEXT[after] || "")));
+    return b;
+  }
+
+  // evidence line: `patient: "…"` → quoted italic; `chart: …` → chart glyph row
+  function evidenceLine(e){
+    var s = nameOf(e);
+    if (/^patient:/i.test(s)){
+      var q = s.replace(/^patient:\s*/i, "").replace(/^["“]/, "").replace(/["”]$/, "");
+      return el("div","evq","“" + q + "”");
+    }
+    if (/^chart:/i.test(s)){
+      return el("div","evc", el("span","glyph","▦"), el("span",null, s.replace(/^chart:\s*/i, "")));
+    }
+    return el("div","evc", el("span",null, s));
+  }
+
+  function flagDetails(f, prefix){
+    var sev = (f && f.severity) || "info";
+    var d = el("details","flag sev-" + sev);
+    var sum = el("summary",null, (prefix ? prefix + " " : "") + fmtVal(f.type) + " · " + fmtVal(sev));
+    d.append(sum);
+    var body = el("div","fbody");
+    if (f.rationale) body.append(el("div","rationale", f.rationale));
+    if (Array.isArray(f.evidence) && f.evidence.length){
+      body.append(el("div","ev-label","Evidence"));
+      f.evidence.forEach(function(e){ body.append(evidenceLine(e)); });
+    }
+    if (!f.rationale && !(f.evidence && f.evidence.length)) body.append(el("div","rationale","No rationale provided."));
+    d.append(body);
+    return d;
+  }
+
+  // large severity-colored flag card (Today hero)
+  function bigFlagCard(f){
+    var sev = (f && f.severity) || "info";
+    var card = el("div","bigflag sev-" + sev);
+    card.append(el("div","fhead",
+      el("span","ftype", fmtVal((f && f.type) || "flag")),
+      el("span","fsev", fmtVal(sev))));
+    if (f && f.rationale) card.append(el("div","frat", f.rationale));
+    if (f && Array.isArray(f.evidence) && f.evidence.length){
+      card.append(el("div","ev-label","Evidence"));
+      f.evidence.forEach(function(e){ card.append(evidenceLine(e)); });
+    }
+    return card;
+  }
+
+  function changeRow(c){
+    var row = el("div","chg d-" + (c.direction || "same"),
+      el("span","lbl", c.label || c.field || ""),
+      el("span","vals",
+        el("span","before", fmtVal(c.before)),
+        el("span","arrow","→"),
+        el("span","after", fmtVal(c.after))),
+      el("span","dirchip", c.direction || "same"));
+    var wrap = el("div","chgwrap", row);
+    if (c.quote) wrap.append(el("div","chg-quote","“" + String(c.quote) + "”"));
+    return wrap;
+  }
+
+  function miniChip(c){
+    var lbl = String(c.label || c.field || "").toLowerCase();
+    var txt = lbl + " " + shortVal(c.before) + "→" + shortVal(c.after);
+    return el("span","minichip d-" + (c.direction || "same"), txt);
+  }
+  function shortVal(v){
+    var s = fmtVal(v);
+    return s.length > 14 ? s.slice(0, 13) + "…" : s;
+  }
+
+  function recordTable(r, hl){
+    var box = el("div","rec-table");
+    if (!r){ box.append(el("div","empty small","No record yet.")); return box; }
+    if (hl && hl.baseline) hl = null; // first check-in: everything is new; highlighting all = highlighting nothing
+    function row(k, v, dir){
+      var rr = el("div","rrow" + (dir ? " upd d-" + dir : ""), el("span","k",k), el("div","v", v));
+      if (dir) rr.append(updChipEl(dir));
+      box.append(rr);
+    }
+    function fdir(field){ return hl && hl.fields[field]; }
+
+    if (r.pain_0_10 != null)
+      row("Pain", el("span","painbig", String(r.pain_0_10), el("small"," / 10")), fdir("pain_0_10"));
+    if (Array.isArray(r.symptoms) && r.symptoms.length){
+      var sw = el("div");
+      r.symptoms.forEach(function(s){
+        var key = String(s.name || "").toLowerCase().trim() + "|" + String(s.location || "").toLowerCase().trim();
+        var dir = hl && hl.syms[key];
+        var sr = el("div","symrow" + (dir ? " upd d-" + dir : ""),
+          el("span","nm", s.name || "", s.location ? el("span","loc"," · " + s.location) : null),
+          sevBar(s.severity_0_10),
+          s.status ? el("span","st " + s.status, s.status) : null);
+        if (dir) sr.append(updChipEl(dir));
+        sw.append(sr);
+      });
+      row("Symptoms", sw);
+    }
+    if (Array.isArray(r.sites) && r.sites.length){
+      var ch = el("div","chips");
+      r.sites.forEach(function(s){
+        var isNew = hl && hl.sitesNew[String(s).toLowerCase().trim()];
+        ch.append(el("span","chip-site" + (isNew ? " upd d-new" : ""), s));
+      });
+      row("Sites", ch, fdir("sites"));
+    }
+    if (r.drainage != null) row("Drainage", fmtVal(r.drainage), fdir("drainage"));
+    if (r.new_lesion_count != null) row("New lesions", fmtVal(r.new_lesion_count), fdir("new_lesion_count"));
+    row("Systemic", fmtVal(r.systemic), fdir("systemic"));
+    if (r.triggers != null) row("Triggers", fmtVal(r.triggers));
+    if (r.meds_taken != null) row("Meds taken", fmtVal(r.meds_taken));
+    row("Adherence", fmtVal(r.med_adherence), fdir("med_adherence"));
+    if (r.functional_impact) row("Function", r.functional_impact);
+    if (r.mood) row("Mood", r.mood);
+    return box;
+  }
+
+  // ---------- state ----------
+  var patients = [];
+  var selectedId = new URLSearchParams(location.search).get("patient");
+  var detail = null;
+  var lastKey = null;
+
+  var todayMain = document.getElementById("todayMain");
+  var todaySide = document.getElementById("todaySide");
+  var chartCol = document.getElementById("chartCol");
+  var traceCol = document.getElementById("traceCol");
+  var dd = document.getElementById("dd");
+  var ddBtn = document.getElementById("ddBtn");
+  var ddList = document.getElementById("ddList");
+  var ddLabel = document.getElementById("ddLabel");
+  var ddDot = document.getElementById("ddDot");
+  var updChip = document.getElementById("updChip");
+  var errbar = document.getElementById("errbar");
+  var errtext = document.getElementById("errtext");
+  var errretry = document.getElementById("errretry");
+
+  var errRetryFn = null;
+  function showError(msg, fn){
+    errtext.textContent = msg; errRetryFn = fn || null;
+    errretry.style.display = fn ? "" : "none";
+    errbar.classList.add("show");
+  }
+  function hideError(){ errbar.classList.remove("show"); }
+  errretry.addEventListener("click", function(){ hideError(); if (errRetryFn) errRetryFn(); });
+
+  // ---------- tabs ----------
+  var tabToday = document.getElementById("tabToday");
+  var tabChart = document.getElementById("tabChart");
+  var tabTrace = document.getElementById("tabTrace");
+  var traceTabDot = document.getElementById("traceTabDot");
+  var viewToday = document.getElementById("viewToday");
+  var viewChart = document.getElementById("viewChart");
+  var viewTrace = document.getElementById("viewTrace");
+  function setTab(name){
+    tabToday.classList.toggle("active", name === "today");
+    tabChart.classList.toggle("active", name === "chart");
+    tabTrace.classList.toggle("active", name === "trace");
+    viewToday.hidden = name !== "today";
+    viewChart.hidden = name !== "chart";
+    viewTrace.hidden = name !== "trace";
+  }
+  tabToday.addEventListener("click", function(){ setTab("today"); });
+  tabChart.addEventListener("click", function(){ setTab("chart"); });
+  tabTrace.addEventListener("click", function(){ setTab("trace"); });
+  setTab("today");
+
+  // ---------- dropdown ----------
+  ddBtn.addEventListener("click", function(e){ e.stopPropagation(); dd.classList.toggle("open"); });
+  document.addEventListener("click", function(){ dd.classList.remove("open"); });
+
+  function renderDropdown(){
+    ddList.textContent = "";
+    if (!patients.length){
+      ddList.append(el("div","dd-row","No patients found."));
+      return;
+    }
+    patients.forEach(function(p){
+      var flags = Number(p.open_flags) || 0;
+      var row = el("button","dd-row" + (p.id === selectedId ? " sel" : ""),
+        el("span","dot " + (p.escalation || "none")),
+        el("span","nm", p.name),
+        el("span","meta", (p.age != null ? p.age : "") + (p.hurley_stage ? " · Hurley " + p.hurley_stage : "")),
+        el("span","flags" + (flags ? "" : " zero"), flags + (flags === 1 ? " flag" : " flags")));
+      row.type = "button";
+      row.addEventListener("click", function(e){
+        e.stopPropagation();
+        dd.classList.remove("open");
+        selectPatient(p.id);
+      });
+      ddList.append(row);
+    });
+    var sel = patients.find(function(p){ return p.id === selectedId; });
+    if (sel){
+      ddLabel.textContent = sel.name + " · " + (Number(sel.open_flags) || 0) + " open";
+      ddDot.hidden = false;
+      ddDot.className = "dot " + (sel.escalation || "none");
+    } else {
+      ddLabel.textContent = "Select patient…";
+      ddDot.hidden = true;
+    }
+  }
+
+  function loadPatients(){
+    return api("/api/patients").then(function(list){
+      hideError();
+      patients = list;
+      renderDropdown();
+    }).catch(function(){
+      showError("Couldn’t load the patient list.", init);
+      throw new Error("patients failed");
+    });
+  }
+
+  function selectPatient(id){
+    selectedId = id;
+    lastKey = null;
+    var u = new URL(location.href);
+    u.searchParams.set("patient", id);
+    history.replaceState(null, "", u);
+    renderDropdown();
+    loadDetail(false);
+  }
+
+  // key includes trace statuses so async trace arrival triggers a re-render
+  function checkinKey(d){
+    var cs = (d && d.checkins) || [];
+    var traces = cs.map(function(c){ return (c.trace && c.trace.status) || "-"; }).join(",");
+    return cs.length + ":" + (cs.length ? cs[cs.length - 1].at : "") + ":" + traces;
+  }
+
+  function loadDetail(isPoll){
+    if (!selectedId) return;
+    if (!isPoll){
+      todayMain.textContent = "";
+      todayMain.append(el("div","empty","Loading…"));
+    }
+    api("/api/patients/" + encodeURIComponent(selectedId)).then(function(d){
+      hideError();
+      var key = checkinKey(d);
+      var changed = key !== lastKey;
+      detail = d;
+      if (changed || !isPoll){
+        lastKey = key;
+        renderAll();
+        if (isPoll && changed){
+          flashUpdated();
+          loadPatients(); // refresh dropdown counts
+        }
+      }
+    }).catch(function(){
+      if (!isPoll) showError("Couldn’t load this chart.", function(){ loadDetail(false); });
+    });
+  }
+
+  function flashUpdated(){
+    updChip.classList.add("show");
+    setTimeout(function(){ updChip.classList.remove("show"); }, 3500);
+  }
+
+  // ---------- render: Chart tab ----------
+  function renderChart(){
+    chartCol.textContent = "";
+    var f = (detail && detail.fhir) || {};
+    var demo = (detail && detail.demographics) || {};
+    var listP = patients.find(function(p){ return p.id === selectedId; }) || {};
+
+    var head = el("div","card panel");
+    head.append(el("div","pt-name", demo.name || listP.name || "—"));
+    head.append(el("div","pt-demo",
+      (demo.age != null ? demo.age + " yrs" : "") +
+      (demo.gender ? " · " + demo.gender : "")));
+    if (listP.hurley_stage) head.append(el("span","hurley","Hurley stage " + listP.hurley_stage));
+    chartCol.append(head);
+
+    var team = f.care_team || [];
+    if (team.length){
+      var tc = el("div","card"); tc.append(el("h3",null,"Care team"));
+      team.forEach(function(x){
+        tc.append(el("div","kv", el("span","k", fmtVal(x.role || "member")), el("span","v", nameOf(x))));
+      });
+      chartCol.append(tc);
+    }
+    var conds = f.conditions || listP.conditions || [];
+    if (conds.length){
+      var c = el("div","card"); c.append(el("h3",null,"Conditions"));
+      var lr = el("div","listrows");
+      conds.forEach(function(x){ lr.append(el("div","li", nameOf(x))); });
+      c.append(lr); chartCol.append(c);
+    }
+    var meds = f.medications || listP.medications || [];
+    if (meds.length){
+      var m = el("div","card"); m.append(el("h3",null,"Medications"));
+      var mr = el("div","listrows");
+      meds.forEach(function(x){ mr.append(el("div","li", nameOf(x))); });
+      m.append(mr); chartCol.append(m);
+    }
+    var obs = f.observations_recent || [];
+    if (obs.length){
+      var o = el("div","card"); o.append(el("h3",null,"Recent observations"));
+      obs.forEach(function(x){
+        var label, value;
+        if (typeof x === "string"){ label = x; value = ""; }
+        else {
+          label = x.label || x.name || x.display || (x.code && (x.code.text || x.code.display)) || "Observation";
+          value = x.value != null ? x.value : (x.result != null ? x.result : x.valueString);
+          if (x.valueQuantity) value = x.valueQuantity.value + (x.valueQuantity.unit ? " " + x.valueQuantity.unit : "");
+          if (value != null && x.unit) value = value + " " + x.unit;
+        }
+        o.append(el("div","kv", el("span","k", label), el("span","v", fmtVal(value))));
+      });
+      chartCol.append(o);
+    }
+    if (f.encounter_note || f.after_visit_summary){
+      var note = el("details","note");
+      note.append(el("summary",null, el("span","micro","Last clinic note"), el("span","caret","▼")));
+      var nb = el("div","notebody");
+      if (f.visit_title || f.visit_date){
+        nb.append(el("div","visitmeta",
+          (f.visit_title || "Visit") + (f.visit_date ? " · " + fmtD(f.visit_date) : "")));
+      }
+      if (f.encounter_note){
+        var md = el("div","md");
+        md.innerHTML = mdToHtml(f.encounter_note); // escaped inside mdToHtml
+        nb.append(md);
+      }
+      if (f.after_visit_summary){
+        var avs = el("div","avs");
+        avs.append(el("div","micro","After-visit summary"));
+        var avsmd = el("div","md");
+        avsmd.innerHTML = mdToHtml(f.after_visit_summary);
+        avs.append(avsmd);
+        nb.append(avs);
+      }
+      note.append(nb);
+      chartCol.append(note);
+    }
+    if (!chartCol.children.length) chartCol.append(el("div","empty small","No chart data for this patient."));
+  }
+
+  // ---------- highlight set: everything the model updated in the newest check-in ----------
+  function latestHighlights(){
+    var cs = (detail && detail.checkins) || [];
+    if (!cs.length) return null;
+    var d = deltaFor(cs[cs.length - 1]);
+    if (!d) return null;
+    var hl = { baseline: d.against === "baseline", fields: {}, syms: {}, sitesNew: {}, systemicNew: false,
+               flagsNew: {}, escalation: null };
+    (d.changes || []).forEach(function(c){
+      var dir = c.direction || "new";
+      if (c.field === "symptoms"){
+        var m = /^Symptom:\s*(.*?)(?:\s*\((.*)\))?$/.exec(c.label || "");
+        if (m) hl.syms[(m[1] || "").toLowerCase().trim() + "|" + (m[2] || "").toLowerCase().trim()] = dir;
+      } else if (c.field === "sites"){
+        if (dir === "new" && c.after != null) hl.sitesNew[String(c.after).toLowerCase().trim()] = true;
+        hl.fields.sites = hl.fields.sites || dir;
+      } else if (c.field === "systemic"){
+        hl.systemicNew = true; hl.fields.systemic = hl.fields.systemic || dir;
+      } else {
+        hl.fields[c.field] = dir;
+      }
+    });
+    (d.new_flags || []).forEach(function(f){
+      hl.flagsNew[fmtVal(f.type) + "|" + fmtVal(f.severity)] = true;
+    });
+    if (d.escalation_change && d.escalation_change.before !== d.escalation_change.after)
+      hl.escalation = d.escalation_change;
+    return hl;
+  }
+  function updChipEl(dir){
+    return el("span","updchip d-" + (dir || "new"), dir === "worse" ? "worse" : dir === "better" ? "better" : dir === "resolved" ? "resolved" : "updated");
+  }
+
+  // ---------- render: Today tab ----------
+  function deltaFor(checkin){
+    var ds = (detail && detail.deltas) || [];
+    for (var i = ds.length - 1; i >= 0; i--) if (ds[i].at === checkin.at) return ds[i];
+    return null;
+  }
+
+  // 1. alert strip — connected-workflow visibility (notifications + escalation)
+  function alertStrip(agent){
+    var notifs = (agent && Array.isArray(agent.notifications)) ? agent.notifications : [];
+    var escState = (agent && agent.escalation) || "none";
+    if (!notifs.length && escState === "none") return null;
+    var strip = el("div","alert-strip");
+    strip.append(el("div","micro", notifs.length ? "Care team notified — connected workflow" : "Escalation"));
+    if (notifs.length){
+      var chips = el("div","notif-chips");
+      notifs.forEach(function(n){
+        var u = String((n && n.urgency) || "routine");
+        var to = nameOf((n && n.to) || (n && n.role) || "care team");
+        var chip = el("span","notif", "Notified: " + to, el("span","u u-" + u, fmtVal(u)));
+        if (n && n.message) chip.setAttribute("title", String(n.message)); // plain attribute, never HTML
+        chips.append(chip);
+      });
+      strip.append(chips);
+    }
+    strip.append(el("div","alert-esc",
+      el("span","dot " + escState),
+      el("span",null,"Escalation: " + (ESC_TEXT[escState] || fmtVal(escState)))));
+    return strip;
+  }
+
+  // shared delta body — used by the timeline expands
+  function renderDeltaBody(delta, agent, container, big){
+    if (agent && agent.clinician_summary)
+      container.append(el("div","summary-quote","“" + agent.clinician_summary + "”"));
+
+    if (delta && delta.escalation_change &&
+        delta.escalation_change.before !== delta.escalation_change.after){
+      container.append(escalationBanner(delta.escalation_change.before, delta.escalation_change.after));
+    }
+
+    var changes = (delta && delta.changes) || [];
+    if (changes.length){
+      var card = el("div","card");
+      card.append(el("h3",null,"What changed"));
+      changes.forEach(function(c){ card.append(changeRow(c)); });
+      container.append(card);
+    } else if (big){
+      container.append(el("div","card",
+        el("div","empty small","No measurable change against the previous record.")));
+    }
+
+    var nf = (delta && delta.new_flags) || [];
+    if (nf.length){
+      var fc = el("div","card");
+      fc.append(el("h3",null,"New flags"));
+      var wrap = el("div","flagwrap");
+      nf.forEach(function(f){ wrap.append(flagDetails(f)); });
+      fc.append(wrap);
+      container.append(fc);
+    }
+    var cf = (delta && delta.cleared_flags) || [];
+    if (cf.length){
+      var cl = el("div","cleared", el("span",null,"Cleared:"));
+      cf.forEach(function(f){ cl.append(el("span","c", fmtVal(f.type) + " · " + fmtVal(f.severity))); });
+      container.append(el("div","card", cl));
+    }
+
+    var an = (agent && agent.anomalies) || [];
+    if (an.length){
+      var ac = el("div","anomalies");
+      ac.append(el("h3",null, el("span","warn","!"), "Oddities / anomalies"));
+      var ul = el("ul");
+      an.forEach(function(a){ ul.append(el("li",null, nameOf(a))); });
+      ac.append(ul);
+      container.append(ac);
+    }
+  }
+
+  function renderToday(){
+    todayMain.textContent = "";
+    todaySide.textContent = "";
+    var cs = (detail && detail.checkins) || [];
+    if (!cs.length){
+      todayMain.append(el("div","empty","No check-ins yet — today’s picture builds from the first one."));
+      todaySide.append(el("div","empty small","No record yet — the current state builds from check-ins."));
+      return;
+    }
+    var newest = cs[cs.length - 1];
+    var agent = newest.agent || {};
+    var delta = deltaFor(newest) ||
+      ((detail.deltas && detail.deltas.length) ? detail.deltas[detail.deltas.length - 1] : null);
+
+    // 1. alert strip (notifications + escalation state)
+    var strip = alertStrip(agent);
+    if (strip) todayMain.append(strip);
+
+    if (agent.clinician_summary)
+      todayMain.append(el("div","summary-quote","“" + agent.clinician_summary + "”"));
+
+    // 2. NEW flags — large severity-colored cards; anomalies keep their prominence
+    var nf = (delta && delta.new_flags) || [];
+    if (nf.length){
+      todayMain.append(el("div","tl-head","New flags"));
+      nf.forEach(function(f){ todayMain.append(bigFlagCard(f)); });
+    }
+    var an = agent.anomalies || [];
+    if (an.length){
+      var ac = el("div","anomalies");
+      ac.append(el("h3",null, el("span","warn","!"), "Oddities / anomalies"));
+      var ul = el("ul");
+      an.forEach(function(a){ ul.append(el("li",null, nameOf(a))); });
+      ac.append(ul);
+      todayMain.append(ac);
+    }
+
+    // 3. since last update — delta rows with provenance quotes
+    var head = el("div","since-head");
+    head.append(el("span","title","Since last update"));
+    if (delta && delta.against === "baseline"){
+      head.append(el("span","vs","First check-in — compared against chart baseline"));
+    } else if (delta && delta.against){
+      head.append(el("span","vs","vs. check-in " + fmtDT(delta.against)));
+    }
+    head.append(el("span","vs","· " + fmtDT(newest.at)));
+    todayMain.append(head);
+
+    if (delta && delta.escalation_change &&
+        delta.escalation_change.before !== delta.escalation_change.after){
+      todayMain.append(escalationBanner(delta.escalation_change.before, delta.escalation_change.after));
+    }
+    var changes = (delta && delta.changes) || [];
+    if (changes.length){
+      var card = el("div","card");
+      card.append(el("h3",null,"What changed"));
+      changes.forEach(function(c){ card.append(changeRow(c)); });
+      todayMain.append(card);
+    } else {
+      todayMain.append(el("div","card",
+        el("div","empty small","No measurable change against the previous record.")));
+    }
+    var cf = (delta && delta.cleared_flags) || [];
+    if (cf.length){
+      var cl = el("div","cleared", el("span",null,"Cleared:"));
+      cf.forEach(function(f){ cl.append(el("span","c", fmtVal(f.type) + " · " + fmtVal(f.severity))); });
+      todayMain.append(el("div","card", cl));
+    }
+
+    // 4. what they said — the raw message right beneath the delta it produced
+    todayMain.append(el("div","tl-head","What they said"));
+    var said = el("div","said");
+    said.append(el("div","tsec-label", fmtDT(newest.at)));
+    said.append(el("div","pmsg", newest.patient_message || ""));
+    todayMain.append(said);
+
+    // 6. collapsed timeline of earlier check-ins
+    var earlier = cs.slice(0, -1).reverse();
+    if (earlier.length){
+      todayMain.append(el("div","tl-head","Earlier check-ins"));
+      earlier.forEach(function(c){
+        var d = deltaFor(c);
+        var row = el("details","trow small");
+        var sum = el("summary");
+        sum.append(el("span","when", fmtDT(c.at)));
+        sum.append(el("span","oneline",
+          (c.agent && c.agent.clinician_summary) || (c.patient_message || "").slice(0, 90)));
+        var chips = el("span","minichips");
+        ((d && d.changes) || []).slice(0, 4).forEach(function(ch){ chips.append(miniChip(ch)); });
+        if (d && d.against === "baseline") chips.append(el("span","minichip d-same","baseline"));
+        sum.append(chips);
+        row.append(sum);
+
+        var body = el("div","tbody");
+        if (d && d.against === "baseline")
+          body.append(el("div","tsec-label","First check-in — compared against chart baseline"));
+        body.append(el("div","tsec-label","Patient message"));
+        body.append(el("div","pmsg", c.patient_message || ""));
+        renderDeltaBody(d, c.agent, body, false);
+        body.append(el("div","tsec-label","Record after this check-in"));
+        body.append(recordTable(c.agent && c.agent.record_update));
+        row.append(body);
+        todayMain.append(row);
+      });
+    }
+
+    // 5. compact current state (side column) — keeps the .upd highlighting
+    renderState();
+  }
+
+  // ---------- render: current state (Today side) ----------
+  function renderState(){
+    var cs = (detail && detail.checkins) || [];
+    if (!cs.length) return;
+    var latest = cs[cs.length - 1];
+    var agent = latest.agent || {};
+
+    var hl = latestHighlights();
+
+    var head = el("div","card panel");
+    head.append(el("h3",null,"Current state"));
+    head.append(el("div",null,
+      el("span","micro","As of " + fmtDT(latest.at))));
+    if (hl && hl.baseline)
+      head.append(el("div","micro basenote","First check-in — all fields newly recorded"));
+    todaySide.append(head);
+
+    var rc = el("div","card");
+    rc.append(recordTable(agent.record_update, hl));
+    todaySide.append(rc);
+
+    var flags = agent.flags || [];
+    var fc = el("div","card");
+    fc.append(el("h3",null,"Open flags"));
+    if (flags.length){
+      var wrap = el("div","flagwrap");
+      flags.forEach(function(f){
+        var isNew = hl && !hl.baseline && hl.flagsNew[fmtVal(f.type) + "|" + fmtVal(f.severity)];
+        var fd = flagDetails(f);
+        if (isNew){ fd.classList.add("upd","d-new"); fd.querySelector("summary").append(el("span","updchip d-new","new")); }
+        wrap.append(fd);
+      });
+      fc.append(wrap);
+    } else {
+      fc.append(el("div","empty small","No open flags."));
+    }
+    todaySide.append(fc);
+
+    if (agent.escalation && agent.escalation !== "none"){
+      var esc2 = el("div","esc-banner esc-" + agent.escalation,
+        el("span","micro","Escalation"),
+        el("span",null, ESC_TEXT[agent.escalation] || fmtVal(agent.escalation)));
+      if (hl && !hl.baseline && hl.escalation){
+        esc2.classList.add("upd", "d-" + (hl.escalation.after === "none" ? "better" : "worse"));
+        esc2.append(updChipEl(hl.escalation.after === "none" ? "better" : "worse"));
+      }
+      todaySide.append(esc2);
+    }
+  }
+
+  // ---------- render: Agent trace tab ----------
+  var TAG_CLS = { intake:"tag-intake", chart:"tag-chart", signals:"tag-signals",
+                  criteria:"tag-criteria", route:"tag-route", safety:"tag-safety" };
+
+  function renderTrace(){
+    traceCol.textContent = "";
+    var cs = (detail && detail.checkins) || [];
+    if (!cs.length){
+      traceCol.append(el("div","empty","No check-ins yet — agent traces appear after the first one."));
+      return;
+    }
+    cs.slice().reverse().forEach(function(c){
+      var card = el("div","tracecard");
+      var head = el("div","trhead");
+      head.append(el("span","twhen", fmtDT(c.at)));
+      var one = (c.agent && c.agent.clinician_summary) || (c.patient_message || "").slice(0, 90);
+      if (one) head.append(el("span","tone", one));
+      card.append(head);
+
+      var t = c.trace;
+      if (!t){
+        card.append(el("div","trace-failed","No trace recorded for this check-in."));
+      } else if (t.status === "pending"){
+        card.append(el("div","trace-pending","trace generating…"));
+      } else if (t.status === "ready" && Array.isArray(t.steps) && t.steps.length){
+        var list = el("div","tsteps");
+        t.steps.forEach(function(s, i){
+          var tag = String((s && s.tag) || "").toLowerCase();
+          var step = el("div","tstep" + (tag === "criteria" ? " crit" : ""));
+          step.append(el("span","num", String(i + 1)));
+          var body = el("div","tsbody");
+          var line = el("div","tline");
+          if (tag) line.append(el("span","ttag " + (TAG_CLS[tag] || "tag-safety"), tag));
+          line.append(el("span","ttitle", (s && s.title) || "Step " + (i + 1)));
+          body.append(line);
+          if (s && s.detail) body.append(el("div","tdetail", s.detail));
+          if (s && Array.isArray(s.citations) && s.citations.length){
+            var pills = el("div","citepills");
+            s.citations.forEach(function(cit){
+              var txt = nameOf(cit); // model-derived — rendered as text, never HTML
+              pills.append(el("span","citepill" + (/^patient:/i.test(txt) ? " pt" : ""), txt));
+            });
+            body.append(pills);
+          }
+          step.append(body);
+          list.append(step);
+        });
+        card.append(list);
+      } else {
+        card.append(el("div","trace-failed","Trace generation failed for this check-in."));
+      }
+      traceCol.append(card);
+    });
+  }
+
+  function renderAll(){
+    renderToday();
+    renderChart();
+    renderTrace();
+    syncFastPoll();
+  }
+
+  // ---------- polling ----------
+  setInterval(function(){
+    if (document.visibilityState === "visible" && selectedId) loadDetail(true);
+  }, 20000);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible" && selectedId) loadDetail(true);
+  });
+
+  // fast poll (5s) while any visible trace is pending; stops when none are
+  var fastTimer = null;
+  function hasPendingTrace(){
+    var cs = (detail && detail.checkins) || [];
+    return cs.some(function(c){ return c.trace && c.trace.status === "pending"; });
+  }
+  function syncFastPoll(){
+    var pending = !!selectedId && hasPendingTrace();
+    if (pending && !fastTimer){
+      fastTimer = setInterval(function(){
+        if (document.visibilityState === "visible" && selectedId) loadDetail(true);
+      }, 5000);
+    } else if (!pending && fastTimer){
+      clearInterval(fastTimer);
+      fastTimer = null;
+    }
+    traceTabDot.hidden = !pending;
+  }
+
+  // ---------- init ----------
+  function init(){
+    loadPatients().then(function(){
+      if (selectedId && patients.some(function(p){ return p.id === selectedId; })){
+        renderDropdown();
+        loadDetail(false);
+      } else {
+        selectedId = null;
+      }
+    }).catch(function(){ /* error already shown */ });
+  }
+  init();
+})();
+</script>
+</body>
+</html>

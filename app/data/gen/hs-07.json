@@ -1,0 +1,1152 @@
+{
+  "id": "4d44824e-a2c8-da37-9bb4-c47baacc75d4::4d44824e-a2c8-da37-b929-42808db62464",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "4d44824e-a2c8-da37-9bb4-c47baacc75d4",
+    "encounter_id": "4d44824e-a2c8-da37-b929-42808db62464",
+    "encounter_reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464",
+    "date": "2025-10-02T16:00:00-04:00",
+    "status": "finished",
+    "visit_type": "Dermatology consultation for skin condition",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 3,
+      "Observation": 15,
+      "Procedure": 2,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 1
+    },
+    "visit_title": "Adolescent dermatology visit — early hidradenitis suppurativa with suspected PCOS, parent present"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "4d44824e-a2c8-da37-9bb4-c47baacc75d4",
+      "name": [
+        {
+          "use": "official",
+          "family": "Whitfield",
+          "given": [
+            "Zoe"
+          ],
+          "prefix": [
+            "Miss"
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "2008-05-30",
+      "address": [
+        {
+          "city": "Greenfield",
+          "state": "WI",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ]
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 4,
+        "Encounter": 5,
+        "Observation": 12,
+        "Procedure": 4,
+        "DiagnosticReport": 3,
+        "MedicationRequest": 2,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Polycystic ovary syndrome (disorder)",
+        "Hirsutism (disorder)",
+        "Acne vulgaris (disorder)"
+      ],
+      "medication_labels": [
+        "Clindamycin phosphate 1% Topical Gel",
+        "Benzoyl peroxide 5% topical wash"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "4d44824e-a2c8-da37-b929-42808db62464",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "4d44824e-a2c8-da37-b929-42808db62464"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185349003",
+              "display": "Dermatology consultation for skin condition"
+            }
+          ],
+          "text": "Dermatology consultation for skin condition"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4",
+        "display": "Miss Zoe Whitfield"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2025-10-02T16:00:00-04:00",
+            "end": "2025-10-02T16:35:00-04:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999992201",
+            "display": "Dr. Solomon Reyes"
+          }
+        }
+      ],
+      "period": {
+        "start": "2025-10-02T16:00:00-04:00",
+        "end": "2025-10-02T16:35:00-04:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|8d566067-ab8a-3755-7f81-cf8012cea8f8",
+            "display": "GREENFIELD PEDIATRIC DERMATOLOGY CLINIC"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|1ea09c07-609d-f5c3-572b-c767a8890244",
+        "display": "GREENFIELD PEDIATRIC DERMATOLOGY CLINIC"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "4d44824e-a2c8-da37-fe80-161e272ed2ab",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "onsetDateTime": "2025-02-01",
+          "recordedDate": "2025-10-02T16:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage I, bilateral axillae (right greater than left), approximately 8-month history; no sinus tracts or scarring yet."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "4d44824e-a2c8-da37-c039-ab94f507e460",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "provisional"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "69878008",
+                "display": "Polycystic ovary syndrome (disorder)"
+              }
+            ],
+            "text": "Polycystic ovary syndrome (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "onsetDateTime": "2025-10-02",
+          "recordedDate": "2025-10-02T16:00:00-04:00",
+          "note": [
+            {
+              "text": "Suspected based on oligomenorrhea since menarche, clinical hirsutism, and acne; total testosterone, LH/FSH ratio, and HbA1c drawn today with results pending. Pelvic ultrasound and endocrinology referral pending for confirmation."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "4d44824e-a2c8-da37-8e3d-aa6f6c4dbf65",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "402727008",
+                "display": "Hirsutism (disorder)"
+              }
+            ],
+            "text": "Hirsutism (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "onsetDateTime": "2024-06-01",
+          "recordedDate": "2025-10-02T16:00:00-04:00"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-65fe-69ef06f12efc",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 36.9,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-6ae6-d24cd25469a3",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 16,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-7a7e-7a2e6be2cca9",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 80,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-c554-9d4c87be1559",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 99,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-4748-b62f5c9ca486",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 72,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 114,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-1f74-49adb5ab54cc",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 79.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-a4ca-29c8b7f7ad3c",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 165.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-b3c5-02b69783718d",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 29.0,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-4321-3868a4a0b280",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 3,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-122d-a3a0bef0a32c",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "266919005",
+                "display": "Never smoked tobacco (finding)"
+              }
+            ],
+            "text": "Never smoked tobacco (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-aa83-dcaaf79838eb",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 9.4,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-098b-0fee209b2f55",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 18,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-c339-bef9b0eb784e",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2986-8",
+                "display": "Testosterone [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "Total testosterone"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "valueQuantity": {
+            "value": 68,
+            "unit": "ng/dL",
+            "system": "http://unitsofmeasure.org",
+            "code": "ng/dL"
+          },
+          "issued": "2025-10-03T09:15:00.442-04:00"
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-8b21-b88579a03953",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "LH/FSH ratio"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-03T09:15:00.442-04:00",
+          "valueQuantity": {
+            "value": 2.6,
+            "unit": "{ratio}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{ratio}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "4d44824e-a2c8-da37-05a1-680212270002",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "4548-4",
+                "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+              }
+            ],
+            "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-03T09:15:00.442-04:00",
+          "valueQuantity": {
+            "value": 5.5,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "4d44824e-a2c8-da37-ea27-1106252129d0",
+          "status": "completed",
+          "code": {
+            "text": "Hurley staging performed, Stage I assigned"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "performedDateTime": "2025-10-02T16:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ]
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "4d44824e-a2c8-da37-7650-f08675f1515c",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "410155009",
+                "display": "Adolescent health screening (procedure)"
+              }
+            ],
+            "text": "Confidential adolescent psychosocial screening (HEADSS-based) performed with parent out of room"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "performedDateTime": "2025-10-02T16:00:00-04:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "4d44824e-a2c8-da37-cb91-ae00f80185b5",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "effectiveDateTime": "2025-10-02T16:00:00-04:00",
+          "issued": "2025-10-02T16:00:00.442-04:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|15ae4ca5-05a7-dabc-338c-746dcac5ada3",
+              "display": "GREENFIELD PEDIATRIC & ADOLESCENT LABS"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:4d44824e-a2c8-da37-aa83-dcaaf79838eb",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:4d44824e-a2c8-da37-098b-0fee209b2f55",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "4d44824e-a2c8-da37-1650-7b3b4358cbdb",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1000048",
+                "display": "Clindamycin phosphate 1% Topical Gel"
+              }
+            ],
+            "text": "Clindamycin phosphate 1% Topical Gel"
+          },
+          "subject": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-9bb4-c47baacc75d4"
+          },
+          "encounter": {
+            "reference": "urn:uuid:4d44824e-a2c8-da37-b929-42808db62464"
+          },
+          "authoredOn": "2025-10-02T16:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996135",
+            "display": "Dr. Solomon Reyes"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Apply to affected axillary skin twice daily"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "DR: Zoe Whitfield, seventeen, here about the bumps under her arms these last few months?\nPT: Yeah.\nDR: I'm Dr. Reyes. This visit's mainly about you, so I'll mostly be talking to you, and you can jump in anytime, even just to correct me. You must be Zoe's mom?\nFAMILY: Karen, yes, I'm her mother. Thank you for fitting us in so quickly, I called three different offices before someone had an opening this soon.\nDR: Glad we could get you in. Zoe, how have you been feeling otherwise, generally?\nPT: Fine.\nDR: Okay. Walk me through the bumps, whenever you're ready. Mom, jump in with anything I miss.\nFAMILY: It started maybe eight months ago. I noticed a bump under her right arm and thought it was a pimple or an ingrown hair, didn't think much of it. Then it happened again, and then two at once, and it seemed like too much of a pattern to be random.\nDR: That instinct was right. Zoe, does it hurt when they show up?\nPT: Sometimes.\nDR: On a scale of one to ten, at its worst?\nPT: I don't know. Like a five maybe.\nDR: That's helpful. Has one ever opened up or drained on its own?\nPT: One did, I think. Once.\nFAMILY: I read about hidradenitis suppurativa online after the second one showed up, and a lot of it matched, the location, the pattern coming back. I also saw it can be connected to PCOS, and I have PCOS, so that got my attention.\nDR: Good research, honestly. Family history matters here, HS does run in families, and there's a documented overlap with PCOS. I want to ask Zoe a few things directly, and then I'll have you step out for a short private part of the visit. That's standard for teenage patients, nothing alarming.\nFAMILY: Sure, of course, whatever's normal procedure.\nDR: Zoe, anything going on with your periods, regular or not?\nPT: Not really regular. I don't track it that closely.\nFAMILY: They've been all over the place since she started, sometimes two months apart, sometimes twice in one month.\nDR: Okay, useful. Zoe, any new hair growth somewhere that bothers you, or acne along the jawline that's been harder to manage?\nPT: ...yeah. Kind of. It's embarrassing.\nDR: It's not something to be embarrassed about here, this is a pretty ordinary set of questions for what you're describing. We'll come back to it. Mind if I look at your armpits now?\nPT: Sure.\nDR: Raising your arm... two small tender bumps on the right, no drainage today, a little redness around them. On the left, one smaller one. No tunnels, no scarring yet, which is good news, this is caught early.\nFAMILY: Is that the mild stage, or...\nDR: Good question. This is Hurley Stage I, the earliest and mildest form, isolated bumps without connecting tunnels or scarring underneath. Catching it now gives us a lot more room to keep it from progressing.\nFAMILY: That's a relief, honestly, I was worried we'd waited too long.\nDR: You didn't. Eight months and acting on it now is good timing. Karen, would you mind stepping out for a few minutes? I check in privately with all my teenage patients, it's routine, not specific to Zoe.\nFAMILY: Of course, I'll be right outside.\nDR: Thanks. Zoe, just us now. How are things otherwise, home, school, stress-wise?\nPT: It's okay. School's a lot but it's fine.\nDR: Any concerns about mood, feeling down, trouble sleeping?\nPT: Not really. I mean, I get stressed but not like, depressed or anything.\nDR: Good to hear. Anything with alcohol, vaping, other substances, just for your health record?\nPT: No, none of that.\nDR: Any questions about your body or relationships, anything you'd rather ask without your mom in the room?\nPT: No, I'm good. Can we just finish the appointment?\nDR: Absolutely, your call. Thanks for talking with me. I'll bring your mom back in.\nPT: Okay.\nDR: Karen, come on back in. Here's where we are. Zoe has early, mild hidradenitis suppurativa, Hurley Stage I, in both armpits. Given the family history and what you've both described with her cycles, hair growth, and acne, I also want to check some bloodwork today for possible PCOS, which can overlap with HS.\nFAMILY: What blood tests specifically?\nDR: Total testosterone, an LH-to-FSH ratio, and a hemoglobin A1c to check blood sugar handling, since PCOS often comes with some insulin resistance. I'll be honest about the LH-to-FSH ratio, it's an older test that used to carry a lot of weight in diagnosing PCOS, but these days we lean more on the clinical picture, the testosterone level, and her cycle history. We'll still send it, it just won't be the deciding factor either way.\nFAMILY: Okay, that makes sense.\nDR: Results usually take a couple of business days. Once they're back, we'll call to go over them, and if anything needs to move faster we'll say so then. I'd also like a referral to adolescent gynecology or endocrinology for a fuller workup, possibly including a pelvic ultrasound, they'll coordinate that piece.\nFAMILY: And for the skin, today?\nDR: For the HS itself, at Hurley Stage I, we start conservatively, a topical clindamycin gel applied twice daily to the affected skin. If PCOS ends up confirmed, there's actually some overlap where certain hormonal treatments, a combined oral contraceptive with the right progestin, or later spironolactone, can help both conditions at once. We're not there yet, that would come after the endocrine workup.\nFAMILY: That makes sense. Zoe, does that sound okay?\nPT: Yeah, that's fine.\nDR: One more thing, for both of you: this isn't caused by anything Zoe did, not hygiene, nothing like that, and starting early gives a really good shot at keeping it mild long-term. I want Zoe to hear that directly from me.\nPT: ...okay. Thanks.\nDR: Of course. Gel starts today, labs today, and I'll see you back in six weeks, sooner if new spots show up or anything starts draining. We'll call as soon as those results land.\nFAMILY: Thank you so much, this was really helpful, I feel like we finally have a direction.\nDR: Glad to help. Take care, Zoe.\nPT: Bye.",
+  "note": "**Subjective:** Zoe Whitfield is a 17-year-old girl presenting with her mother for evaluation of recurrent axillary bumps over approximately 8 months, prompted by maternal recognition of a pattern potentially consistent with hidradenitis suppurativa, informed by the mother's own history of PCOS. Patient interview was brief and largely monosyllabic, characteristic of adolescent visit dynamics; history was substantially supplemented by the accompanying parent, with a confidential portion of the interview conducted with the parent out of the room per standard adolescent care practice, during which the patient denied mood concerns, substance use, and declined further private discussion. History obtained (both parent- and patient-reported) includes bilateral axillary tender nodules, pain up to 5/10 at worst, one episode of spontaneous drainage, oligomenorrhea since menarche, bothersome new hair growth, and jawline acne. No history of sinus tract drainage pattern beyond the single episode noted, no prior treatment attempted.\n\n**Objective:** Cooperative adolescent, appropriate affect, more guarded verbally than nonverbally. BMI 29.0 (overweight for age). Skin exam: right axilla with two small tender inflammatory nodules and mild surrounding erythema, no drainage today; left axilla with one smaller similar nodule. No sinus tracts, no scarring. Hurley Stage I assigned. Mild facial acne along the jawline and clinical hirsutism noted on exam. Labs: CRP 9.4 mg/L (mildly elevated), ESR 18 mm/h (mildly elevated). PCOS workup (total testosterone, LH/FSH ratio, HbA1c) drawn today; results pending at time of this note.\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — Hurley Stage I, bilateral axillae\nEarly, mild disease without sinus tract formation or scarring, approximately 8-month history, caught early with prompt parental recognition and follow-through.\n- Start topical clindamycin 1% gel to affected axillary skin twice daily.\n- Extensive reassurance provided directly to patient that HS is not caused by hygiene or anything she did; early treatment at this stage carries a good prognosis for limiting progression.\n- Follow-up in 6 weeks, sooner if new lesions appear or any lesion begins draining.\n\n### Polycystic ovary syndrome (disorder), suspected\nOligomenorrhea since menarche, clinical hirsutism, jawline acne, and positive maternal history together raise clinical suspicion for PCOS, with recognized epidemiologic overlap with HS; diagnosis rests primarily on this clinical picture plus cycle history rather than on any single lab value.\n- Total testosterone, LH/FSH ratio, and HbA1c drawn today; results pending at time of this note. Plan to call the family once results return (expected within a couple of business days); a total testosterone in the high-normal/borderline range would be consistent with, but not independently diagnostic of, PCOS, and the LH/FSH ratio is an older marker now given less weight than the clinical features and testosterone level.\n- Referral placed to adolescent gynecology/endocrinology for confirmatory workup, including consideration of pelvic ultrasound.\n- Discussed that if PCOS is confirmed, hormonal therapy (combined oral contraceptive or later spironolactone) may benefit both PCOS and HS concurrently; deferred pending specialist workup and lab results.\n\n### Confidential adolescent psychosocial screening\nPerformed privately per standard adolescent care practice; patient denied mood symptoms, substance use, and had no additional confidential concerns to discuss today.",
+  "after_visit_summary": "Visit summary (for Zoe and family)\n\nWhat we discussed\n• Zoe has early, mild hidradenitis suppurativa (Hurley Stage I) in both armpits, caught early, which is good news\n• This is not caused by hygiene, and it is not Zoe's fault\n• Possible PCOS (polycystic ovary syndrome) based on period patterns, hair growth, and acne; blood tests were drawn today to help sort this out, but on their own they won't confirm or rule it out\n\nNext steps\n• Start clindamycin gel on the affected underarm skin twice a day\n• Blood tests (total testosterone, LH/FSH ratio, blood sugar) were drawn today, results are pending; our office will call once they're back (usually a couple of business days) and they'll also be posted to the portal\n• A referral has been placed to adolescent gynecology/endocrinology for a full PCOS workup, which may include a pelvic ultrasound\n• If PCOS is confirmed, some hormonal treatments can help both PCOS and HS symptoms together; this will be discussed after the specialist visit\n• Follow-up here in 6 weeks, sooner if new bumps appear or one starts draining\n• As always, part of the visit was done privately with Zoe; this is standard for all teenage patients and no specific concerns were flagged",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

@@ -1,0 +1,1470 @@
+{
+  "id": "713d2691-f313-89bd-6d7c-b7c36ed741ee::713d2691-f313-89bd-ea72-2cede204b3fc",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "713d2691-f313-89bd-6d7c-b7c36ed741ee",
+    "encounter_id": "713d2691-f313-89bd-ea72-2cede204b3fc",
+    "encounter_reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc",
+    "date": "2025-08-07T11:00:00-04:00",
+    "status": "finished",
+    "visit_type": "Follow-up encounter (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 5,
+      "Observation": 14,
+      "Procedure": 3,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 3,
+      "ImagingStudy": 1
+    },
+    "visit_title": "Hurley Stage III follow-up — poorly controlled disease, discussing surgical referral and biologic switch"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "713d2691-f313-89bd-6d7c-b7c36ed741ee",
+      "name": [
+        {
+          "use": "official",
+          "family": "Fontaine",
+          "given": [
+            "Andre"
+          ],
+          "prefix": [
+            "Mr."
+          ]
+        }
+      ],
+      "gender": "male",
+      "birthDate": "1979-04-19",
+      "address": [
+        {
+          "city": "Detroit",
+          "state": "MI",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "D",
+            "display": "Divorced"
+          }
+        ],
+        "text": "Divorced"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 9,
+        "Encounter": 41,
+        "Observation": 58,
+        "Procedure": 26,
+        "DiagnosticReport": 17,
+        "MedicationRequest": 11,
+        "ImagingStudy": 3,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Dissecting cellulitis of scalp (disorder)",
+        "Major depressive disorder (disorder)",
+        "Seronegative spondyloarthritis (disorder)",
+        "Obesity (disorder)",
+        "Former smoker"
+      ],
+      "medication_labels": [
+        "Doxycycline Hyclate 100 MG Oral Capsule",
+        "Clindamycin 300 MG Oral Capsule",
+        "Rifampin 300 MG Oral Capsule",
+        "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]",
+        "bimekizumab 160 MG/ML Prefilled Syringe [Bimzelx]",
+        "Sertraline 50 MG Oral Tablet"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "713d2691-f313-89bd-ea72-2cede204b3fc",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "713d2691-f313-89bd-ea72-2cede204b3fc"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up encounter (procedure)"
+            }
+          ],
+          "text": "Follow-up encounter (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee",
+        "display": "Mr. Andre Fontaine"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2025-08-07T11:00:00-04:00",
+            "end": "2025-08-07T11:50:00-04:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999997661",
+            "display": "Dr. Tomás Herrera"
+          }
+        }
+      ],
+      "period": {
+        "start": "2025-08-07T11:00:00-04:00",
+        "end": "2025-08-07T11:50:00-04:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|7e5d18b0-f67f-f073-dffe-445fdb053385",
+            "display": "DETROIT ADVANCED DERMATOLOGY & SURGERY INSTITUTE"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|be9c561a-302a-095d-f966-4a2274c09a74",
+        "display": "DETROIT ADVANCED DERMATOLOGY & SURGERY INSTITUTE"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "713d2691-f313-89bd-e9ca-2d005255fa73",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "onsetDateTime": "1998-06-01",
+          "recordedDate": "2025-08-07T11:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            },
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage III, 27-year history, extensive interconnected sinus tracts and rope-like scarring of bilateral axillae, gluteal region, and perianal area; secondary loss of response to adalimumab."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "713d2691-f313-89bd-b0bb-5338cc53afe2",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "402515007",
+                "display": "Dissecting cellulitis of scalp (disorder)"
+              }
+            ],
+            "text": "Dissecting cellulitis of scalp (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "onsetDateTime": "2020-03-01",
+          "recordedDate": "2025-08-07T11:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "41695006",
+                  "display": "Structure of scalp (body structure)"
+                }
+              ],
+              "text": "Structure of scalp (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Follicular occlusion tetrad member; intermittently active with boggy nodules and scarring alopecia patches."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "713d2691-f313-89bd-6ccf-34eed590a75b",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "370143000",
+                "display": "Major depressive disorder (disorder)"
+              }
+            ],
+            "text": "Major depressive disorder (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "onsetDateTime": "2021-05-01",
+          "recordedDate": "2025-08-07T11:00:00-04:00"
+        },
+        {
+          "resourceType": "Condition",
+          "id": "713d2691-f313-89bd-3aee-fe7df9121193",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "239791005",
+                "display": "Seronegative spondyloarthritis (disorder)"
+              }
+            ],
+            "text": "Seronegative spondyloarthritis (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "onsetDateTime": "2022-09-01",
+          "recordedDate": "2025-08-07T11:00:00-04:00",
+          "note": [
+            {
+              "text": "HS-associated inflammatory arthritis with axial stiffness and enthesitis; followed by rheumatology."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "713d2691-f313-89bd-3721-805b4aaacd80",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "414916001",
+                "display": "Obesity (disorder)"
+              }
+            ],
+            "text": "Obesity (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "onsetDateTime": "2015-01-01",
+          "recordedDate": "2025-08-07T11:00:00-04:00"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-a3cc-8073ded394ac",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 37.2,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-1f9f-0d7a0e40a9fe",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 16,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-e424-3ddec66c632d",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 88,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-f70a-f6b182045f87",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 97,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-7759-356d27c81e3a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 88,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 134,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-65af-087211881cdf",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 102.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-bab6-6eb59471e043",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 178.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-1146-81353c0acfae",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 32.2,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-2e2e-71585d6f8830",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 7,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-adbb-f5ab513c9ded",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "8517006",
+                "display": "Former smoker (finding)"
+              }
+            ],
+            "text": "Former smoker (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-21f8-4890dc83fc87",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 38.4,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-39ad-a037605fe9f3",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 46,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-6f71-02a2a24ea327",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "44261-6",
+                "display": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]"
+              }
+            ],
+            "text": "PHQ-9 total score"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 14,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "Moderate depression"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "713d2691-f313-89bd-e0a8-44a466fd38a3",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Dermatology Life Quality Index (DLQI) total score"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "valueQuantity": {
+            "value": 24,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "713d2691-f313-89bd-dea8-012d6d53cfe5",
+          "status": "completed",
+          "code": {
+            "text": "Hurley re-staging: Stage III confirmed, bilateral axillae and gluteal/perianal region"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "performedDateTime": "2025-08-07T11:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            }
+          ]
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "713d2691-f313-89bd-b3f4-72b0dd8145d0",
+          "status": "completed",
+          "code": {
+            "text": "Extended counseling regarding biologic switch and surgical referral"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "performedDateTime": "2025-08-07T11:00:00-04:00"
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "713d2691-f313-89bd-d4dd-edbca1ede3d6",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "454281000124100",
+                "display": "Assessment using Patient Health Questionnaire 9 (procedure)"
+              }
+            ],
+            "text": "PHQ-9 depression screening administered"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "performedDateTime": "2025-08-07T11:00:00-04:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "713d2691-f313-89bd-b418-8c8bedc33ecd",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "effectiveDateTime": "2025-08-07T11:00:00-04:00",
+          "issued": "2025-08-07T11:00:00.775-04:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|13292c7f-1182-ac62-e18a-12b992b6f08e",
+              "display": "MIDWEST DIAGNOSTIC LABORATORIES"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:713d2691-f313-89bd-21f8-4890dc83fc87",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:713d2691-f313-89bd-39ad-a037605fe9f3",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "713d2691-f313-89bd-0a2d-c941908d1a52",
+          "status": "stopped",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1657775",
+                "display": "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]"
+              }
+            ],
+            "text": "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "authoredOn": "2023-02-01T11:00:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999990573",
+            "display": "Dr. Tomás Herrera"
+          },
+          "dosageInstruction": [
+            {
+              "text": "40 mg subcutaneously weekly"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "713d2691-f313-89bd-2095-4aab8edad959",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "2582887",
+                "display": "bimekizumab 160 MG/ML Prefilled Syringe [Bimzelx]"
+              }
+            ],
+            "text": "bimekizumab 160 MG/ML Prefilled Syringe [Bimzelx]"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "authoredOn": "2025-08-07T11:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999990573",
+            "display": "Dr. Tomás Herrera"
+          },
+          "dosageInstruction": [
+            {
+              "text": "320 mg (two 160 mg injections) every 2 weeks through week 16, then every 4 weeks; pending prior authorization"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "713d2691-f313-89bd-fd18-ba92af3c6954",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "312940",
+                "display": "Sertraline 50 MG Oral Tablet"
+              }
+            ],
+            "text": "Sertraline 50 MG Oral Tablet"
+          },
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "authoredOn": "2021-05-15T09:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999990573",
+            "display": "Dr. Tomás Herrera"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 50 mg by mouth once daily"
+            }
+          ]
+        }
+      ],
+      "ImagingStudy": [
+        {
+          "resourceType": "ImagingStudy",
+          "id": "713d2691-f313-89bd-c3fa-9810cfb8c3a6",
+          "identifier": [
+            {
+              "use": "official",
+              "system": "urn:ietf:rfc:3986",
+              "value": "urn:oid:1.2.840.99999999.53882949.5892408189934"
+            }
+          ],
+          "status": "available",
+          "subject": {
+            "reference": "urn:uuid:713d2691-f313-89bd-6d7c-b7c36ed741ee"
+          },
+          "encounter": {
+            "reference": "urn:uuid:713d2691-f313-89bd-ea72-2cede204b3fc"
+          },
+          "started": "2025-07-28T08:30:00-04:00",
+          "numberOfSeries": 1,
+          "numberOfInstances": 1,
+          "procedureCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "429536005",
+                  "display": "Magnetic resonance imaging of pelvis (procedure)"
+                }
+              ],
+              "text": "MRI pelvis with contrast for characterization of gluteal/perianal sinus tract disease"
+            }
+          ],
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|929d5a27-a92b-4368-8702-c732a4752dea",
+            "display": "MIDWEST IMAGING PARTNERS"
+          },
+          "series": [
+            {
+              "uid": "1.2.840.99999999.1.13208682.0694914250236",
+              "number": 1,
+              "modality": {
+                "system": "http://dicom.nema.org/medical/dicom/current/output/chtml/part16/sect_CID_29.html",
+                "code": "MR",
+                "display": "Magnetic Resonance"
+              },
+              "numberOfInstances": 1,
+              "bodySite": {
+                "system": "http://snomed.info/sct",
+                "code": "816094008",
+                "display": "Structure of subcutaneous tissue of perineum (body structure)"
+              },
+              "started": "2025-07-28T08:30:00-04:00",
+              "instance": [
+                {
+                  "uid": "1.2.840.99999999.1.1.78667599.0618640530565",
+                  "sopClass": {
+                    "system": "urn:ietf:rfc:3986",
+                    "code": "urn:oid:1.2.840.10008.5.1.4.1.1.4"
+                  },
+                  "number": 1,
+                  "title": "MRI pelvis with contrast for characterization of gluteal/perianal sinus tract disease"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "DR: [flipping through the chart] Two years on adalimumab, good first year, flaring again since. That still where we're at?\nPT: That's about the size of it.\nDR: Walk me through it.\nPT: It's everywhere at this point. Both pits, back area, down below. Draining most days. Stopped counting.\nDR: Adalimumab still doing anything?\nPT: Worked for a while. First year, really good actually, stretches without new stuff opening up. Then it just stopped. Same as everything else eventually does.\nDR: That's secondary loss of response. Common enough pattern with biologics over time. Not something you did.\nPT: Doesn't change where I'm at.\nDR: MRI's back from last week. Want the walkthrough or the plan?\nPT: Just the plan.\nDR: Extensive interconnected tunnels, gluteal and perianal, both sides. More than we can feel on exam. Hurley stage three, advanced, widespread, not isolated spots anymore.\nPT: I could've told you that without a scan.\nDR: You could've. Scan's for the surgeon, so he knows exactly what he's cutting, and it rules out a fistula that'd need a different specialist.\nPT: Fine.\nDR: Options. Off adalimumab, it's not working. On to a different biologic. Bimekizumab's newer, blocks two inflammatory pathways instead of one. Strong trial data in HS, including people who already failed a TNF blocker like adalimumab.\nPT: How's that different from secukinumab, the one you mentioned last time?\nDR: Both reasonable, both FDA-approved for HS. Secukinumab blocks IL-17A alone. Bimekizumab blocks IL-17A and IL-17F together, some data suggests deeper responses in people who didn't fully respond to a first biologic. You're one biologic in with a partial-then-lost response. I'd lean bimekizumab. Your call too.\nPT: Whatever's got the best shot. I'm tired of cycling through things that work a year and quit on me.\nDR: Fair. We'll start prior auth today.\nPT: How long's that take?\nDR: Days to weeks, depending on your insurance. Not the answer you want.\nPT: Story of my life with this.\nDR: Surgical side. Tunneling that extensive doesn't close with medication alone. I want to refer you to colorectal and plastic surgery, combined team, wide excision. Ideally after we get some inflammation control from the new biologic first. Calmer field, better healing.\nPT: So more waiting.\nDR: Some. Operating into actively inflamed tissue heals worse and recurs more. A few months of biologic first improves the outcome.\nPT: I've heard \"get the inflammation down first\" before.\nDR: You have. No promises on a timeline. But I'm staying on this with you, not handing you a referral and walking off.\nPT: Okay.\nDR: Scalp, still flaring?\nPT: On and off. Less than the rest honestly. Not the main problem.\nDR: We'll keep managing it with everything else. Same switch should help there too — dissecting cellulitis and HS run on a lot of the same underlying process.\nPT: Didn't know that.\nDR: Follicular occlusion tetrad. Related conditions, travel together. Your PHQ-9 today's a 14, moderate range. How's the sertraline going, and how are you actually doing?\nPT: It's fine. I take it. Some days harder than others. Dealing with this every day wears on you.\nDR: Makes sense. Chronic, visible, hasn't responded the way it should. I want to loop your psychiatrist in on whether the dose is still right, given today's score. You good with that?\nPT: I guess. Can't hurt.\nDR: I'll send the message today. Rheumatologist, still seeing them for the joint stiffness?\nPT: Yeah, every few months. Nothing new.\nDR: Good, I'll keep coordinating there too. I know today's a lot of \"more waiting, more referrals.\" Not going to pretend otherwise. But there's a real next step, not nothing.\nPT: Yeah. Guess that's something.\nDR: One more thing. Anyone at home helping with appointments, dressing changes, that kind of thing?\nPT: Not really. Mostly just me these days.\nDR: Noted. I'll put in a social work referral, transportation and support options, especially with surgery coming. Open to that?\nPT: ...Maybe. I'll think about it.\nDR: Fine either way. Referral stands whenever you want it. Anything else before we wrap up?\nPT: Not really. Just want this to actually work this time.\nDR: Can't promise an outcome. Can promise I'll stay on it with you, step by step.\nPT: Alright.\nDR: Back in four weeks. Sooner if the pain gets significantly worse or you spike a fever anywhere.\nPT: Alright. Thanks, doc.",
+  "note": "**Subjective:** Andre Fontaine is a 46-year-old man with a 27-year history of hidradenitis suppurativa, now Hurley Stage III with extensive, widespread involvement of bilateral axillae and the gluteal/perianal region, presenting for follow-up after MRI pelvis confirmed extensive interconnected sinus tracts. He reports near-daily drainage and describes secondary loss of response to adalimumab after an initially strong first-year response. He is guarded and terse throughout the visit, characteristic of his baseline communication style and consistent with the chronicity and burden of his disease; he engages more fully once a concrete plan is offered. He reports ongoing but comparatively minor scalp dissecting cellulitis flares (follicular occlusion tetrad). He continues sertraline for major depressive disorder; PHQ-9 today scored 14 (moderate depression), and he acknowledges the daily burden of chronic disease is affecting his mood, though he is taking his medication as prescribed. He remains under rheumatology follow-up for HS-associated seronegative spondyloarthritis without new symptoms. Former smoker (quit approximately 3 years ago).\n\n**Objective:** Appears fatigued, guarded affect, engaged more as concrete plans were discussed. BMI 32.2 (obesity). CRP 38.4 mg/L, ESR 46 mm/h (both markedly elevated, consistent with active, poorly controlled disease). DLQI 24/30 (very large quality-of-life impact). PHQ-9 14/27 (moderate depression). Skin exam: bilateral axillae and gluteal/perianal region with multiple interconnected draining sinus tracts, extensive rope-like scarring, active inflammatory nodules; Hurley Stage III confirmed. MRI pelvis (7/28/2025, reviewed today) demonstrates extensive interconnected subcutaneous sinus tract network in the gluteal and perianal soft tissues bilaterally, no discrete abscess collection, no findings suggesting a separate enteric fistula. Scalp with a few boggy nodules and patches of scarring alopecia, dissecting cellulitis, currently modestly active.\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — Hurley Stage III, secondary loss of response to adalimumab\nExtensive, longstanding, poorly controlled disease with objective MRI confirmation of widespread tunneling; adalimumab discontinued after initial response followed by loss of efficacy over more than 2 years of therapy.\n- Discontinuing adalimumab.\n- Initiating bimekizumab (dual IL-17A/F inhibitor with strong published HS trial data, including in TNF-inhibitor-experienced patients); prior authorization submitted today, dosed 320 mg every 2 weeks through week 16 then every 4 weeks per label.\n- Surgical referral placed to combined colorectal/plastic surgery for consideration of wide excision of gluteal/perianal disease, ideally after several months of improved inflammatory control on the new biologic to optimize surgical field and healing.\n- MRI pelvis findings reviewed with patient; no evidence of a separate enteric fistula, reassuring in distinguishing his disease from an IBD-related process.\n- Follow-up in 4 weeks, sooner for fever or significantly worsening pain.\n\n### Dissecting cellulitis of scalp (disorder)\nFollicular occlusion tetrad member, currently modestly active; expected to benefit from the same biologic switch given shared inflammatory pathophysiology with HS.\n- Continue to monitor; no separate scalp-directed therapy escalation needed today.\n\n### Major depressive disorder (disorder)\nPHQ-9 14 today (moderate), patient reports chronic disease burden significantly affecting mood; adherent to sertraline.\n- Message sent to psychiatry today for medication re-evaluation given symptom score.\n- Continued coordination with rheumatology for HS-associated seronegative spondyloarthritis, stable, no new symptoms today.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• Your hidradenitis suppurativa is Hurley Stage III (advanced, widespread) and confirmed by MRI to involve extensive connected tunnels in the buttock/perianal area\n• Adalimumab has stopped working for you (this is called \"loss of response\" and is a known pattern, not a sign you did anything wrong)\n• Your mood screening score today was in the moderate depression range\n\nNext steps\n• Stopping adalimumab; starting a new biologic medicine called bimekizumab — prior authorization was submitted today, this may take some time to be approved\n• Referral placed to a combined colorectal/plastic surgery team to plan surgery for the tunneled areas, likely after a few months of the new medication calming down inflammation first\n• We are sending a message to your psychiatrist today to review your depression treatment given today's screening score\n• Continue seeing your rheumatologist as scheduled for joint symptoms\n• Follow-up with us in 4 weeks, or sooner right away if you develop a fever or the pain gets significantly worse\n• We know this has been a long, difficult road — we are staying with you through this next phase, not just handing off referrals",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

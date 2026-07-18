@@ -1,0 +1,1180 @@
+{
+  "id": "7dd007f2-a02b-3cea-664d-516c2d218ad8::7dd007f2-a02b-3cea-a8d9-2d6e92815e4c",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "7dd007f2-a02b-3cea-664d-516c2d218ad8",
+    "encounter_id": "7dd007f2-a02b-3cea-a8d9-2d6e92815e4c",
+    "encounter_reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c",
+    "date": "2026-01-20T22:15:00-05:00",
+    "status": "finished",
+    "visit_type": "Emergency department patient visit (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 3,
+      "Observation": 12,
+      "Procedure": 3,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 2
+    },
+    "visit_title": "ED visit — acute painful axillary abscess treated with incision and drainage"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "7dd007f2-a02b-3cea-664d-516c2d218ad8",
+      "name": [
+        {
+          "use": "official",
+          "family": "Brandt",
+          "given": [
+            "Tyler"
+          ],
+          "prefix": [
+            "Mr."
+          ]
+        }
+      ],
+      "gender": "male",
+      "birthDate": "1984-09-02",
+      "address": [
+        {
+          "city": "Springfield",
+          "state": "OH",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "M",
+            "display": "Married"
+          }
+        ],
+        "text": "Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 5,
+        "Encounter": 6,
+        "Observation": 14,
+        "Procedure": 7,
+        "DiagnosticReport": 3,
+        "MedicationRequest": 5,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Abscess of right axilla",
+        "Smoker (finding)",
+        "Essential hypertension (disorder)"
+      ],
+      "medication_labels": [
+        "Cephalexin 500 MG Oral Capsule",
+        "Ibuprofen 400 MG Oral Tablet",
+        "Amlodipine 5 MG Oral Tablet"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "7dd007f2-a02b-3cea-a8d9-2d6e92815e4c",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "EMER"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "4525004",
+              "display": "Emergency department patient visit (procedure)"
+            }
+          ],
+          "text": "Emergency department patient visit (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8",
+        "display": "Mr. Tyler Brandt"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-01-20T22:15:00-05:00",
+            "end": "2026-01-21T00:20:00-05:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993025",
+            "display": "Dr. Owen Kaplan"
+          }
+        },
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "SPRF",
+                  "display": "secondary performer"
+                }
+              ],
+              "text": "secondary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-01-20T22:15:00-05:00",
+            "end": "2026-01-21T00:20:00-05:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999991871",
+            "display": "Erin Vasquez, RN"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-01-20T22:15:00-05:00",
+        "end": "2026-01-21T00:20:00-05:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "128477000",
+              "display": "Abscess (disorder)"
+            }
+          ],
+          "text": "Abscess (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|0dafc768-0760-3117-18e3-6eb0fbac06a1",
+            "display": "LAKEVIEW COMMUNITY HOSPITAL EMERGENCY DEPARTMENT"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|f5ebb81c-85b7-f6ce-67ac-50c466930313",
+        "display": "LAKEVIEW COMMUNITY HOSPITAL EMERGENCY DEPARTMENT"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "7dd007f2-a02b-3cea-6ebf-75c38cb943fe",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "provisional"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "onsetDateTime": "2019-01-01",
+          "recordedDate": "2026-01-20T22:15:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Likely Hurley Stage I-II, previously unlabeled recurrent 'boils'; today's presentation is the first large, medically evaluated abscess."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "7dd007f2-a02b-3cea-51c4-65caf5b26afe",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "128477000",
+                "display": "Abscess (disorder)"
+              }
+            ],
+            "text": "Abscess of right axilla"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "onsetDateTime": "2026-01-14",
+          "recordedDate": "2026-01-20T22:15:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Fluctuant 4x5cm abscess with surrounding cellulitis, onset roughly 6 days prior to presentation; patient delayed care."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "7dd007f2-a02b-3cea-3ae3-5d024bd82501",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "77176002",
+                "display": "Smoker (finding)"
+              }
+            ],
+            "text": "Smoker (finding)"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "onsetDateTime": "2006-01-01",
+          "recordedDate": "2026-01-20T22:15:00-05:00"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-9838-502644b6dd33",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 38.1,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-59e2-86095b4edbdf",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 18,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-a509-14c8acae1b2a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 96,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-7190-49c06b28d911",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 97,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-2342-ba98185f9920",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 82,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 138,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-15e1-21df1f90b728",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 92.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-5e57-246846557c53",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 180.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-44ba-570e908b2809",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 28.4,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-fd56-5622ce228946",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 8,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-21ba-910ada4c28a9",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "449868002",
+                "display": "Current every day smoker (finding)"
+              }
+            ],
+            "text": "Current every day smoker (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-1ab0-40b2e35b577e",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "6690-2",
+                "display": "Leukocytes [#/volume] in Blood by Automated count"
+              }
+            ],
+            "text": "Leukocytes [#/volume] in Blood by Automated count"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 13.2,
+            "unit": "10*3/uL",
+            "system": "http://unitsofmeasure.org",
+            "code": "10*3/uL"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "7dd007f2-a02b-3cea-ce3e-01eb0232f037",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "valueQuantity": {
+            "value": 41.0,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "7dd007f2-a02b-3cea-7f5d-030a1782f17e",
+          "status": "completed",
+          "code": {
+            "text": "Incision and drainage of right axillary abscess with wound packing"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "performedPeriod": {
+            "start": "2026-01-20T22:15:00-05:00",
+            "end": "2026-01-20T22:55:00-05:00"
+          },
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "outcome": {
+            "text": "Approximately 15 mL purulent material expressed; loculations broken up; wound packed with iodoform gauze; moderate symptomatic relief"
+          }
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "7dd007f2-a02b-3cea-f757-bd01d7d2c576",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "16653004",
+                "display": "Culture for microorganisms, specimen from skin (procedure)"
+              }
+            ],
+            "text": "Wound culture obtained from abscess cavity"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "performedDateTime": "2026-01-20T22:15:00-05:00"
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "7dd007f2-a02b-3cea-a9f9-6cf1f25985bb",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "3895009",
+                "display": "Dressing of wound (procedure)"
+              }
+            ],
+            "text": "Wound dressed and packing instructions reviewed"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "performedDateTime": "2026-01-20T22:55:00-05:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "7dd007f2-a02b-3cea-2308-88b38c31700f",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "58410-2",
+                "display": "CBC panel - Blood by Automated count"
+              }
+            ],
+            "text": "CBC panel - Blood by Automated count"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "effectiveDateTime": "2026-01-20T22:15:00-05:00",
+          "issued": "2026-01-20T22:15:00.884-05:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|34e452e0-1cb7-0384-ba69-7747898b6799",
+              "display": "LAKEVIEW COMMUNITY HOSPITAL EMERGENCY DEPARTMENT LAB"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:7dd007f2-a02b-3cea-1ab0-40b2e35b577e",
+              "display": "Leukocytes [#/volume] in Blood by Automated count"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "7dd007f2-a02b-3cea-a43a-b33a9e9503ac",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "308191",
+                "display": "Cephalexin 500 MG Oral Capsule"
+              }
+            ],
+            "text": "Cephalexin 500 MG Oral Capsule"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "authoredOn": "2026-01-20T22:15:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999997953",
+            "display": "Dr. Owen Kaplan"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 500 mg by mouth four times daily for 7 days"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "128477000",
+                  "display": "Abscess (disorder)"
+                }
+              ],
+              "text": "Abscess (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "7dd007f2-a02b-3cea-6938-063a8d255b80",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "197806",
+                "display": "Ibuprofen 400 MG Oral Tablet"
+              }
+            ],
+            "text": "Ibuprofen 400 MG Oral Tablet"
+          },
+          "subject": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-664d-516c2d218ad8"
+          },
+          "encounter": {
+            "reference": "urn:uuid:7dd007f2-a02b-3cea-a8d9-2d6e92815e4c"
+          },
+          "authoredOn": "2026-01-20T22:15:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999997953",
+            "display": "Dr. Owen Kaplan"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Take 400 mg by mouth every 6 hours as needed for pain"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "NURSE: Dr. Kaplan, bed four's ready — right axillary abscess, febrile, guarding the arm.\nDR: Copy, on my way.\nDR: Mr. Brandt, I'm Dr. Kaplan. Tell me what's going on.\nPT: My arm pit's a mess. Started maybe last Tuesday.\nDR: Six days. What'd you try before tonight?\nPT: Heating pad. Ibuprofen. Been picking up doubles at work all week, kept telling myself it'd drain and go down on its own, like it always has.\nDR: Not tonight, apparently.\nPT: No. Couldn't get my arm past here today. Felt cold and hot last night too, didn't think much of it.\nDR: That's a fever. Pain, zero to ten?\nPT: Six, maybe.\nDR: You're holding that arm stiff against your side, and you flinched sitting down. Give me the real number.\nPT: ...Eight. Feels like a hot golf ball jammed under there.\nDR: Common way to describe it. Let's look. Lift your arm... okay. Fluctuant, about golf-ball sized, redness spreading out around it. This needs draining tonight. Heat and ibuprofen aren't going to touch it now.\nPT: Figured. Let's just get it over with.\nDR: Before I numb it up — you said this has happened before?\nPT: Same arm, twice before. Groin once, years back. Once a year, year and a half, something like that.\nDR: Anyone ever put a name to that pattern?\nPT: Just \"a boil.\" Every time.\nDR: I want to flag it now, deal with tonight first — recurring boils in the armpit and groin over years isn't random bad luck, it's often a condition called hidradenitis suppurativa. You need dermatology to look at the whole pattern, not just tonight's abscess.\nPT: If it keeps happening, sure. Not big on doctors' offices though.\nDR: Fair. I'll keep tonight quick. Numbing medicine first, small pinch, then I open it, drain it, break up any pockets, pack it with gauze so it keeps draining instead of sealing shut. You'll feel pressure — tell me if it's more than that.\nPT: Just do it.\nDR: Any allergies I should know about?\nPT: Not that I know of.\nDR: Numbing now... give it a minute... starting the incision. How's that feel?\nPT: Pulling. Not terrible.\nDR: Good, that's expected. Lot of drainage, this needed to come out. Breaking up the pockets... packing it now. You'll have a strip of gauze in there — you or someone at home changes it, we'll show you how.\nPT: How long's that stay in?\nDR: Follow up in two to three days, we repack or pull it depending on how it looks. Dermatology after that for the bigger picture. Drainage will make you feel better fast, tonight probably. It doesn't fix the underlying tendency — that's what the follow-up is for.\nPT: Yeah. Not trying to make this a habit.\nDR: Still on your blood pressure medicine?\nPT: Yeah, every morning.\nDR: Good, keep that going. One more thing. You smoke?\nPT: Pack a day, give or take. Here it comes.\nDR: Quick version: smoking is the single biggest lever you have on how bad and how often this gets. It's midnight and you're on a table, I'm not going to stand here and lecture you about it — just wanted it on the record. Dermatology can go deeper.\nPT: Noted.\nDR: Sending you home on cephalexin, four times a day, seven days, finish the whole bottle. Ibuprofen for pain, stronger dose than what you had. Culture's out from the drainage — we'll call if it needs a different antibiotic.\nPT: Okay. Do I need a note for work?\nDR: I can print one. How many days you need off?\nPT: Two, maybe three. Heavy lifting job.\nDR: Two to three it is, matches your wound check anyway.\nPT: Appreciate it.\nDR: Questions before I move on?\nPT: How bad could it have gotten if I'd waited longer?\nDR: Spreads into the surrounding tissue. Rarely, into the bloodstream. You got here in time.\nPT: Good to know.\nDR: Follow up in two to three days for the wound. Go to that dermatology referral — this doesn't have to be a once-a-year ER trip.\nPT: Yeah, alright. Thanks, doc.\nNURSE: I'll get your discharge paperwork together and show you the packing change before you head out.\nPT: Appreciate it.",
+  "note": "**Subjective:** Tyler Brandt is a 41-year-old man presenting to the emergency department with 6 days of progressively worsening right axillary pain and swelling, described as feeling \"like a hot golf ball\" under the arm. He minimized symptoms initially, attempting self-management with heating pad and ibuprofen and delaying care roughly a week while working double shifts and expecting it to drain and resolve on its own as it had in the past, ultimately presenting when he lost the ability to lift the arm and developed subjective fevers/chills overnight. On focused questioning, he reports a history of similar, smaller \"boils\" in the same right axilla twice previously and the groin once, roughly annually, never formally diagnosed or worked up beyond \"it's a boil.\" He is a current smoker, approximately 1 pack/day. Pain initially under-reported (6/10) but re-scored 8/10 once directly queried; guarding of the right arm was observed on exam.\n\n**Objective:** Febrile to 38.1C, tachycardic to 96, appears uncomfortable, guarding right arm against torso. Right axilla with a fluctuant, erythematous, exquisitely tender abscess approximately 4x5 cm with surrounding cellulitis and induration. WBC 13.2 (leukocytosis), CRP 41 mg/L (markedly elevated). Incision and drainage of the right axillary abscess performed under local anesthesia with expression of approximately 15 mL purulent material, loculations bluntly disrupted, wound packed with iodoform gauze; wound culture obtained. Patient tolerated procedure well with good symptomatic relief immediately post-drainage.\n\n**Assessment and Plan:**\n\n### Abscess of right axilla, s/p incision and drainage\nAcute fluctuant axillary abscess with surrounding cellulitis and systemic signs (fever, leukocytosis, elevated CRP), managed tonight with bedside I&D, packing, and wound culture.\n- Cephalexin 500 mg PO four times daily for 7 days pending culture results; will call with any change if resistant organism identified.\n- Ibuprofen 400 mg PO every 6 hours as needed for pain.\n- Wound check in 2-3 days for repacking or pack removal depending on drainage.\n- Counseled explicitly that I&D provides symptomatic relief only and does not address underlying disease tendency; recurrence should be expected without further evaluation and treatment.\n- Work excuse note provided, 2-3 days, aligned with wound-check follow-up.\n\n### Hidradenitis suppurativa (disorder), suspected, previously unrecognized\nVerification status: provisional. History of recurrent axillary and groin \"boils\" approximately annually over several years, never previously diagnosed or treated as a unified condition; today's presentation is the most severe episode to date and consistent with an HS flare rather than an isolated simple abscess, though formal diagnosis and Hurley staging is deferred to outpatient dermatology.\n- Outpatient dermatology referral placed for formal evaluation, Hurley staging, and discussion of disease-directed therapy (topical/oral antibiotics, possible biologic therapy) rather than recurrent isolated ED drainage procedures.\n- Brief bedside counseling given that tobacco use is the single strongest modifiable driver of HS severity and flare frequency; deeper cessation discussion deferred to outpatient dermatology follow-up given time and setting constraints.\n- Return precautions reviewed: worsening redness/swelling, spreading pain, high fever, or systemic illness should prompt immediate return.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• A large, infected abscess under your right arm was drained tonight\n• This may be part of a recurring skin condition called hidradenitis suppurativa (HS), based on your history of similar \"boils\" in the past\n• Smoking is strongly linked to how severe and frequent this type of skin problem becomes\n\nNext steps\n• Take cephalexin (antibiotic) 500 mg by mouth 4 times a day for 7 days — finish the entire course\n• Take ibuprofen 400 mg every 6 hours as needed for pain\n• Keep the gauze packing in the wound clean and dry; return in 2-3 days to have it checked and repacked or removed\n• A wound culture was sent — we will call you if the results change your antibiotic\n• Please schedule the outpatient dermatology follow-up we referred you to, so this doesn't become a repeat ER visit — draining an abscess treats tonight's problem, not the underlying condition\n• Return to the ED right away if you develop spreading redness, high fever, chills, or the pain gets significantly worse",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eae4da}
+a{color:#a84d63}a:hover{color:#7d3a4b}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<div style="min-height:100vh;min-width:1180px;background:#eae4da;font-family:Archivo,sans-serif;color:#2b2430;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#2b2430;color:#faf5ef">
+  <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="font-family:Lora,serif;font-size:17px;letter-spacing:.22em">VYRELITH</div>
+    <div style="font-size:12px;font-weight:600;opacity:.6;letter-spacing:.06em">CARE CONSOLE · AUTOIMMUNE FRONT DOOR</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:18px">
+    <div style="font-size:12.5px;opacity:.75">Triage queue · Thu Jul 17, 4:12 PM</div>
+    <div style="width:32px;height:32px;border-radius:50%;background:#87997f;display:flex;align-items:center;justify-content:center;font-family:Lora,serif;font-size:14px">R</div>
+  </div>
+</div>
+
+<div style="flex:1;display:flex;gap:0;min-height:0">
+  <div style="width:300px;flex:none;border-right:1px solid rgba(43,36,48,.1);padding:20px 16px;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 6px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">NEEDS EYES TODAY</div>
+      <div style="font-size:12px;font-weight:600;color:#a84d63">4 of 62</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+      <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+        <button onClick="{{ q.onTap }}" style="text-align:left;background:{{ q.bg }};border:{{ q.bd }};border-radius:14px;padding:13px 14px;cursor:pointer;font-family:Archivo,sans-serif;transition:background .15s">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:14px;font-weight:600;color:#2b2430">{{ q.name }}</div>
+            <div style="width:9px;height:9px;border-radius:50%;background:{{ q.dot }}"></div>
+          </div>
+          <div style="font-size:12px;color:rgba(43,36,48,.6);margin-top:3px">{{ q.line }}</div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size:11px;color:rgba(43,36,48,.5);line-height:1.5;margin-top:14px;padding:0 6px">Ranked by change in patient-recorded signal, not by who called last. 58 stable charts stayed out of your way.</div>
+  </div>
+
+  <div style="flex:1;min-width:0;overflow-y:auto;padding:22px 26px 30px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;animation:rise .3s ease both">
+      <div>
+        <div style="font-family:Lora,serif;font-size:24px;font-weight:500">June D. <span style="font-size:15px;color:rgba(43,36,48,.55)">34 · she/her</span></div>
+        <div style="font-size:13px;color:rgba(43,36,48,.65);margin-top:4px">HS, est. Hurley II · adalimumab wk 9 · spironolactone · chlorhexidine wash</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="font-size:11.5px;font-weight:700;background:#f7e9dd;color:#b3822f;border-radius:99px;padding:6px 13px;letter-spacing:.03em">PATIENT-RECORDED DATA</div>
+        <div style="font-size:11.5px;font-weight:700;background:#ede5ee;color:#a84d63;border-radius:99px;padding:6px 13px;letter-spacing:.03em">RECORD STRENGTH 85</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;margin-top:18px;animation:rise .3s ease .05s both">
+      <div style="flex:1.4;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px;padding:16px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">FLARE LOAD · 8 WEEKS</div>
+          <div style="font-size:12px;color:rgba(43,36,48,.55)">▲ dose · <span style="color:#a84d63">●</span> pre-menstrual wk</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:14px;height:74px;align-items:flex-end">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="8">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;height:{{ b.h }};background:{{ b.c }};border-radius:5px 5px 2px 2px"></div>
+              <div style="font-size:10px;color:rgba(43,36,48,.5)">{{ b.l }}</div>
+              <div style="font-size:9px;height:10px;color:#a84d63">{{ b.tick }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:rgba(43,36,48,.6);margin-top:8px">Flares down 41% since adalimumab start · L axilla recurs on a ~3-week rhythm despite overall decline.</div>
+      </div>
+      <div style="flex:1;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px;padding:16px 18px">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">FUNCTIONAL IMPACT</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Sleep disrupted</span><b>5 of 8 wks</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Fatigue</span><b>6 of 8 wks</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Missed work</span><b>3 days</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Pain during flares</span><b>median 6/10</b></div>
+        </div>
+        <div style="font-size:11.5px;color:rgba(43,36,48,.55);line-height:1.5;margin-top:10px">Self-reported, time-stamped at entry — not reconstructed at the visit.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;animation:rise .3s ease .1s both">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">FLAGS — EACH ONE EXPLAINS ITSELF</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <sc-for list="{{ flags }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;gap:16px;align-items:flex-start;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-left:4px solid {{ f.edge }};border-radius:14px;padding:15px 18px">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14.5px;font-weight:600">{{ f.title }}</div>
+              <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:4px"><span style="font-family:Lora,serif;font-style:italic">because</span> {{ f.because }}</div>
+              <div style="font-size:12px;color:#a84d63;font-weight:600;margin-top:6px;cursor:pointer">{{ f.evidence }}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex:none;align-items:center">
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ f.onApprove }}" style="font-size:13px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:10px 16px;cursor:pointer;font-family:Archivo,sans-serif">{{ f.action }}</button>
+                <button onClick="{{ f.onDismiss }}" style="font-size:13px;font-weight:600;background:none;color:rgba(43,36,48,.55);border:1px solid rgba(43,36,48,.18);border-radius:99px;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif">Not now</button>
+              </sc-if>
+              <sc-if value="{{ f.done }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px;font-weight:600;color:#87997f;animation:fadein .25s both">✓ {{ f.doneLabel }}</div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="font-size:11.5px;color:rgba(43,36,48,.55);line-height:1.6;margin-top:14px;max-width:640px">Flags are drafted from patient-recorded observations with clinician oversight required. Nothing routes, orders, or messages without a human signature. Overrides train the queue.</div>
+  </div>
+
+  <div style="width:290px;flex:none;border-left:1px solid rgba(43,36,48,.1);padding:22px 20px;overflow-y:auto;background:rgba(255,255,255,.45)">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">DRAFT — 20-SECOND HANDOFF</div>
+    <div style="background:#ffffff;border:1px solid #d5d5d5;border-radius:6px;padding:14px;margin-top:10px;font-family:Helvetica,Arial,sans-serif">
+      <div style="font-size:12px;font-weight:700;border-bottom:1.5px solid #111;padding-bottom:6px">June D. — visit prep</div>
+      <div style="font-size:11px;line-height:1.65;margin-top:8px">Hurley II HS, 8-wk patient log (15 entries). On adalimumab wk 9: overall flare load ↓41%, but L axilla recurs q3wk with suspected sinus tract. Premenstrual clustering 6/8 wks (on spironolactone). Sleep + work impact documented. Discuss: biologic response adequacy, imaging L axilla, hormonal adjunct.</div>
+      <div style="font-size:9px;color:#777;margin-top:8px">Drafted from patient-recorded data · verify before orders</div>
+    </div>
+    <button style="width:100%;margin-top:12px;font-size:13.5px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:13px;cursor:pointer;font-family:Archivo,sans-serif">Send to Dr. Okafor</button>
+    <button style="width:100%;margin-top:8px;font-size:13.5px;font-weight:600;background:none;color:#2b2430;border:1px solid rgba(43,36,48,.2);border-radius:99px;padding:13px;cursor:pointer;font-family:Archivo,sans-serif">Edit draft</button>
+    <div style="margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">SOURCES WOVEN IN</div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-top:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Vyrelith app log</span><b style="color:#87997f">live · 2h ago</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>EHR problem list</span><b style="color:#87997f">synced</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Labs (CBC, CRP)</span><b style="color:#b3822f">Mar 2026</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Wearable sleep</span><b style="color:rgba(43,36,48,.45)">not connected</b></div>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  state = { sel:'june', routed:{} };
+  renderVals(){
+    const s = this.state;
+    const patients = [
+      { id:'june', name:'June D.', line:'Recurrence rhythm despite biologic · wk 9', dot:'#a84d63' },
+      { id:'mara', name:'Mara T.', line:'New draining site · first in 12 wks', dot:'#a84d63' },
+      { id:'ana', name:'Ana R.', line:'Missed 2 doses · flare load rising', dot:'#dfae5f' },
+      { id:'kei', name:'Keisha B.', line:'PRO check-in overdue · post-surgery', dot:'#dfae5f' }
+    ];
+    const queue = patients.map(p => ({ ...p,
+      bg: s.sel===p.id ? '#ffffff' : 'transparent',
+      bd: s.sel===p.id ? '1px solid rgba(43,36,48,.14)' : '1px solid transparent',
+      onTap: ()=>this.setState({sel:p.id}) }));
+    const loads=[3,4,6,5,4,2,3,4], pre=[1,0,0,1,0,0,1,1], dose=[1,0,1,0,0,1,0,1];
+    const bars = loads.map((v,i)=>({ h:Math.round(10+v*9)+'px', c: pre[i]?'#a84d63':'#e3dccf', l:'W'+(i+1), tick: dose[i]?'▲':'' }));
+    const defs = [
+      { id:'bio', edge:'#a84d63', title:'Biologic response review', action:'Route to derm',
+        because:'L axilla recurs every ~3 weeks through week 9 of adalimumab; sinus tract suspected from entry descriptions.',
+        evidence:'Evidence: entries #4, #9, #12 · site history →', doneLabel:'Routed to Dr. Okafor' },
+      { id:'horm', edge:'#dfae5f', title:'Hormonal adjunct discussion', action:'Add to visit agenda',
+        because:'flares cluster premenstrually 6 of 8 weeks while already on spironolactone 100mg.',
+        evidence:'Evidence: cycle overlay, weeks 1–8 →', doneLabel:'On visit agenda' },
+      { id:'func', edge:'#87997f', title:'Case-manager check-in', action:'Assign check-in',
+        because:'sleep disruption 5 of 8 weeks and 3 missed workdays — pattern usually precedes disengagement.',
+        evidence:'Evidence: functional log →', doneLabel:'Assigned to CM team' }
+    ];
+    const flags = defs.map(f => ({ ...f,
+      open: !s.routed[f.id], done: !!s.routed[f.id],
+      onApprove: ()=>this.setState(st=>({routed:{...st.routed,[f.id]:'ok'}})),
+      onDismiss: ()=>this.setState(st=>({routed:{...st.routed,[f.id]:'no'}})),
+      doneLabel: s.routed[f.id]==='no' ? 'Dismissed — noted' : f.doneLabel }));
+    return { queue, bars, flags };
+  }
+}
+</script>
+</body>
+</html>

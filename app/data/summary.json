@@ -1,0 +1,122 @@
+{
+ "name": "synthetic-ambient-fhir-hs-10",
+ "records": 10,
+ "patients": 10,
+ "date_range": [
+  "2025-08-07",
+  "2026-05-06"
+ ],
+ "synthetic": true,
+ "index": [
+  {
+   "id": "29b47dca-1fae-dadf-ebb1-6699cf91ebc5::29b47dca-1fae-dadf-79ab-66c600da36a6",
+   "date": "2025-09-15",
+   "visit_title": "New dermatology consult \u2014 hidradenitis suppurativa after years of misdiagnosed recurrent boils",
+   "visit_type": "Dermatology consultation for skin condition",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1772,
+   "note_words": 563,
+   "fhir_resources": null
+  },
+  {
+   "id": "853cd536-96b8-27c0-6de1-56f346656a72::853cd536-96b8-27c0-2454-0b0fee759635",
+   "date": "2025-11-03",
+   "visit_title": "Biologic initiation visit \u2014 starting adalimumab for moderate hidradenitis suppurativa",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1197,
+   "note_words": 523,
+   "fhir_resources": null
+  },
+  {
+   "id": "7dd007f2-a02b-3cea-664d-516c2d218ad8::7dd007f2-a02b-3cea-a8d9-2d6e92815e4c",
+   "date": "2026-01-20",
+   "visit_title": "ED visit \u2014 acute painful axillary abscess treated with incision and drainage",
+   "visit_type": "Emergency department patient visit (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 714,
+   "note_words": 488,
+   "fhir_resources": null
+  },
+  {
+   "id": "ff0be648-8e36-aef3-454a-7d103d1d2806::ff0be648-8e36-aef3-c6da-1173bb5eeb36",
+   "date": "2026-02-18",
+   "visit_title": "Post-deroofing follow-up \u2014 healing well, 6 weeks after axillary sinus tract deroofing",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1264,
+   "note_words": 382,
+   "fhir_resources": null
+  },
+  {
+   "id": "713d2691-f313-89bd-6d7c-b7c36ed741ee::713d2691-f313-89bd-ea72-2cede204b3fc",
+   "date": "2025-08-07",
+   "visit_title": "Hurley Stage III follow-up \u2014 poorly controlled disease, discussing surgical referral and biologic switch",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 729,
+   "note_words": 505,
+   "fhir_resources": null
+  },
+  {
+   "id": "44b0930e-b871-1deb-cbc5-1d5394654ceb::44b0930e-b871-1deb-24bd-266773972f6f",
+   "date": "2026-03-25",
+   "visit_title": "Postpartum hidradenitis suppurativa flare \u2014 breastfeeding medication safety visit",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1304,
+   "note_words": 406,
+   "fhir_resources": null
+  },
+  {
+   "id": "4d44824e-a2c8-da37-9bb4-c47baacc75d4::4d44824e-a2c8-da37-b929-42808db62464",
+   "date": "2025-10-02",
+   "visit_title": "Adolescent dermatology visit \u2014 early hidradenitis suppurativa with suspected PCOS, parent present",
+   "visit_type": "Dermatology consultation for skin condition",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1044,
+   "note_words": 503,
+   "fhir_resources": null
+  },
+  {
+   "id": "da2733d3-ded8-9933-8916-d5cd0be268dd::da2733d3-ded8-9933-d8e2-9dd13ee9d874",
+   "date": "2025-12-11",
+   "visit_title": "New dermatology consult \u2014 perianal and gluteal hidradenitis suppurativa, longstanding and untreated",
+   "visit_type": "Dermatology consultation for skin condition",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 735,
+   "note_words": 469,
+   "fhir_resources": null
+  },
+  {
+   "id": "718c8892-9eba-3e50-4433-3244f2bf8556::718c8892-9eba-3e50-2d6f-328ba53ab7e0",
+   "date": "2026-04-14",
+   "visit_title": "Remission maintenance visit \u2014 discussing antibiotic taper after sustained hidradenitis suppurativa remission",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 1173,
+   "note_words": 345,
+   "fhir_resources": null
+  },
+  {
+   "id": "ff40fb16-9d3e-1b15-2f07-cb170b2cf35e::ff40fb16-9d3e-1b15-61e4-8f365bf638b6",
+   "date": "2026-05-06",
+   "visit_title": "Combined hidradenitis suppurativa and Crohn's disease flare \u2014 coordination visit with gastroenterology",
+   "visit_type": "Follow-up encounter (procedure)",
+   "gender": null,
+   "birth_date": null,
+   "transcript_words": 909,
+   "note_words": 535,
+   "fhir_resources": null
+  }
+ ]
+}

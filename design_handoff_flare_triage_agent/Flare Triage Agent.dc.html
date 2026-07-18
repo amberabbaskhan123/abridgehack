@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eae4da}
+a{color:#a84d63}a:hover{color:#7d3a4b}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+</helmet>
+<div style="min-height:100vh;min-width:1280px;background:#eae4da;font-family:Archivo,sans-serif;color:#2b2430;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#2b2430;color:#faf5ef">
+  <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="font-family:Lora,serif;font-size:17px;letter-spacing:.22em">VYRELITH</div>
+    <div style="font-size:12px;font-weight:600;opacity:.6;letter-spacing:.06em">FLARE TRIAGE AGENT · CROSS-SPECIALTY AUTOIMMUNE FRONT DOOR</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;background:rgba(223,174,95,.18);color:#dfae5f;border:1px solid rgba(223,174,95,.35);border-radius:99px;padding:5px 12px">HACKATHON DEMO</div>
+    <button onClick="{{ reset }}" style="font-size:12px;font-weight:600;background:none;color:rgba(250,245,239,.65);border:1px solid rgba(250,245,239,.25);border-radius:99px;padding:6px 14px;cursor:pointer;font-family:Archivo,sans-serif">Reset</button>
+  </div>
+</div>
+
+<sc-if value="{{ noMode }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px">
+  <div style="max-width:640px;text-align:center;animation:rise .5s cubic-bezier(.2,.7,.3,1) both">
+    <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:rgba(43,36,48,.6);background:rgba(255,255,255,.6);border:1px solid rgba(43,36,48,.1);border-radius:99px;padding:7px 16px">Maya · 29 · living with lupus · three care teams</div>
+    <div style="font-family:Lora,serif;font-size:34px;font-weight:500;margin-top:18px">It's Saturday. Maya feels <span style="font-style:italic;color:#a84d63">off</span>.</div>
+    <div style="font-size:15px;color:rgba(43,36,48,.65);line-height:1.6;margin-top:10px;text-wrap:pretty">No portal, no forms. She checks in however feels easiest today.</div>
+    <div style="display:flex;gap:14px;margin-top:28px">
+      <button onClick="{{ chooseVoice }}" style-hover="border-color:#a84d63;transform:translateY(-2px)" style="flex:1;text-align:left;background:#2b2430;color:#faf5ef;border:2px solid #2b2430;border-radius:20px;padding:22px 22px;cursor:pointer;font-family:Archivo,sans-serif;transition:all .18s ease">
+        <div style="width:38px;height:38px;border-radius:50%;background:rgba(168,77,99,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#faf5ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+        <div style="font-size:17px;font-weight:600;margin-top:12px">Voice check-in</div>
+        <div style="font-size:13px;color:rgba(250,245,239,.65);line-height:1.5;margin-top:4px">A two-minute call. Vyrelith asks, Maya talks.</div>
+      </button>
+      <button onClick="{{ chooseSms }}" style-hover="border-color:#a84d63;transform:translateY(-2px)" style="flex:1;text-align:left;background:#ffffff;color:#2b2430;border:2px solid rgba(43,36,48,.12);border-radius:20px;padding:22px 22px;cursor:pointer;font-family:Archivo,sans-serif;transition:all .18s ease">
+        <div style="width:38px;height:38px;border-radius:50%;background:#ede5ee;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a84d63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+        <div style="font-size:17px;font-weight:600;margin-top:12px">Text message</div>
+        <div style="font-size:13px;color:rgba(43,36,48,.6);line-height:1.5;margin-top:4px">Her own words, anytime. No app, no portal.</div>
+      </button>
+    </div>
+    <div style="font-size:12px;color:rgba(43,36,48,.5);margin-top:20px">Either way, the same agent triages against her full chart — all three specialties.</div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ hasMode }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;min-height:0">
+
+  <!-- LEFT: voice check-in -->
+  <sc-if value="{{ voiceMode }}" hint-placeholder-val="{{ false }}">
+  <div style="width:350px;flex:none;border-right:1px solid rgba(43,36,48,.1);display:flex;flex-direction:column;background:#f4efe7">
+    <div style="padding:14px 18px;border-bottom:1px solid rgba(43,36,48,.08)">
+      <div style="font-family:Lora,serif;font-size:15px">Maya's check-in</div>
+      <div style="font-size:12px;color:rgba(43,36,48,.55);margin-top:2px">Voice · Saturday morning</div>
+    </div>
+    <div style="margin:14px 16px 0;background:#2b2430;color:#faf5ef;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <div style="width:38px;height:38px;border-radius:50%;background:#87997f;display:flex;align-items:center;justify-content:center;font-family:Lora,serif;font-size:16px;flex:none">M</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:600">Vyrelith Care Line</div>
+        <sc-if value="{{ inCall }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#e7b7c3;animation:pulse 1.4s ease infinite">● live · listening</div></sc-if>
+        <sc-if value="{{ callEnded }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:rgba(250,245,239,.6)">Call ended · 1:47 · transcript parsed</div></sc-if>
+      </div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px">
+      <sc-if value="{{ v1 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">VYRELITH</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px">Hi Maya — checking in. How are you feeling today?</div></div></sc-if>
+      <sc-if value="{{ v2 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.5)">MAYA</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px;font-style:italic">"Honestly, not great. I woke up with a rash across my cheeks and my hands are so stiff I could barely open the door."</div></div></sc-if>
+      <sc-if value="{{ v3 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">VYRELITH</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px">I'm sorry. Is the rash new? When did the stiffness start?</div></div></sc-if>
+      <sc-if value="{{ v4 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.5)">MAYA</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px;font-style:italic">"Rash is new today. Stiffness since Tuesday — and my ankles look puffy. I've been wiped out all week."</div></div></sc-if>
+      <sc-if value="{{ v5 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">VYRELITH</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px">Any fever, chest pain, or trouble breathing?</div></div></sc-if>
+      <sc-if value="{{ v6 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.5)">MAYA</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px;font-style:italic">"No, none of that. Just exhausted."</div></div></sc-if>
+      <sc-if value="{{ v7 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">VYRELITH</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px">One more — has your urine looked foamy or darker lately? And are you still taking your hydroxychloroquine every day?</div></div></sc-if>
+      <sc-if value="{{ v8 }}" hint-placeholder-val="{{ false }}"><div style="animation:rise .3s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.5)">MAYA</div><div style="font-size:13.5px;line-height:1.5;margin-top:2px;font-style:italic">"Foamy, actually?? And yes, every day."</div></div></sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;animation:rise .35s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">TEXT SENT TO MAYA</div><div style="margin-top:4px">"Thank you for telling me — that's worth getting eyes on quickly. Dr. Okafor's team will see you in the next two days, and a nurse will call to set it up. If you get a fever over 101°F, chest pain, or trouble breathing, please go to the ER."</div></div>
+      </sc-if>
+      <sc-if value="{{ signed }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;animation:rise .35s ease both"><div style="font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a84d63">TEXT SENT TO MAYA</div><div style="margin-top:4px">"You're booked: <b>Tuesday Jul 21, 9:40 AM with Dr. Okafor</b>. Lab slip is at the Quest on Fulton St — go anytime before Monday. Hold the methotrexate change until your visit."</div></div>
+        <div style="display:flex;gap:10px;align-items:center;background:rgba(135,153,127,.16);border:1px solid rgba(135,153,127,.4);border-radius:14px;padding:11px 14px;font-size:12.5px;animation:rise .35s ease .15s both"><span style="color:#6f8367;font-size:15px">✓</span><span>Added to her chart. All three care teams can see this.</span></div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- LEFT: patient text thread -->
+  <sc-if value="{{ smsMode }}" hint-placeholder-val="{{ false }}">
+  <div style="width:350px;flex:none;border-right:1px solid rgba(43,36,48,.1);display:flex;flex-direction:column;background:#f4efe7">
+    <div style="padding:14px 18px;border-bottom:1px solid rgba(43,36,48,.08)">
+      <div style="font-family:Lora,serif;font-size:15px">Maya's check-in</div>
+      <div style="font-size:12px;color:rgba(43,36,48,.55);margin-top:2px">Text · Saturday morning</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px">
+      <div style="align-self:flex-start;max-width:86%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:13.5px;line-height:1.5">Hi Maya, it's your Vyrelith care line. Text me anytime something feels off — your own words are perfect.</div>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-end;max-width:86%;background:#a84d63;color:#faf5ef;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">woke up with a rash across my cheeks, both hands are so stiff i could barely open the door, and my ankles look puffy?? been wiped out since tuesday</div>
+      </sc-if>
+      <sc-if value="{{ q1 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;max-width:86%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">That sounds rough, Maya. Let me ask a few things — is the rash new as of today, and is it just on your cheeks?</div>
+      </sc-if>
+      <sc-if value="{{ r1 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-end;max-width:86%;background:#a84d63;color:#faf5ef;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">brand new, woke up with it. cheeks and across my nose</div>
+      </sc-if>
+      <sc-if value="{{ q2 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;max-width:86%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">Okay. Any fever, chest pain, or trouble breathing? And has your pee looked foamy or darker than usual lately?</div>
+      </sc-if>
+      <sc-if value="{{ r2 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-end;max-width:86%;background:#a84d63;color:#faf5ef;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">no fever or chest stuff. but yeah, it's been foamy actually?? didn't think that mattered</div>
+      </sc-if>
+      <sc-if value="{{ q3 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;max-width:86%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">It might matter — I'll flag it. Last one: are you still taking your hydroxychloroquine every day, and how have you felt since your methotrexate dose went down last month?</div>
+      </sc-if>
+      <sc-if value="{{ r3 }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-end;max-width:86%;background:#a84d63;color:#faf5ef;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .3s ease both">take it every day. honestly i felt fine until this week</div>
+      </sc-if>
+      <sc-if value="{{ running }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;font-size:12px;color:rgba(43,36,48,.5);animation:pulse 1.4s ease infinite">Vyrelith is taking a look…</div>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;max-width:90%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;line-height:1.55;animation:rise .35s ease both">Thank you for telling me, Maya — that combination is worth getting eyes on quickly. I've asked <b>Dr. Okafor's team</b> to see you in the next two days, and your kidney doctor will get the details too. A nurse from your care team will call to help set it up.<br><br>One thing to watch for: if you get a fever over 101°F, chest pain, or trouble breathing before then, please go to the ER.</div>
+        <div style="align-self:flex-start;font-size:11.5px;color:rgba(43,36,48,.5);animation:fadein .4s ease .3s both">Nothing was booked or ordered without a clinician signature.</div>
+      </sc-if>
+      <sc-if value="{{ signed }}" hint-placeholder-val="{{ false }}">
+        <div style="align-self:flex-start;max-width:90%;background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;line-height:1.55;animation:rise .35s ease both">Good news — you're booked: <b>Tuesday Jul 21, 9:40 AM with Dr. Okafor</b>. Your lab slip is at the Quest on Fulton St; go anytime before Monday. And hold off on the methotrexate change until your visit — Dr. Okafor signed off on that.</div>
+        <div style="align-self:flex-start;max-width:86%;display:flex;gap:10px;align-items:center;background:rgba(135,153,127,.16);border:1px solid rgba(135,153,127,.4);border-radius:14px;padding:11px 14px;font-size:12.5px;animation:rise .35s ease .15s both"><span style="color:#6f8367;font-size:15px">✓</span><span>Added to your chart. All three of your care teams can see this.</span></div>
+        <div style="align-self:flex-end;max-width:70%;background:#a84d63;color:#faf5ef;border-radius:16px 16px 4px 16px;padding:11px 14px;font-size:13.5px;line-height:1.5;animation:rise .35s ease .3s both">thank you. seriously.</div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:14px 16px;border-top:1px solid rgba(43,36,48,.08);display:flex;flex-direction:column;gap:10px">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.14);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;color:rgba(43,36,48,.8)">woke up with a rash across my cheeks, both hands are so stiff i could barely open the door, and my ankles look puffy?? been wiped out since tuesday</div>
+        <button onClick="{{ send }}" style="align-self:flex-end;font-size:14px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:11px 26px;cursor:pointer;font-family:Archivo,sans-serif">Send ↑</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ c1 }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-top:1px solid rgba(43,36,48,.08);display:flex;flex-direction:column;gap:10px;animation:rise .3s ease both">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.14);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;color:rgba(43,36,48,.8)">brand new, woke up with it. cheeks and across my nose</div>
+        <button onClick="{{ reply }}" style="align-self:flex-end;font-size:14px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:11px 26px;cursor:pointer;font-family:Archivo,sans-serif">Send ↑</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ c2 }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-top:1px solid rgba(43,36,48,.08);display:flex;flex-direction:column;gap:10px;animation:rise .3s ease both">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.14);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;color:rgba(43,36,48,.8)">no fever or chest stuff. but yeah, it's been foamy actually?? didn't think that mattered</div>
+        <button onClick="{{ reply }}" style="align-self:flex-end;font-size:14px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:11px 26px;cursor:pointer;font-family:Archivo,sans-serif">Send ↑</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ c3 }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 16px;border-top:1px solid rgba(43,36,48,.08);display:flex;flex-direction:column;gap:10px;animation:rise .3s ease both">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.14);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;color:rgba(43,36,48,.8)">take it every day. honestly i felt fine until this week</div>
+        <button onClick="{{ reply }}" style="align-self:flex-end;font-size:14px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:11px 26px;cursor:pointer;font-family:Archivo,sans-serif">Send ↑</button>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- CENTER: agent trace -->
+  <div style="flex:1;min-width:0;overflow-y:auto;padding:22px 26px 30px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">AGENT TRACE — EVERY STEP SHOWS ITS WORK</div>
+      <sc-if value="{{ running }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:600;color:#a84d63;animation:pulse 1.4s ease infinite">● running</div></sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:600;color:#87997f">✓ complete · 7 steps</div></sc-if>
+    </div>
+    <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:60px;text-align:center;color:rgba(43,36,48,.45)">
+        <div style="font-family:Lora,serif;font-size:22px;font-style:italic">Waiting for the check-in.</div>
+        <div style="font-size:13px;margin-top:8px">The moment it lands, the agent triages against her full chart — rheum, nephro, and derm.</div>
+      </div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+      <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#ede5ee;color:#a84d63;border-radius:6px;padding:3px 8px">PARSE INTAKE</div><div style="font-size:14px;font-weight:600">4 symptoms extracted from her check-in</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">New malar rash (cheeks + nose, new today) · bilateral hand stiffness (polyarthralgia) · ankle edema · <b>foamy urine</b> (elicited by follow-up — possible proteinuria) · fatigue ×4 days · red flags: none · HCQ adherence confirmed</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#e8ecef;color:#5f7891;border-radius:6px;padding:3px 8px">READ CHART · FHIR</div><div style="font-size:14px;font-weight:600">Conditions &amp; meds across 3 specialties</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">SLE (2022) · hydroxychloroquine 400mg · <b>methotrexate tapered 15→10mg on Jun 24</b> · lisinopril 10mg</div>
+          <div style="display:flex;gap:8px;margin-top:8px"><div style="font-size:11.5px;font-weight:600;color:#a84d63;background:rgba(168,77,99,.08);border-radius:99px;padding:4px 11px">Rheum note · Jun 24</div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-left:4px solid #dfae5f;border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#f7e9dd;color:#b3822f;border-radius:6px;padding:3px 8px">WEAVE SIGNALS</div><div style="font-size:14px;font-weight:600">EHR + labs + wearable, seen side by side for the first time</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">Nephrology: UPCR <b>0.8 ↑ from 0.3</b> (Jul 2 labs — rheum hasn't seen it) · Dermatology flagged photosensitivity May 12 · Wearable: resting HR +8 bpm, sleep −1.4h over 5 days · onset is 3 weeks after the MTX taper</div>
+          <div style="display:flex;gap:8px;margin-top:8px"><div style="font-size:11.5px;font-weight:600;color:#5f7891;background:rgba(95,120,145,.09);border-radius:99px;padding:4px 11px">Nephro labs · Jul 2</div><div style="font-size:11.5px;font-weight:600;color:#b3822f;background:rgba(179,130,47,.09);border-radius:99px;padding:4px 11px">Derm note · May 12</div><div style="font-size:11.5px;font-weight:600;color:#6f8367;background:rgba(135,153,127,.12);border-radius:99px;padding:4px 11px">Wearable · 5-day trend</div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-left:4px solid #a84d63;border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#ede5ee;color:#a84d63;border-radius:6px;padding:3px 8px">APPLY CRITERIA</div><div style="font-size:14px;font-weight:600">Moderate–severe SLE flare · possible renal involvement</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">New rash + bilateral arthritis + edema with rising UPCR after an immunosuppressant taper — and patient-reported foamy urine corroborates the lab trend. <b>No ED red flags:</b> afebrile, no chest pain, no dyspnea.</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#e8ecef;color:#5f7891;border-radius:6px;padding:3px 8px">PATHWAY CHECK</div><div style="font-size:14px;font-weight:600">Right care, right setting — not just a referral</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">Visit agenda drafted: revisit MTX taper vs. escalate. If escalation means an infusion, Maya is pre-flagged for <b>home/ambulatory site of care</b> (30–60% lower cost, less patient burden). SDOH scan: transportation confirmed; mental-health check-in offered.</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#eaefe4;color:#6f8367;border-radius:6px;padding:3px 8px">ROUTE &amp; DRAFT</div><div style="font-size:14px;font-weight:600">Rheumatology owns this flare — the whole team sees it</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">Urgent rheum visit ≤48h requested · CC nephrology with draft orders (repeat UPCR, C3/C4, anti-dsDNA) · CC dermatology · RN care coordinator assigned for follow-through · pharmacist looped in on the taper question · flare packet drafted for signature →</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.08);border-radius:14px;padding:14px 18px;animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:baseline"><div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;background:#f0e8dd;color:rgba(43,36,48,.6);border-radius:6px;padding:3px 8px">SAFETY REPLY</div><div style="font-size:14px;font-weight:600">Patient told exactly what happens next</div></div>
+          <div style="font-size:13px;color:rgba(43,36,48,.65);line-height:1.55;margin-top:6px">Reply includes escalation guidance. Nothing routes, orders, or books without a human signature.</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- RIGHT: flare packet -->
+  <div style="width:390px;flex:none;border-left:1px solid rgba(43,36,48,.1);overflow-y:auto;background:rgba(255,255,255,.45);padding:22px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">FLARE PACKET</div>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;font-weight:700;color:#b3822f;letter-spacing:.04em">DRAFT · AWAITING SIGNATURE</div></sc-if>
+    </div>
+    <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:40px;text-align:center;font-size:12.5px;color:rgba(43,36,48,.45);line-height:1.6">The clinician-ready packet lands here once the trace completes.</div>
+    </sc-if>
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:rise .4s ease both">
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.1);border-radius:16px;padding:16px 18px;margin-top:12px">
+          <div style="font-family:Lora,serif;font-size:19px;font-weight:500">Maya R. <span style="font-size:13px;color:rgba(43,36,48,.55)">29 · she/her · SLE</span></div>
+          <div style="font-size:13px;color:#a84d63;font-weight:600;margin-top:4px">Moderate–severe flare · possible renal involvement</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px;font-size:12.5px">
+            <div style="display:flex;justify-content:space-between"><span style="color:rgba(43,36,48,.6)">Routes to</span><b>Rheumatology · Dr. Okafor · ≤48h</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:rgba(43,36,48,.6)">CC + draft orders</span><b>Nephrology · Dr. Lin</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:rgba(43,36,48,.6)">CC</span><b>Dermatology · Dr. Reyes</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:rgba(43,36,48,.6)">Coordination</span><b>RN coordinator + pharmacist</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:rgba(43,36,48,.6)">If infusion</span><b>Home/ambulatory eligible</b></div>
+          </div>
+        </div>
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.1);border-radius:16px;padding:16px 18px;margin-top:10px">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">SHARED TIMELINE · ALL SPECIALTIES, ONE AXIS</div>
+          <div style="display:flex;flex-direction:column;gap:0;margin-top:10px">
+            <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;flex:none"><div style="width:9px;height:9px;border-radius:50%;background:#dfae5f;margin-top:5px"></div><div style="width:1.5px;flex:1;background:rgba(43,36,48,.12)"></div></div><div style="padding-bottom:14px"><div style="font-size:11px;color:rgba(43,36,48,.5)">May 12 · <b style="color:#b3822f">Derm</b></div><div style="font-size:13px;margin-top:1px">Photosensitivity noted; sun counseling</div></div></div>
+            <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;flex:none"><div style="width:9px;height:9px;border-radius:50%;background:#a84d63;margin-top:5px"></div><div style="width:1.5px;flex:1;background:rgba(43,36,48,.12)"></div></div><div style="padding-bottom:14px"><div style="font-size:11px;color:rgba(43,36,48,.5)">Jun 24 · <b style="color:#a84d63">Rheum</b></div><div style="font-size:13px;margin-top:1px">MTX tapered 15→10mg — "doing well"</div></div></div>
+            <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;flex:none"><div style="width:9px;height:9px;border-radius:50%;background:#5f7891;margin-top:5px"></div><div style="width:1.5px;flex:1;background:rgba(43,36,48,.12)"></div></div><div style="padding-bottom:14px"><div style="font-size:11px;color:rgba(43,36,48,.5)">Jul 2 · <b style="color:#5f7891">Nephro</b></div><div style="font-size:13px;margin-top:1px">UPCR 0.8 — up from 0.3 in April</div></div></div>
+            <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;flex:none"><div style="width:9px;height:9px;border-radius:50%;background:#87997f;margin-top:5px"></div><div style="width:1.5px;flex:1;background:rgba(43,36,48,.12)"></div></div><div style="padding-bottom:14px"><div style="font-size:11px;color:rgba(43,36,48,.5)">Jul 15 · <b style="color:#6f8367">Patient</b></div><div style="font-size:13px;margin-top:1px">Fatigue onset, logged over text</div></div></div>
+            <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;flex:none"><div style="width:9px;height:9px;border-radius:50%;background:#87997f;margin-top:5px"></div></div><div><div style="font-size:11px;color:rgba(43,36,48,.5)">Jul 18 · <b style="color:#6f8367">Patient</b></div><div style="font-size:13px;margin-top:1px">New malar rash + arthritis + edema</div></div></div>
+          </div>
+        </div>
+        <sc-if value="{{ notSigned }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#2b2430;color:#faf5ef;border-radius:16px;padding:15px 17px;margin-top:10px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.05em;color:rgba(250,245,239,.55)">WHAT DR. OKAFOR'S TEAM SEES · EHR IN-BASKET</div>
+          <div style="display:flex;gap:10px;align-items:flex-start;margin-top:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#e7b7c3;margin-top:5px;flex:none"></div>
+            <div style="font-size:13px;line-height:1.55"><b>Vyrelith Triage · High priority</b><br>Maya R. — moderate–severe SLE flare, possible renal involvement. Packet attached · 6 chart citations · 30-second read.</div>
+          </div>
+        </div>
+        <div style="background:#ffffff;border:1px solid rgba(43,36,48,.1);border-radius:16px;padding:15px 17px;margin-top:10px">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">SUGGESTED NEXT STEPS · DRAFTED, NOT DONE</div>
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:10px">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><span>Urgent visit — <b>Tue Jul 21, 9:40 AM</b> slot held</span><span style="flex:none;color:#87997f;font-weight:600">ready</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><span>Pre-visit labs: UPCR, C3/C4, anti-dsDNA — drafted for the Quest near Maya</span><span style="flex:none;color:#87997f;font-weight:600">ready</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><span>Hold MTX taper until visit — med change drafted</span><span style="flex:none;color:#87997f;font-weight:600">ready</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px"><span>Nurse call today — outreach script drafted</span><span style="flex:none;color:#87997f;font-weight:600">ready</span></div>
+          </div>
+        </div>
+        <button onClick="{{ sign }}" style="width:100%;font-size:13.5px;font-weight:600;background:#2b2430;color:#faf5ef;border:none;border-radius:99px;padding:12px 16px;cursor:pointer;font-family:Archivo,sans-serif;margin-top:12px">Sign all &amp; write back to EMR</button>
+        <div style="font-size:11px;color:rgba(43,36,48,.5);line-height:1.55;margin-top:10px">Every claim cites a chart entry. Nothing executes without this signature. Overrides train the router.</div>
+        </sc-if>
+        <sc-if value="{{ signed }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:rise .35s ease both">
+          <div style="display:flex;gap:10px;align-items:center;background:rgba(135,153,127,.16);border:1px solid rgba(135,153,127,.4);border-radius:14px;padding:12px 15px;margin-top:10px">
+            <div style="font-size:16px;color:#6f8367">✓</div>
+            <div style="font-size:13px;font-weight:600">Signed by Dr. Okafor's team · Sat 11:02 AM</div>
+          </div>
+          <div style="background:#ffffff;border:1px solid rgba(43,36,48,.1);border-radius:16px;padding:15px 17px;margin-top:10px">
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:.05em;color:rgba(43,36,48,.55)">WRITTEN BACK TO THE EMR · FHIR</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:12.5px">
+              <div style="display:flex;justify-content:space-between;gap:10px"><span>Visit booked</span><b style="color:rgba(43,36,48,.7)">Appointment</b></div>
+              <div style="display:flex;justify-content:space-between;gap:10px"><span>Labs ordered</span><b style="color:rgba(43,36,48,.7)">ServiceRequest</b></div>
+              <div style="display:flex;justify-content:space-between;gap:10px"><span>MTX taper held</span><b style="color:rgba(43,36,48,.7)">MedicationRequest</b></div>
+              <div style="display:flex;justify-content:space-between;gap:10px"><span>Triage note filed to all 3 specialties</span><b style="color:rgba(43,36,48,.7)">DocumentReference</b></div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:rgba(43,36,48,.5);line-height:1.55;margin-top:10px">The loop closes for Maya on the left — booked, informed, nothing to chase. De-identified journey data feeds real-world evidence.</div>
+        </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:3,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;}}">
+class Component extends DCLogic {
+  state = { mode: null, sent: false, q: 0, r: 0, began: false, step: 0, done: false, vline: 0, signed: false };
+  sign = () => this.setState({ signed: true });
+  timers = [];
+  componentDidMount() { if (this.props.autoplay) this.timers.push(setTimeout(() => this.chooseVoice(), 900)); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  chooseSms = () => this.setState({ mode: 'sms' });
+  chooseVoice = () => {
+    if (this.state.mode) return;
+    this.setState({ mode: 'voice' });
+    const sp = this.props.speed ?? 1;
+    for (let i = 1; i <= 8; i++) this.timers.push(setTimeout(() => this.setState({ vline: i }), (400 + i * 1500) / sp));
+    this.timers.push(setTimeout(() => this.begin(), (400 + 8 * 1500 + 900) / sp));
+  };
+  begin = () => {
+    if (this.state.began) return;
+    this.setState({ began: true });
+    const sp = this.props.speed ?? 1;
+    for (let i = 1; i <= 7; i++) this.timers.push(setTimeout(() => this.setState({ step: i }), (500 + i * 1100) / sp));
+    this.timers.push(setTimeout(() => this.setState({ done: true }), (500 + 8 * 1100) / sp));
+  };
+  send = () => {
+    if (this.state.sent) return;
+    this.setState({ sent: true });
+    const sp = this.props.speed ?? 1;
+    this.timers.push(setTimeout(() => this.setState({ q: 1 }), 1100 / sp));
+  };
+  reply = () => {
+    const r = (this.state.r || 0) + 1;
+    if (r > (this.state.q || 0)) return;
+    this.setState({ r });
+    const sp = this.props.speed ?? 1;
+    if (r < 3) this.timers.push(setTimeout(() => this.setState({ q: r + 1 }), 1100 / sp));
+    else this.timers.push(setTimeout(() => this.begin(), 800 / sp));
+  };
+  reset = () => {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ mode: null, sent: false, q: 0, r: 0, began: false, step: 0, done: false, vline: 0, signed: false });
+  };
+  renderVals() {
+    const { mode, sent, q, r, began, step, done, vline, signed } = this.state;
+    return {
+      send: this.send, reply: this.reply, reset: this.reset, chooseSms: this.chooseSms, chooseVoice: this.chooseVoice,
+      sign: this.sign, signed, notSigned: !signed,
+      noMode: !mode, hasMode: !!mode, smsMode: mode === 'sms', voiceMode: mode === 'voice',
+      inCall: mode === 'voice' && !began, callEnded: mode === 'voice' && began,
+      v1: vline >= 1, v2: vline >= 2, v3: vline >= 3, v4: vline >= 4, v5: vline >= 5, v6: vline >= 6, v7: vline >= 7, v8: vline >= 8,
+      sent, notSent: !sent,
+      q1: q >= 1, q2: q >= 2, q3: q >= 3, r1: r >= 1, r2: r >= 2, r3: r >= 3,
+      c1: q >= 1 && r < 1, c2: q >= 2 && r < 2, c3: q >= 3 && r < 3, idle: !began,
+      running: began && !done, done, notDone: !done,
+      s1: step >= 1, s2: step >= 2, s3: step >= 3, s4: step >= 4, s5: step >= 5, s6: step >= 6, s7: step >= 7
+    };
+  }
+}
+</script>
+</body>
+</html>

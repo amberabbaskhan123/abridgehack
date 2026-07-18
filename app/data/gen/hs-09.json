@@ -1,0 +1,1018 @@
+{
+  "id": "718c8892-9eba-3e50-4433-3244f2bf8556::718c8892-9eba-3e50-2d6f-328ba53ab7e0",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "718c8892-9eba-3e50-4433-3244f2bf8556",
+    "encounter_id": "718c8892-9eba-3e50-2d6f-328ba53ab7e0",
+    "encounter_reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0",
+    "date": "2026-04-14T14:00:00-04:00",
+    "status": "finished",
+    "visit_type": "Follow-up encounter (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 1,
+      "Observation": 13,
+      "Procedure": 2,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 2
+    },
+    "visit_title": "Remission maintenance visit — discussing antibiotic taper after sustained hidradenitis suppurativa remission"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "718c8892-9eba-3e50-4433-3244f2bf8556",
+      "name": [
+        {
+          "use": "official",
+          "family": "Laurent",
+          "given": [
+            "Simone"
+          ],
+          "prefix": [
+            "Ms."
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1994-11-27",
+      "address": [
+        {
+          "city": "New Orleans",
+          "state": "LA",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "S",
+            "display": "Never Married"
+          }
+        ],
+        "text": "Never Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 3,
+        "Encounter": 13,
+        "Observation": 24,
+        "Procedure": 9,
+        "DiagnosticReport": 7,
+        "MedicationRequest": 5,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)"
+      ],
+      "medication_labels": [
+        "Clindamycin 300 MG Oral Capsule",
+        "Rifampin 300 MG Oral Capsule",
+        "Doxycycline Hyclate 50 MG Oral Capsule"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "718c8892-9eba-3e50-2d6f-328ba53ab7e0",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up encounter (procedure)"
+            }
+          ],
+          "text": "Follow-up encounter (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556",
+        "display": "Ms. Simone Laurent"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-04-14T14:00:00-04:00",
+            "end": "2026-04-14T14:25:00-04:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999992414",
+            "display": "Dr. Naomi Fischer"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-04-14T14:00:00-04:00",
+        "end": "2026-04-14T14:25:00-04:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|940919e8-f667-b2f9-a141-d1c075038368",
+            "display": "NEW ORLEANS DERMATOLOGY PARTNERS"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|255d002c-1a0c-46dc-b150-359c73d8d250",
+        "display": "NEW ORLEANS DERMATOLOGY PARTNERS"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "718c8892-9eba-3e50-9aff-a5ff23681b7e",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "onsetDateTime": "2022-06-01",
+          "recordedDate": "2026-04-14T14:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage I-II, bilateral axillae; sustained clinical remission x6 months following a 12-week clindamycin/rifampin combination course, now on low-dose doxycycline maintenance and requesting a taper trial."
+            }
+          ]
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-9f0c-d6e0f6b625bc",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 36.6,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-328a-7c70004d6b1e",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 14,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-5262-481c17d7ab2a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 66,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-05d3-888cba596f0a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 99,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-0cfe-402de2c41ddf",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 68,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 110,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-39aa-5c49449256ea",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 63.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-856f-449129be2339",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 168.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-b83e-c1834c75ed23",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 22.3,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-104b-216feeabad79",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 0,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-9c91-3f1f397fc84c",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "8517006",
+                "display": "Former smoker (finding)"
+              }
+            ],
+            "text": "Former smoker (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-236f-15fc394b2f64",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 1.4,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-7e7d-d2d9190a9f5f",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 6,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "718c8892-9eba-3e50-7415-a9a7f9e2a574",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Dermatology Life Quality Index (DLQI) total score"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "valueQuantity": {
+            "value": 1,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "718c8892-9eba-3e50-37e7-9fac4f3c608b",
+          "status": "completed",
+          "code": {
+            "text": "Hurley re-staging: Stage I residual findings only, no active lesions, 6 months in remission"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "performedDateTime": "2026-04-14T14:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ]
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "718c8892-9eba-3e50-fa07-3d13443c968d",
+          "status": "completed",
+          "code": {
+            "text": "Shared decision-making discussion regarding antibiotic maintenance taper plan and antibiotic stewardship"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "performedDateTime": "2026-04-14T14:00:00-04:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "718c8892-9eba-3e50-8657-a4542eff7235",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "effectiveDateTime": "2026-04-14T14:00:00-04:00",
+          "issued": "2026-04-14T14:00:00.667-04:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|4b83eaf8-b318-cc69-e982-17327c2498d5",
+              "display": "COASTAL CLINICAL LABORATORY"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:718c8892-9eba-3e50-236f-15fc394b2f64",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:718c8892-9eba-3e50-7e7d-d2d9190a9f5f",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "718c8892-9eba-3e50-f4a1-fc8fce7c5758",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "text": "Doxycycline Hyclate 50 MG Oral Capsule"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "authoredOn": "2026-04-14T14:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999992171",
+            "display": "Dr. Naomi Fischer"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Taper: 50 mg daily for 4 weeks, then 50 mg every other day for 4 weeks, then discontinue if remission holds"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        },
+        {
+          "resourceType": "MedicationRequest",
+          "id": "718c8892-9eba-3e50-0b76-c843bb6b19c0",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1000048",
+                "display": "Clindamycin phosphate 1% Topical Gel"
+              }
+            ],
+            "text": "Clindamycin phosphate 1% Topical Gel"
+          },
+          "subject": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-4433-3244f2bf8556"
+          },
+          "encounter": {
+            "reference": "urn:uuid:718c8892-9eba-3e50-2d6f-328ba53ab7e0"
+          },
+          "authoredOn": "2026-04-14T14:00:00-04:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999992171",
+            "display": "Dr. Naomi Fischer"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Keep on hand for as-needed use at first sign of a new nodule during and after the taper"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "DR: Alright, I'm pulling up your chart. Six months out from the clindamycin-rifampin course, and your labs were clean last time too. Let's take a quick look before we get into your questions.\nPT: Works for me, I've got a list today anyway.\nDR: Good, we'll get to it right after the exam. First, how's it been holding up since we last checked in?\nPT: Really good. No new bumps, nothing draining, nothing since we finished that combo course and I moved onto the low-dose doxycycline.\nDR: That's a fantastic run. Let me take a look real quick... yeah, this looks excellent. Both axillae, just some old faded marks, no active nodules, no tenderness when I press here?\nPT: Nope, nothing.\nDR: Great. So what's on your mind today, your message mentioned you wanted to talk about the doxycycline specifically?\nPT: Yeah, so, I've been on it daily for about five months now as maintenance, and I've been doing some reading, and honestly, I don't love being on an antibiotic indefinitely with no end date. The sun sensitivity's been annoying too, I've had to be really careful this spring, and I've had some stomach upset off and on.\nDR: Those are legitimate concerns, and I actually want to validate the instinct behind this. Indefinite antibiotic maintenance isn't ideal from a resistance standpoint either, so you and I are thinking about this the same way.\nPT: Oh good, I was ready to make a whole case.\nDR: You can still make the case, I like hearing your reasoning, but you're pushing on an open door here. Given six months of sustained remission, clean exam today, and your inflammatory markers being essentially normal, I think a taper trial is reasonable.\nPT: Really? Okay, I was expecting more pushback honestly.\nDR: I don't think you need pushback, I think you need a plan with guardrails, which is different. Here's what I'd propose: rather than stopping cold today, we step down. Four weeks at your current dose won't change, then four weeks at every other day, then if things are still quiet, we stop entirely.\nPT: That sounds really reasonable actually. Slower than I was hoping, if I'm honest, but I get the logic.\nDR: I hear that, and I want to explain the logic briefly so it doesn't feel arbitrary. A gradual taper lets us catch early signs of recurrence while you're still on some coverage, rather than an abrupt stop where if something comes back, it might come back harder before we notice.\nPT: Okay, that actually makes sense, I hadn't thought about it that way.\nDR: The other piece: I want you to keep the clindamycin topical gel on hand the entire time, during the taper and after you're fully off the oral medication. At the very first sign of anything, even something small and mild, start that immediately rather than waiting to see if it's \"really happening.\"\nPT: That's very doable, I still have some in the cabinet actually.\nDR: Perfect. And I want a check-in appointment at week four, when you drop to every other day, just a quick visit or even a video check-in, your choice, to look you over before we take the next step down.\nPT: Can we do the four-week one over video? My schedule's brutal that week specifically.\nDR: Video works fine for that one, as long as you can show me the axillae clearly on camera. If anything looks off on the video visit, we'll bring you in person.\nPT: Deal. And if something does come back during the taper?\nDR: Then we pause right there, don't drop the dose further, restart the topical clindamycin right away, and message me or come in sooner rather than waiting. One flare doesn't mean starting over from scratch necessarily, it just means we hold at whatever step we're on and reassess.\nPT: Okay, that's reassuring, I was worried it'd be all-or-nothing.\nDR: Not at all-or-nothing, this is meant to be responsive to how you actually do, not a rigid script.\nPT: I really appreciate you taking my concerns seriously instead of just saying \"stay on it forever, it's working.\"\nDR: You've done the hard part already. Six months clean, you've stuck with everything we asked, quit smoking a while back too which genuinely helped get you here. You've earned some say in how we wind this down.\nPT: That means a lot actually. Okay, so today's dose stays the same, four weeks daily, then every other day for four weeks with a video check-in, then hopefully done?\nDR: Exactly right, you summarized that better than I did.\nPT: I keep a little tracker for this stuff, it helps me feel like I have some control over it.\nDR: That's a great habit, keep it up, and bring it or share it at the video visit, it'll help me see the trend at a glance.\nPT: I will. Can I ask, out of curiosity, what's the actual data on how many people relapse after a taper like this?\nDR: Honest answer: recurrence rates after stopping antibiotics for HS vary quite a bit across studies, but a meaningful portion of patients do eventually flare again at some point, which is exactly why we're not abandoning you the moment you're off the medication. We keep the topical on standby and keep an eye on things.\nPT: That's fair, I appreciate you not overselling it as \"you'll never have another flare.\"\nDR: I try not to oversell anything, it doesn't serve you well long term. If it does come back, that just tells us the maintenance dose was doing more work than we realized, and we adjust the plan from there.\nPT: Okay, that reframing actually helps, I was worried a recurrence would feel like I did something wrong.\nDR: Not remotely. You've had six clean months and made real lifestyle changes that matter. Quitting smoking specifically lowers your recurrence risk meaningfully, so you've already stacked the odds in your favor.\nPT: Good to know the smoking part actually pays off in a measurable way, gives me more reason to stay off it for good.\nDR: It absolutely does. Anything else on your mind before we finish up?\nPT: Just one thing, if I do end up needing to restart daily doxycycline down the line, is that a step backward, or totally normal?\nDR: Totally normal, and common. HS tends to be a condition we manage in phases, not something with one final cure moment. Stepping back up if needed is just responsive care, not a setback.\nPT: Okay, that takes some pressure off. I think I had built this taper up as an all-or-nothing test I needed to pass.\nDR: It's not a test, it's an experiment we're running together with a safety net built in either way.\nPT: I like that framing a lot better. Alright, I think I'm good. Thank you, seriously, this feels like real progress.\nDR: It is real progress. I'll see you on video in four weeks.",
+  "note": "**Subjective:** Simone Laurent is a 31-year-old woman with hidradenitis suppurativa (Hurley Stage I-II, bilateral axillae) returning for a remission maintenance visit. She completed a 12-week clindamycin/rifampin combination course approximately 6 months ago, achieving remission, and has been on low-dose daily doxycycline maintenance for the past 5 months without any new lesions or drainage — 6 months total flare-free. She proactively raises concerns about indefinite antibiotic use, citing antibiotic stewardship concerns, photosensitivity affecting her spring activities, and intermittent GI upset, and requests a taper. She is well-informed, engaged, and negotiates collaboratively regarding the taper plan. Former smoker (quit prior to combination therapy), reports no other active complaints.\n\n**Objective:** Well-appearing, in no distress. BMI 22.3 (normal). Vitals normal. Skin exam: bilateral axillae with faded post-inflammatory marks only, no active nodules, no tenderness, no drainage — Hurley Stage I residual changes, clinically quiescent. CRP 1.4 mg/L, ESR 6 mm/h (both normal). DLQI 1/30 (minimal impact).\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — sustained remission x6 months, discussing antibiotic taper\nExcellent, sustained clinical and biochemical remission following combination antibiotic therapy and subsequent low-dose doxycycline maintenance; patient-initiated, well-reasoned request to taper off maintenance antibiotics balanced against antibiotic stewardship principles.\n- Agreed taper plan: continue doxycycline 50 mg daily x4 weeks (no change), then 50 mg every other day x4 weeks, then discontinue if remission holds.\n- Patient instructed to keep topical clindamycin 1% gel on hand throughout and after the taper, to be started immediately at the first sign of any new lesion.\n- Video check-in visit scheduled at 4 weeks (transition to every-other-day dosing) to reassess skin exam before proceeding; in-person visit if any concerning findings on video.\n- Explicit plan for flare during taper: pause dose reduction at current step, resume/continue topical therapy immediately, contact office promptly rather than waiting for scheduled follow-up.\n- Discussed rationale for gradual (rather than abrupt) taper: allows earlier detection of recurrence while some antibiotic coverage remains.\n\n### Health maintenance\nFormer smoker, normal BMI, DLQI 1/30 — patient's sustained lifestyle changes (smoking cessation, weight management) acknowledged as contributing to durable disease control.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• Your hidradenitis suppurativa has been in remission for 6 months — excellent progress\n• Your request to taper off daily antibiotic maintenance, balancing being antibiotic-free with staying flare-free\n\nNext steps\n• Continue doxycycline 50 mg once daily for 4 more weeks (no change yet)\n• Then reduce to 50 mg every other day for 4 weeks\n• If you remain flare-free after that, you can stop the doxycycline completely\n• Keep clindamycin gel on hand the entire time — start using it immediately at the very first sign of any new bump, even a mild one\n• Video check-in visit in 4 weeks to look at your skin before the next dose step-down — please have good lighting and be ready to show both underarms on camera\n• If anything flares during the taper, stop reducing the dose, restart the topical gel right away, and contact the office rather than waiting for your next scheduled visit\n• Keep noting how your skin looks day to day; that record will help us decide the next taper step at your follow-up",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

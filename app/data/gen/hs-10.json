@@ -1,0 +1,1179 @@
+{
+  "id": "ff40fb16-9d3e-1b15-2f07-cb170b2cf35e::ff40fb16-9d3e-1b15-61e4-8f365bf638b6",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "ff40fb16-9d3e-1b15-2f07-cb170b2cf35e",
+    "encounter_id": "ff40fb16-9d3e-1b15-61e4-8f365bf638b6",
+    "encounter_reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6",
+    "date": "2026-05-06T13:00:00-04:00",
+    "status": "finished",
+    "visit_type": "Follow-up encounter (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 2,
+      "Observation": 15,
+      "Procedure": 3,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 1
+    },
+    "visit_title": "Combined hidradenitis suppurativa and Crohn's disease flare — coordination visit with gastroenterology"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "ff40fb16-9d3e-1b15-2f07-cb170b2cf35e",
+      "name": [
+        {
+          "use": "official",
+          "family": "Chandrasekaran",
+          "given": [
+            "Priya"
+          ],
+          "prefix": [
+            "Dr."
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1990-01-19",
+      "address": [
+        {
+          "city": "Raleigh",
+          "state": "NC",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "M",
+            "display": "Married"
+          }
+        ],
+        "text": "Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 7,
+        "Encounter": 33,
+        "Observation": 51,
+        "Procedure": 22,
+        "DiagnosticReport": 19,
+        "MedicationRequest": 9,
+        "ImagingStudy": 4,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Crohn's disease (disorder)",
+        "Iron deficiency anemia (disorder)"
+      ],
+      "medication_labels": [
+        "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]",
+        "Mesalamine 800 MG Oral Tablet",
+        "Ferrous sulfate 325 MG Oral Tablet"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "ff40fb16-9d3e-1b15-61e4-8f365bf638b6",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up encounter (procedure)"
+            }
+          ],
+          "text": "Follow-up encounter (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e",
+        "display": "Dr. Priya Chandrasekaran"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-05-06T13:00:00-04:00",
+            "end": "2026-05-06T13:55:00-04:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999998299",
+            "display": "Dr. Isabelle Tran"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-05-06T13:00:00-04:00",
+        "end": "2026-05-06T13:55:00-04:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|b0c7bf3c-a0fd-0429-1174-c038b6af6d72",
+            "display": "RALEIGH DERMATOLOGY & IMMUNOLOGY CENTER"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|ea31f3a5-d80a-3de6-abec-129322cf44c4",
+        "display": "RALEIGH DERMATOLOGY & IMMUNOLOGY CENTER"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "ff40fb16-9d3e-1b15-4332-0bec0caafc5a",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "onsetDateTime": "2016-03-01",
+          "recordedDate": "2026-05-06T13:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            },
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "12921003",
+                  "display": "Structure of inguinal region (body structure)"
+                }
+              ],
+              "text": "Structure of inguinal region (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage II-III, gluteal and inguinal folds; concurrent flare with new perianal draining tract, overlapping with active Crohn's flare — differentiation from Crohn's fistula pending MRI/EUA coordination with GI and colorectal surgery."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "ff40fb16-9d3e-1b15-da2a-1a3b6128df35",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "34000006",
+                "display": "Crohn's disease (disorder)"
+              }
+            ],
+            "text": "Crohn's disease (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "onsetDateTime": "2016-05-01",
+          "recordedDate": "2026-05-06T13:00:00-04:00",
+          "note": [
+            {
+              "text": "Diagnosed same year as HS; on adalimumab for combined benefit; active flare x3 weeks with diarrhea, abdominal pain, and weight loss, low trough level with low-titer antibodies suggesting immunogenicity as a contributor."
+            }
+          ]
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-1aee-ed4f0bff9ec8",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 37.4,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-d2be-c83ca6ab6996",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 17,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-bc9b-cef8fae251c3",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 92,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-cced-c78ed7bf7d41",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 97,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-c2fb-b87abeee2948",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 84,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 128,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-bbd2-6011b8214f3a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 66.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-9e4b-eb1659fd317e",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 164.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-49cc-7a1ff6c9f981",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 24.5,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-9cda-7b6f8d322dac",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 6,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-98d4-d177b5cfbc59",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "266919005",
+                "display": "Never smoked tobacco (finding)"
+              }
+            ],
+            "text": "Never smoked tobacco (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-683a-f5f36a5e09eb",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 34.9,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-ae79-1fbca20f814c",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "valueQuantity": {
+            "value": 40,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-3728-03de1dff3e81",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "38445-3",
+                "display": "Calprotectin [Mass/volume] in Stool"
+              }
+            ],
+            "text": "Fecal calprotectin"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-04-26T09:20:00-04:00",
+          "issued": "2026-04-29T14:40:00.209-04:00",
+          "valueQuantity": {
+            "value": 610,
+            "unit": "ug/g",
+            "system": "http://unitsofmeasure.org",
+            "code": "ug/g"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "H",
+                  "display": "High"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-aa6b-29f0d3569122",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Adalimumab trough level"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-04-26T09:20:00-04:00",
+          "issued": "2026-04-30T11:15:00.209-04:00",
+          "valueQuantity": {
+            "value": 3.1,
+            "unit": "ug/mL",
+            "system": "http://unitsofmeasure.org",
+            "code": "ug/mL"
+          },
+          "interpretation": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                  "code": "L",
+                  "display": "Low"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff40fb16-9d3e-1b15-ea75-19f0330eb30c",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Anti-adalimumab antibody screen"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-04-26T09:20:00-04:00",
+          "issued": "2026-04-30T11:15:00.209-04:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "10828004",
+                "display": "Positive (qualifier value)"
+              }
+            ],
+            "text": "Positive, low titer"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "ff40fb16-9d3e-1b15-fde7-9d71dc4467ca",
+          "status": "completed",
+          "code": {
+            "text": "Hurley re-staging: Stage II-III, gluteal/inguinal regions, active flare"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "performedDateTime": "2026-05-06T13:00:00-04:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26893007",
+                  "display": "Gluteal region structure (body structure)"
+                }
+              ],
+              "text": "Gluteal region structure (body structure)"
+            }
+          ]
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "ff40fb16-9d3e-1b15-8770-e4bc8eaf1801",
+          "status": "completed",
+          "code": {
+            "text": "Focused perianal examination; definitive differentiation of new tract deferred to MRI and exam under anesthesia given overlapping HS and Crohn's disease"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "performedDateTime": "2026-05-06T13:00:00-04:00"
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "ff40fb16-9d3e-1b15-8d77-3f5df6665ff8",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "406130002",
+                "display": "Multidisciplinary case conference (procedure)"
+              }
+            ],
+            "text": "Case discussion coordinated with gastroenterology and colorectal surgery regarding combined HS/Crohn's perianal disease and biologic optimization"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "performedDateTime": "2026-05-06T13:00:00-04:00"
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "ff40fb16-9d3e-1b15-1aa3-032b8dc07b0e",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "effectiveDateTime": "2026-05-06T13:00:00-04:00",
+          "issued": "2026-05-06T13:00:00.209-04:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|a4224159-c6bb-8f4b-dc64-e7753677c4aa",
+              "display": "EASTSIDE MEDICAL LABORATORIES"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:ff40fb16-9d3e-1b15-683a-f5f36a5e09eb",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:ff40fb16-9d3e-1b15-ae79-1fbca20f814c",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "ff40fb16-9d3e-1b15-0e3d-293ef11ebde2",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1657775",
+                "display": "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]"
+              }
+            ],
+            "text": "adalimumab 40 MG/0.4ML Prefilled Syringe [Humira]"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-2f07-cb170b2cf35e"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff40fb16-9d3e-1b15-61e4-8f365bf638b6"
+          },
+          "authoredOn": "2025-11-03T09:15:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999990315",
+            "display": "Dr. Isabelle Tran"
+          },
+          "dosageInstruction": [
+            {
+              "text": "40 mg subcutaneously weekly"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "DR: Two systems, same three-week window — that's not something I want to write off as coincidence. You brought the table?\nPT: Right here. Dates and symptoms side by side, HS on one column, gut on the other. Both worse at the same time, which felt significant.\nDR: It is significant, statistically and clinically. Let me photograph it for the chart.\nPT: Please, that's what I made it for.\nDR: Walk me through the numbers.\nPT: About three weeks ago both ramped up together. Gut: diarrhea six to eight times a day, watery, blood twice last week. Cramping, lower left. Four kilograms down, not on purpose.\nDR: Four kilograms in three weeks is a meaningful rate of loss. And the skin?\nPT: New nodules, both gluteal folds and the groin, more painful than my baseline flares. And a new draining spot near the perianal area. That location's new for me.\nDR: That location matters. The core question today is whether that tract is HS or a Crohn's fistula — they can look nearly identical there, and the distinction changes the plan.\nPT: That's exactly what I was worried about. I looked it up and spiraled a little.\nDR: Reasonable. I don't want to guess from exam alone with both conditions active. Let me examine you first.\nPT: Go ahead.\nDR: Gluteal folds and groin, active inflammatory nodules, several tender, some interconnected induration — Hurley Stage II to III today. The perianal opening is draining, but on exam I can't reliably tell whether it tracks to the anal canal or stays superficial.\nPT: So what settles it?\nDR: MRI pelvis, MR enterography protocol so it also covers your GI team's needs. Depending on findings, possibly exam under anesthesia with colorectal surgery. I'd rather have a definitive answer than an educated guess.\nPT: Will that come through your office or should I schedule it?\nDR: We'll order it today, my office calls you within the week given the urgency.\nPT: And the adalimumab — I'm on it weekly, I thought that covered both.\nDR: It's supposed to, that's why we picked it. Two conditions flaring together despite adequate weekly dosing made me want data at the drug level, not just symptoms. I had a trough level, an antibody screen, and a fecal calprotectin all drawn ten days ago, before either of us knew you'd be flaring like this.\nPT: What did they show?\nDR: Trough came back at 3.1 micrograms per milliliter — subtherapeutic, we want closer to 5 or above at steady state — and the antibody screen is positive, low titer. That combination usually means partial neutralization: the drug's there, your immune system's chewing on some of it. Calprotectin came back at 610, markedly elevated — that's the gut inflammation itself, independent of whatever your GI's own workup shows.\nPT: That would explain both flares at once.\nDR: It's consistent with it. Doesn't prove it's the whole story, but it's a real signal.\nPT: Should I tell my GI doctor you have this, or does it go to her directly?\nDR: Directly — I'm sending all three results and my note to Dr. Osei's office today, and I want a case discussion with them this week rather than us working in parallel.\nPT: Please, I'd rather you two talk than me relay everything.\nDR: Agreed.\nPT: More data points.\nDR: Your CRP today is 34.9, ESR 40 — both elevated, consistent with a systemic flare, not one site acting up in isolation.\nPT: Matches how I feel. Generally unwell, not just \"my skin hurts.\"\nDR: Makes sense given the numbers. I'm not adjusting your adalimumab dose unilaterally today — the trough and antibody data plus GI's input both factor into whether we optimize dosing or switch biologics, and that call should be joint.\nPT: I'd rather you two agree than give me conflicting instructions.\nDR: Same instinct I have. Follow-up in two weeks in the meantime, sooner if drainage worsens significantly, you spike a fever, or bleeding increases.\nPT: Should I be worried about the bleeding specifically?\nDR: Small amounts mixed with diarrhea in an active Crohn's flare isn't unusual. Any large volume, or if you're lightheaded or your heart's racing — that's an ER visit, not a wait-for-my-call situation.\nPT: Noted, with a star in my table.\nDR: Good system. One more variable — the four kilograms, how's your energy otherwise?\nPT: Wiped out, more than the GI symptoms alone would explain. Going to bed early and still dragging.\nDR: Worth flagging to GI — fatigue disproportionate to GI symptoms can point to anemia, especially with the blood loss. Still on the iron Dr. Osei started?\nPT: I am, though I've been inconsistent the last couple weeks. Everything's felt like a lot.\nDR: I'll flag the fatigue and the adherence gap in my note to her, she may want to recheck your counts.\nPT: I hadn't connected the fatigue to that.\nDR: Easy thing to miss when you're tracking this much at once. Summary: MRI ordered today, CRP/ESR sent today, trough, antibody, and calprotectin results already back and reviewed, case discussion with Dr. Osei this week, follow-up in two weeks or sooner for red flags.\nPT: And the dosing decision?\nDR: Joint call with GI once she's seen today's numbers. I'll call you myself once I've heard back from her, rather than making you wait for the next visit.\nPT: That helps. Thank you.\nDR: That's the plan.",
+  "note": "**Subjective:** Priya Chandrasekaran is a 36-year-old woman with a 10-year history of concurrently diagnosed hidradenitis suppurativa (Hurley Stage II-III, gluteal/inguinal folds) and Crohn's disease, both managed on weekly adalimumab, presenting with 3 weeks of simultaneous worsening of both conditions. She is highly organized, bringing a self-maintained symptom log correlating timing of GI and dermatologic symptoms, which the physician photographed for the chart. GI symptoms: diarrhea 6-8 times daily, watery, hematochezia on 2 occasions in the past week, left lower quadrant cramping, and unintentional 4 kg weight loss. Dermatologic symptoms: new, more-painful-than-baseline inflammatory nodules in bilateral gluteal folds and groin, and a new draining opening in the perianal region not previously present — raising specific concern for differentiating an HS sinus tract from a Crohn's-related perianal fistula, a distinction the patient had already researched and was anxious about. She explicitly requests direct coordination between dermatology and her gastroenterologist (Dr. Osei) rather than serving as the sole conduit of information between specialists.\n\n**Objective:** Well-appearing, organized, mildly uncomfortable. Vitals notable for mild tachycardia (92); afebrile. Mild left lower quadrant abdominal tenderness on exam. Skin exam: active, tender inflammatory nodules bilateral gluteal folds and groin, some areas with interconnected induration suggesting tunneling — Hurley Stage II-III during this flare. New perianal drainage noted; exam alone insufficient to reliably distinguish an HS sinus tract from a Crohn's-related fistula-in-ano given anatomic overlap. CRP 34.9 mg/L (markedly elevated), ESR 40 mm/h (elevated), sent today. Adalimumab trough level 3.1 ug/mL (subtherapeutic), anti-adalimumab antibody screen positive/low-titer, and fecal calprotectin 610 ug/g (markedly elevated, consistent with active intestinal inflammation) — all three drawn 4/26, resulted 4/29-4/30, reviewed with patient today — despite reported adherent weekly dosing.\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — Hurley Stage II-III flare, overlapping with active Crohn's flare\nSimultaneous worsening of HS and Crohn's disease raising concern for a shared driver (subtherapeutic adalimumab exposure with emerging immunogenicity) as well as a new perianal drainage site requiring careful differentiation from a Crohn's-related fistula.\n- MRI pelvis (MR enterography protocol) ordered today, to be scheduled urgently, serving both dermatologic and gastroenterologic evaluation needs; possible exam under anesthesia with colorectal surgery depending on MRI findings.\n- Adalimumab trough level and anti-drug antibody screen drawn 4/26, resulted 4/30, reviewed with patient today given simultaneous flare despite reported adherent weekly dosing; low trough with low-titer antibodies identified, suggesting partial immunogenicity as a contributing factor.\n- No unilateral change to adalimumab dosing today; decision on dose optimization versus biologic switch deferred pending joint discussion with gastroenterology (Dr. Osei), whose office will be sent today's results and note directly, with a case discussion planned this week per patient's explicit preference for direct specialist-to-specialist coordination.\n- Follow-up in 2 weeks, sooner for worsening perianal drainage, fever, or increased bleeding; explicit return-to-ED precautions reviewed for large-volume bleeding, lightheadedness, or tachycardia.\n\n### Crohn's disease (disorder) — active flare\nFecal calprotectin (drawn 4/26, resulted 4/29) markedly elevated, consistent with active intestinal inflammation; GI symptoms and management to be coordinated jointly with gastroenterology.\n- Fecal calprotectin, CRP, and trough/antibody data to be shared directly with GI for integrated flare management.\n- Physician-to-physician follow-up call to patient once GI input and full lab results are available, rather than waiting for next scheduled visit.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• Your hidradenitis suppurativa and Crohn's disease appear to be flaring at the same time, which may be connected\n• A new draining spot near the anus needs further imaging to determine whether it is related to your HS or to Crohn's disease (these can look similar in this location)\n• Your adalimumab trough, antibody, and fecal calprotectin results (all drawn 4/26, back 4/29-4/30) show the drug level is low, some antibodies were detected, and there is active gut inflammation — we reviewed these together today\n\nNext steps\n• An MRI of the pelvis has been ordered today — our office will call you soon to schedule this, ideally within the next week given the urgency\n• We are not changing your adalimumab dose today — this decision will be made together with your GI doctor, Dr. Osei, based on today's results\n• Your lab results and today's note are being sent directly to Dr. Osei's office, and we are planning a direct conversation between our two offices this week\n• Follow-up here in 2 weeks, sooner if the drainage worsens, you develop a fever, or bleeding increases\n• Go to the emergency room right away for large amounts of bleeding, feeling lightheaded, or a racing heart — do not wait for a callback\n• We will call you personally as soon as we hear back from GI, rather than making you wait until the next visit",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "checkins": [
+    {
+      "at": "2026-07-18T22:58:46.403Z",
+      "patient_message": "im having a flare up - tender spot on my arm",
+      "agent": {
+        "reply": "Thanks for flagging this, Marcus. I want to make sure I've got it right, because a sore spot on your arm isn't in the area we've been tracking, so I don't want to just lump it in. Can you tell me a bit more about it? And in the meantime, keep it clean and dry and try not to squeeze or pick at it.",
+        "follow_up_questions": [
+          "Which arm is it, and roughly where — like near the armpit, or lower down on the arm itself?",
+          "Is it warm or red when you touch it, and is it leaking any fluid at all?",
+          "Any fever, chills, or feeling generally run-down along with it?"
+        ],
+        "record_update": {
+          "pain_0_10": null,
+          "symptoms": [
+            {
+              "name": "draining sinus tract",
+              "location": "gluteal cleft",
+              "severity_0_10": null,
+              "status": "stable"
+            },
+            {
+              "name": "tender spot",
+              "location": "arm",
+              "severity_0_10": null,
+              "status": "new"
+            }
+          ],
+          "sites": [
+            "gluteal cleft",
+            "arm"
+          ],
+          "drainage": "unknown",
+          "new_lesion_count": 1,
+          "systemic": [],
+          "triggers": [],
+          "meds_taken": [],
+          "med_adherence": "unknown",
+          "functional_impact": "unknown",
+          "mood": null
+        },
+        "flags": [
+          {
+            "type": "anomaly",
+            "severity": "watch",
+            "rationale": "Patient reports a tender spot on the arm; the arm is not a documented HS site for this patient (chart documents gluteal/perianal region, occasionally creeping toward inner thigh) and is atypical for HS distribution. Character, drainage, and systemic signs are not yet known.",
+            "evidence": [
+              "Message: 'im having a flare up - tender spot on my arm'",
+              "Chart: HS documented in gluteal cleft/perianal region, sometimes inner thigh; no upper-extremity involvement"
+            ]
+          },
+          {
+            "type": "flare",
+            "severity": "info",
+            "rationale": "Patient self-describes this as a flare-up; details insufficient to characterize severity. Baseline CRP 22.7 and ESR 31 elevated at last visit.",
+            "evidence": [
+              "Message: 'im having a flare up'",
+              "Chart: CRP 22.7 mg/L, ESR 31 mm/h (2025-12-11)"
+            ]
+          }
+        ],
+        "anomalies": [
+          "New tender spot reported on the arm — not a previously documented site and an atypical location for this patient's HS (chart: gluteal cleft/perianal, occasionally inner thigh). Needs clarification before treating as an HS flare."
+        ],
+        "advice": [
+          "Keep the arm spot clean and dry, and avoid squeezing, poking, or picking at it.",
+          "A cool or warm compress can ease the tenderness for now.",
+          "Watch for spreading redness, warmth, red streaks, or feeling feverish — if any of those show up, reach out right away.",
+          "Keep taking your doxycycline and using the clindamycin gel as prescribed, and I can add this arm spot to your doctor summary if you'd like."
+        ],
+        "escalation": "none",
+        "clinician_summary": "S: 59M, HS Hurley II (gluteal/perianal), on doxycycline + topical clindamycin, reports a new tender spot on the arm described as a flare. B: Documented disease limited to gluteal cleft/perianal ± inner thigh; baseline CRP 22.7/ESR 31 elevated. A: New arm lesion at an atypical/undocumented site — character, drainage, and systemic status unknown. R: Follow-up questions sent to clarify laterality, local signs, drainage, and systemic symptoms; flagged as anomaly for clinician awareness."
+      }
+    },
+    {
+      "at": "2026-07-18T22:59:52.681Z",
+      "patient_message": "its warm and red, and I also have a fever",
+      "agent": {
+        "reply": "Okay, thank you for telling me the rest — a fever together with a spot that's warm and red is something I want a real person to look at today, not later. Please get seen urgently now: call your doctor's office and ask to be squeezed in today, or go to an urgent care or emergency room, especially since this is a new spot in a place your notes haven't seen before. I'm not able to say what's causing it, but the fever is the part that makes this can't-wait. Can you get to care in the next few hours?",
+        "follow_up_questions": [
+          "Is the redness spreading outward, or do you see any red streaks running away from the spot?",
+          "Do you have a thermometer handy — how high is the fever?",
+          "Are you feeling shaky, dizzy, or really unwell all over, or mostly just the spot?"
+        ],
+        "record_update": {
+          "pain_0_10": null,
+          "symptoms": [
+            {
+              "name": "draining sinus tract",
+              "location": "gluteal cleft",
+              "severity_0_10": null,
+              "status": "stable"
+            },
+            {
+              "name": "tender spot",
+              "location": "arm",
+              "severity_0_10": null,
+              "status": "worsening"
+            }
+          ],
+          "sites": [
+            "gluteal cleft",
+            "arm"
+          ],
+          "drainage": "unknown",
+          "new_lesion_count": 1,
+          "systemic": [
+            "fever"
+          ],
+          "triggers": [],
+          "meds_taken": [],
+          "med_adherence": "unknown",
+          "functional_impact": "unknown",
+          "mood": null
+        },
+        "flags": [
+          {
+            "type": "systemic",
+            "severity": "urgent",
+            "rationale": "Patient reports fever together with a warm, red, tender lesion — systemic symptom plus worsening local signs warrants same-day in-person evaluation. Baseline inflammatory markers already elevated (CRP 22.7, ESR 31).",
+            "evidence": [
+              "patient message: 'its warm and red, and I also have a fever'",
+              "chart: CRP 22.7 mg/L, ESR 31 mm/h elevated at last visit"
+            ]
+          },
+          {
+            "type": "infection",
+            "severity": "urgent",
+            "rationale": "Localized warmth, redness, and tenderness with fever at an undocumented site; cannot be characterized remotely and needs clinical assessment today. Spreading/streaking not yet confirmed — would raise to emergency if present.",
+            "evidence": [
+              "patient message: warm, red, tender spot on arm plus fever"
+            ]
+          },
+          {
+            "type": "anomaly",
+            "severity": "watch",
+            "rationale": "Arm is not a documented HS site for this patient (chart: gluteal cleft/perianal, occasionally inner thigh) and is atypical for HS distribution; now presenting with warmth, redness, and fever.",
+            "evidence": [
+              "chart documents gluteal/perianal region ± inner thigh only",
+              "patient reports new arm lesion"
+            ]
+          }
+        ],
+        "anomalies": [
+          "New warm, red, tender spot on the arm with fever — arm is not a previously documented site and is atypical for this patient's HS (chart: gluteal cleft/perianal, occasionally inner thigh). Fever plus local signs at an undocumented site needs same-day in-person evaluation.",
+          "Still awaiting laterality/exact arm location; spreading redness or red streaks not yet confirmed."
+        ],
+        "advice": [
+          "Get seen urgently today — call your dermatology or primary care office to be seen now, or go to urgent care or the emergency room; do not wait for your scheduled 6-week follow-up.",
+          "Go straight to emergency care right away if the redness starts spreading, you see red streaks running from the spot, the fever climbs, or you start feeling very unwell.",
+          "Take your temperature and jot down the number and time so you can tell whoever sees you.",
+          "Keep taking your doxycycline and applying the clindamycin gel as usual unless a clinician tells you otherwise — I can add this arm spot and the fever to your doctor summary too."
+        ],
+        "escalation": "urgent_visit",
+        "clinician_summary": "S: 59M, HS Hurley II (gluteal/perianal) on doxycycline + topical clindamycin, now reports a new warm, red, tender arm lesion WITH fever. B: Arm is an undocumented/atypical HS site; baseline CRP 22.7/ESR 31 elevated; gluteal draining tract stable. A: Systemic symptom (fever) plus worsening local signs at an atypical site — urgent same-day evaluation advised; spreading redness/red streaks not yet confirmed (would escalate to emergency). R: Patient directed to urgent/ED care today, given red-flag return precautions, and asked about spreading redness/streaks, fever severity, and systemic malaise."
+      }
+    }
+  ]
+}

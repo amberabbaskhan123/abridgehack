@@ -1,0 +1,1042 @@
+{
+  "id": "ff0be648-8e36-aef3-454a-7d103d1d2806::ff0be648-8e36-aef3-c6da-1173bb5eeb36",
+  "metadata": {
+    "source": "synthetic-authored-hs",
+    "synthetic": true,
+    "patient_id": "ff0be648-8e36-aef3-454a-7d103d1d2806",
+    "encounter_id": "ff0be648-8e36-aef3-c6da-1173bb5eeb36",
+    "encounter_reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36",
+    "date": "2026-02-18T09:00:00-05:00",
+    "status": "finished",
+    "visit_type": "Follow-up encounter (procedure)",
+    "document_status": "current",
+    "related_resource_counts": {
+      "Condition": 2,
+      "Observation": 13,
+      "Procedure": 2,
+      "DiagnosticReport": 1,
+      "MedicationRequest": 1
+    },
+    "visit_title": "Post-deroofing follow-up — healing well, 6 weeks after axillary sinus tract deroofing"
+  },
+  "patient_context": {
+    "patient": {
+      "resourceType": "Patient",
+      "id": "ff0be648-8e36-aef3-454a-7d103d1d2806",
+      "name": [
+        {
+          "use": "official",
+          "family": "Park",
+          "given": [
+            "Jenny"
+          ],
+          "prefix": [
+            "Ms."
+          ]
+        }
+      ],
+      "gender": "female",
+      "birthDate": "1987-12-05",
+      "address": [
+        {
+          "city": "Cambridge",
+          "state": "MA",
+          "country": "US"
+        }
+      ],
+      "communication": [
+        {
+          "language": {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en-US",
+                "display": "English (United States)"
+              }
+            ],
+            "text": "English (United States)"
+          }
+        }
+      ],
+      "maritalStatus": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "code": "M",
+            "display": "Married"
+          }
+        ],
+        "text": "Married"
+      }
+    },
+    "longitudinal_summary": {
+      "resource_counts": {
+        "Condition": 4,
+        "Encounter": 19,
+        "Observation": 34,
+        "Procedure": 14,
+        "DiagnosticReport": 9,
+        "MedicationRequest": 5,
+        "Patient": 1
+      },
+      "condition_labels": [
+        "Hidradenitis suppurativa (disorder)",
+        "Prediabetes"
+      ],
+      "medication_labels": [
+        "Doxycycline Hyclate 100 MG Oral Capsule",
+        "Triamcinolone Acetonide 40 MG/ML Injectable Suspension",
+        "Clindamycin phosphate 1% Topical Gel"
+      ]
+    }
+  },
+  "encounter_fhir": {
+    "encounter": {
+      "resourceType": "Encounter",
+      "id": "ff0be648-8e36-aef3-c6da-1173bb5eeb36",
+      "meta": {
+        "profile": [
+          "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+        ]
+      },
+      "identifier": [
+        {
+          "use": "official",
+          "system": "https://github.com/synthetichealth/synthea",
+          "value": "ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+        }
+      ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB"
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "185389009",
+              "display": "Follow-up encounter (procedure)"
+            }
+          ],
+          "text": "Follow-up encounter (procedure)"
+        }
+      ],
+      "subject": {
+        "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806",
+        "display": "Ms. Jenny Park"
+      },
+      "participant": [
+        {
+          "type": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                  "code": "PPRF",
+                  "display": "primary performer"
+                }
+              ],
+              "text": "primary performer"
+            }
+          ],
+          "period": {
+            "start": "2026-02-18T09:00:00-05:00",
+            "end": "2026-02-18T09:25:00-05:00"
+          },
+          "individual": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999990872",
+            "display": "Dr. Camille Aubert"
+          }
+        }
+      ],
+      "period": {
+        "start": "2026-02-18T09:00:00-05:00",
+        "end": "2026-02-18T09:25:00-05:00"
+      },
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59393003",
+              "display": "Hidradenitis suppurativa (disorder)"
+            }
+          ],
+          "text": "Hidradenitis suppurativa (disorder)"
+        }
+      ],
+      "location": [
+        {
+          "location": {
+            "reference": "Location?identifier=https://github.com/synthetichealth/synthea|30e7e00a-cc6e-8019-0f41-eb9fd24e3fba",
+            "display": "CAMBRIDGE DERMATOLOGIC SURGERY CENTER"
+          }
+        }
+      ],
+      "serviceProvider": {
+        "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|a2f84560-32ac-2757-7fce-ba661e189556",
+        "display": "CAMBRIDGE DERMATOLOGIC SURGERY CENTER"
+      }
+    },
+    "related_resources": {
+      "Condition": [
+        {
+          "resourceType": "Condition",
+          "id": "ff0be648-8e36-aef3-7e5a-793666483fc4",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "active"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "encounter-diagnosis",
+                  "display": "Encounter Diagnosis"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "59393003",
+                "display": "Hidradenitis suppurativa (disorder)"
+              },
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "L73.2",
+                "display": "Hidradenitis suppurativa"
+              }
+            ],
+            "text": "Hidradenitis suppurativa (disorder)"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "onsetDateTime": "2014-02-01",
+          "recordedDate": "2026-02-18T09:00:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "note": [
+            {
+              "text": "Hurley Stage II, left axilla, s/p deroofing of refractory sinus tract 6 weeks ago with excellent healing; early single Hurley I nodule now noted right axilla for monitoring."
+            }
+          ]
+        },
+        {
+          "resourceType": "Condition",
+          "id": "ff0be648-8e36-aef3-3898-5da3f9d26fd8",
+          "clinicalStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                "code": "resolved"
+              }
+            ]
+          },
+          "verificationStatus": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+                "code": "confirmed"
+              }
+            ]
+          },
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                  "code": "problem-list-item",
+                  "display": "Problem List Item"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "15777000",
+                "display": "Prediabetes"
+              }
+            ],
+            "text": "Prediabetes"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "onsetDateTime": "2020-01-01",
+          "recordedDate": "2026-02-18T09:00:00-05:00",
+          "abatementDateTime": "2023-06-01"
+        }
+      ],
+      "Observation": [
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-2469-6c7b0b30eb78",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8310-5",
+                "display": "Body temperature"
+              }
+            ],
+            "text": "Body temperature"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 36.7,
+            "unit": "Cel",
+            "system": "http://unitsofmeasure.org",
+            "code": "Cel"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-8254-8d2828be06bd",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "9279-1",
+                "display": "Respiratory rate"
+              }
+            ],
+            "text": "Respiratory rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 14,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-b62d-dd19a988b58b",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8867-4",
+                "display": "Heart rate"
+              }
+            ],
+            "text": "Heart rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 68,
+            "unit": "/min",
+            "system": "http://unitsofmeasure.org",
+            "code": "/min"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-8176-3e4971042b1f",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "2708-6",
+                "display": "Oxygen saturation in Arterial blood"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "59408-5",
+                "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+              }
+            ],
+            "text": "Oxygen saturation in Arterial blood"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 99,
+            "unit": "%",
+            "system": "http://unitsofmeasure.org",
+            "code": "%"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-9ba0-abefc6439a4b",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "85354-9",
+                "display": "Blood pressure panel with all children optional"
+              }
+            ],
+            "text": "Blood pressure panel with all children optional"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "component": [
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8462-4",
+                    "display": "Diastolic Blood Pressure"
+                  }
+                ],
+                "text": "Diastolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            },
+            {
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "8480-6",
+                    "display": "Systolic Blood Pressure"
+                  }
+                ],
+                "text": "Systolic Blood Pressure"
+              },
+              "valueQuantity": {
+                "value": 112,
+                "unit": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "code": "mm[Hg]"
+              }
+            }
+          ]
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-87c6-ca027e10d37b",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body Weight"
+              }
+            ],
+            "text": "Body Weight"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 68.0,
+            "unit": "kg",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-fa06-021ce17ba79a",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8302-2",
+                "display": "Body Height"
+              }
+            ],
+            "text": "Body Height"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 162.0,
+            "unit": "cm",
+            "system": "http://unitsofmeasure.org",
+            "code": "cm"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-0693-64c2a32e0d90",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "vital-signs",
+                  "display": "Vital signs"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "39156-5",
+                "display": "Body mass index (BMI) [Ratio]"
+              }
+            ],
+            "text": "Body mass index (BMI) [Ratio]"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 25.9,
+            "unit": "kg/m2",
+            "system": "http://unitsofmeasure.org",
+            "code": "kg/m2"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-598b-a483bb9adb39",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72514-3",
+                "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+              }
+            ],
+            "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 1,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-5f9b-ebb85057e0a8",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "social-history",
+                  "display": "Social History"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "72166-2",
+                "display": "Tobacco smoking status"
+              }
+            ],
+            "text": "Tobacco smoking status"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "8517006",
+                "display": "Former smoker (finding)"
+              }
+            ],
+            "text": "Former smoker (finding)"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-e4a9-0bb3211fa5e6",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "1988-5",
+                "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+              }
+            ],
+            "text": "C reactive protein [Mass/volume] in Serum or Plasma"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 2.1,
+            "unit": "mg/L",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg/L"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-d742-c4f352614b50",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "laboratory",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "30341-2",
+                "display": "Erythrocyte sedimentation rate"
+              }
+            ],
+            "text": "Erythrocyte sedimentation rate"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 8,
+            "unit": "mm/h",
+            "system": "http://unitsofmeasure.org",
+            "code": "mm/h"
+          }
+        },
+        {
+          "resourceType": "Observation",
+          "id": "ff0be648-8e36-aef3-e98a-d7bae9d0bab1",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                  "code": "survey",
+                  "display": "Survey"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Dermatology Life Quality Index (DLQI) total score"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "valueQuantity": {
+            "value": 3,
+            "unit": "{score}",
+            "system": "http://unitsofmeasure.org",
+            "code": "{score}"
+          }
+        }
+      ],
+      "Procedure": [
+        {
+          "resourceType": "Procedure",
+          "id": "ff0be648-8e36-aef3-da90-79b43a8ec5ab",
+          "status": "completed",
+          "code": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "225454000",
+                "display": "Postoperative follow-up visit (procedure)"
+              }
+            ],
+            "text": "Postoperative wound check, 6 weeks status post deroofing of left axillary sinus tract"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "performedDateTime": "2026-02-18T09:00:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ],
+          "outcome": {
+            "text": "Wound healed by secondary intention with healthy pink granulation tissue, no drainage, no fluctuance, no erythema beyond expected postoperative changes"
+          }
+        },
+        {
+          "resourceType": "Procedure",
+          "id": "ff0be648-8e36-aef3-5b43-437385c703c4",
+          "status": "completed",
+          "code": {
+            "text": "Hurley re-staging: Stage II left axilla (improving), new early Stage I nodule right axilla"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "performedDateTime": "2026-02-18T09:00:00-05:00",
+          "bodySite": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "91539006",
+                  "display": "Axillary structure (body structure)"
+                }
+              ],
+              "text": "Axillary structure (body structure)"
+            }
+          ]
+        }
+      ],
+      "DiagnosticReport": [
+        {
+          "resourceType": "DiagnosticReport",
+          "id": "ff0be648-8e36-aef3-5cba-05b9a51298ac",
+          "status": "final",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                  "code": "LAB",
+                  "display": "Laboratory"
+                }
+              ]
+            }
+          ],
+          "code": {
+            "text": "Inflammatory markers panel (CRP, ESR)"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "effectiveDateTime": "2026-02-18T09:00:00-05:00",
+          "issued": "2026-02-18T09:00:00.331-05:00",
+          "performer": [
+            {
+              "reference": "Organization?identifier=https://github.com/synthetichealth/synthea|f927fa06-177f-071b-dcf7-aff3a0f306e4",
+              "display": "CAMBRIDGE PATHOLOGY GROUP"
+            }
+          ],
+          "result": [
+            {
+              "reference": "urn:uuid:ff0be648-8e36-aef3-e4a9-0bb3211fa5e6",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            },
+            {
+              "reference": "urn:uuid:ff0be648-8e36-aef3-d742-c4f352614b50",
+              "display": "Erythrocyte sedimentation rate"
+            }
+          ]
+        }
+      ],
+      "MedicationRequest": [
+        {
+          "resourceType": "MedicationRequest",
+          "id": "ff0be648-8e36-aef3-bc06-c8f22077077b",
+          "status": "active",
+          "intent": "order",
+          "category": [
+            {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                  "code": "outpatient",
+                  "display": "Outpatient"
+                }
+              ],
+              "text": "Outpatient"
+            }
+          ],
+          "medicationCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+                "code": "1000048",
+                "display": "Clindamycin phosphate 1% Topical Gel"
+              }
+            ],
+            "text": "Clindamycin phosphate 1% Topical Gel"
+          },
+          "subject": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-454a-7d103d1d2806"
+          },
+          "encounter": {
+            "reference": "urn:uuid:ff0be648-8e36-aef3-c6da-1173bb5eeb36"
+          },
+          "authoredOn": "2026-02-18T09:00:00-05:00",
+          "requester": {
+            "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999997959",
+            "display": "Dr. Camille Aubert"
+          },
+          "dosageInstruction": [
+            {
+              "text": "Continue applying to right axilla nodule and healed left axilla scar twice daily"
+            }
+          ],
+          "reasonCode": [
+            {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "59393003",
+                  "display": "Hidradenitis suppurativa (disorder)"
+                }
+              ],
+              "text": "Hidradenitis suppurativa (disorder)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "transcript": "DR: Okay, pulling your chart up now... six weeks post-deroofing, if my screen's right. So, how's that arm been treating you?\nPT: So good. I have been dying to show you, I've been taking a photo every three days since the procedure, same angle, same lighting. Want to see the timeline?\nDR: Please, yes, pull it up.\nPT: Okay so day zero right after you deroofed it, day seven, this is when it was still pretty raw and I was nervous, day fourteen it started getting that pink granulation look you told me to expect, and then day forty-two, which is basically today.\nDR: This is genuinely one of the cleanest healing tracks I've seen. Can I take a look in person too?\nPT: Of course, that's what we're here for.\nDR: Raising your arm... yeah, this looks excellent. Healthy pink granulation tissue, completely flat, no fluctuance anywhere, no drainage, and the surrounding skin looks calm, not inflamed. Any pain at all still?\nPT: Barely anything. I'd call it a one out of ten, honestly more like an awareness than actual pain. I stopped needing ibuprofen around week three.\nDR: That tracks with what I'm seeing. Any drainage in the last two weeks?\nPT: None. I was religious about the dressing changes for the first month, twice a day, then tapered to once a day around week three when it stopped needing it as much.\nDR: Perfect technique. I know deroofing can sound intimidating when we first discuss it, opening the tunnel up completely instead of just draining it, but this is exactly the outcome we're hoping for with that approach.\nPT: Honestly it was so much better than the two rounds of triamcinolone injections we tried before that. Those helped for like three weeks each time and then it flared right back up. This just... stopped being a problem.\nDR: Right, injections calm inflammation temporarily but they don't remove the tunnel itself, which is why deroofing tends to have much better long-term recurrence rates for a stubborn single tract like yours. Your left axilla scar tissue also looks nicely flat, not hypertrophic.\nPT: I've been doing silicone gel on it since week four, is that overkill?\nDR: Not overkill at all, that's a reasonable scar-optimization step, keep doing it, especially for another month or two.\nPT: Okay. So, my tracking spreadsheet, I log Hurley stage monthly, pain score weekly, and I do a DLQI every month too. Want the numbers?\nDR: I would love the numbers, yes.\nPT: DLQI was 14 right before the procedure, and this month it's a 3.\nDR: That's a fantastic improvement, and honestly matches what I'm seeing clinically, quality of life scores and physical healing lining up like that is exactly what we want.\nPT: I also wanted to flag something I noticed — there's a little firm spot starting in my right armpit. Smaller, hasn't opened or drained, just been there about ten days.\nDR: Let's look... okay, I feel it, small, mobile, mildly tender nodule, no overlying redness, no fluctuance. This looks like an early single Hurley Stage I lesion, nothing alarming, and honestly catching it this early is a great sign of how closely you're tracking your own disease.\nPT: Should I be doing anything differently for it?\nDR: Keep applying the clindamycin gel there too, twice daily, same as you're doing on the left. If it doesn't resolve in two to three weeks, or if it starts draining or you feel a second bump nearby, call and we'll bring you in sooner rather than waiting for your next scheduled visit.\nPT: Got it, I'll add it to the tracker.\nDR: I have zero doubt you will. Can I ask, since you've done so much of your own research — what made you comfortable moving forward with deroofing when we first discussed it? A lot of patients hesitate at that step.\nPT: Honestly, it was the recurrence data. I read that plain incision and drainage has really high recurrence, like most people flare again within a year, but deroofing, since it actually opens and removes the tunnel roof instead of just draining it, has much better long-term numbers. That made the decision easy for me.\nDR: That's exactly the reasoning, and I wish more patients got to see those numbers before deciding, it really does change the calculus.\nPT: I also asked around in an HS support group I'm part of online, a few people had it done and said the same thing — hard first couple weeks, but so much better after than repeated drainage cycles.\nDR: Peer experiences like that carry a lot of weight, I'm glad the group was a good resource for you.\nPT: It really has been. Quick question, is there anything I should be doing to try to prevent that new right-side spot from turning into a bigger flare, beyond the gel?\nDR: Good question. Keep up with breathable fabrics in that area, avoid tight-fitting underwire that digs into the fold, and if you shave that side, consider switching to trimming instead for a while, friction and micro-trauma from shaving can aggravate early lesions.\nPT: I can definitely do that, I've actually already switched to an electric trimmer under the healed side for the same reason.\nDR: Smart, carry that over to the right side too. Labs today looked great too — your inflammatory markers, CRP and ESR, are both essentially normal now, which is a nice objective confirmation alongside how things look and feel.\nPT: That's satisfying to hear. Last thing, since I'm doing so well, can we space out the follow-ups more?\nDR: I think that's reasonable. Let's go from every six weeks to every three months, with the understanding that you call sooner if that new right axilla spot changes or if anything else pops up.\nPT: Perfect, that works great with my schedule. One more thing while I'm thinking of it, my sister's asking me questions now because she thinks she might have the early stages of this too. Anything specific I should tell her to look for?\nDR: Great that she's paying attention early. Tell her: recurring tender bumps in the armpits, groin, or under the breasts that aren't just pimples, especially if they keep coming back in the same spots, and any bump that opens and drains rather than just resolving on its own. Those are the flags to bring to a doctor sooner rather than later.\nPT: I'll pass that along. She lives a few states away, but I'll tell her to specifically ask for dermatology, not just her regular doctor, since apparently that matters.\nDR: It genuinely can speed things up, yes. If she wants, I'm happy to have her bring any photos to a telehealth visit even before an in-person appointment, sometimes that's enough for an initial read.\nPT: I'll mention that option, that's really generous.\nDR: Not at all, catching this early like we did for you makes such a difference in outcomes.\nPT: I'll let her know. Okay, I think that's everything on my list for today.\nDR: You always come prepared. Thank you for this, genuinely.\nPT: I know I asked a hundred questions before we did the deroofing and you never made me feel like it was too many.\nDR: You did the research and it showed in how well you managed the aftercare. This is a great outcome, and I'm glad we're just monitoring one small new spot instead of dealing with another established tunnel.\nPT: Same. See you in three months, tracker in hand.",
+  "note": "**Subjective:** Jenny Park is a 38-year-old woman returning 6 weeks status post electrosurgical deroofing of a refractory left axillary hidradenitis suppurativa sinus tract that had been unresponsive to doxycycline and two rounds of intralesional triamcinolone. She reports an excellent recovery, meticulously documented with serial photographs and a personal tracking spreadsheet logging Hurley stage, weekly pain scores, and monthly DLQI. Pain has decreased to 1/10 and she discontinued ibuprofen by week 3. No drainage for the past 2 weeks; dressing changes tapered appropriately per protocol. She reports her DLQI improved from 14 pre-procedure to 3 this month. She has been using silicone gel on the healed left axillary scar since week 4. She proactively identifies a new, 10-day-old, small firm mildly tender nodule in the right axilla without drainage or overlying erythema. Former smoker (quit 2 years ago); history of prediabetes, resolved with prior weight loss/lifestyle changes.\n\n**Objective:** Well-appearing, engaged, in no distress. Vitals normal. Left axilla: wound healed by secondary intention with healthy flat pink granulation tissue, no fluctuance, no drainage, no surrounding erythema; scar appears flat and non-hypertrophic. Right axilla: new solitary mobile, mildly tender subcutaneous nodule approximately 1 cm, no overlying erythema, no fluctuance, no drainage — consistent with early Hurley Stage I lesion. CRP 2.1 mg/L, ESR 8 mm/h (both normal, notable improvement from pre-treatment baseline). DLQI 3/30 today.\n\n**Assessment and Plan:**\n\n### Hidradenitis suppurativa (disorder) — left axilla, excellent post-deroofing healing\nLeft axillary sinus tract deroofed 6 weeks ago for disease refractory to antibiotics and intralesional steroid; healing has proceeded excellently with objective (photographic, exam, CRP/ESR, DLQI) and subjective concordance.\n- Continue silicone gel to left axillary scar for scar optimization.\n- Continue topical clindamycin 1% gel to both axillae twice daily.\n- Space follow-up interval from 6 weeks to 3 months given excellent, stable response.\n\n### Hidradenitis suppurativa (disorder) — new early right axilla nodule, Hurley Stage I\nSmall, non-draining, non-fluctuant nodule noted for 10 days, caught early via patient's own close self-monitoring.\n- Continue topical clindamycin gel to the area.\n- Patient instructed to call for earlier evaluation if the nodule enlarges, develops drainage, or a second lesion appears nearby, rather than waiting for the 3-month visit.\n\n### Prediabetes, resolved\nPreviously resolved via weight loss and lifestyle modification; no current concern, monitoring via routine primary care.",
+  "after_visit_summary": "Visit summary\n\nWhat we discussed\n• Your left underarm area has healed excellently, 6 weeks after the deroofing procedure\n• A small new bump has started in your right underarm — this is an early, mild spot, not a big flare\n• Your quality-of-life score has improved dramatically since the procedure (from 14 down to 3 out of 30)\n\nNext steps\n• Keep using the silicone gel on your healed left underarm scar\n• Continue applying clindamycin gel to both underarms twice a day\n• Watch the new right underarm bump — call us sooner than your next visit if it starts draining, grows, or a second bump appears near it\n• Your next routine follow-up is in 3 months instead of 6 weeks, since you're doing so well\n• Keep up the photo tracking and log — it is genuinely helping guide your care",
+  "after_visit_summary_provenance": {
+    "method": "deterministic_extractive_v1",
+    "source": "clinical_note_assessment_and_plan",
+    "review_status": "not_clinically_reviewed"
+  }
+}

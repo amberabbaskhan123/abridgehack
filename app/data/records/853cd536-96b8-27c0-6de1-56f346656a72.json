@@ -1,0 +1,87 @@
+{
+  "checkins": [
+    {
+      "at": "2026-07-18T22:31:14.662Z",
+      "patient_message": "did my home injections tonight like we planned. the spots are a bit red and itchy where i injected?? is that normal or the start of a reaction. also i already forget when the next dose is and how much",
+      "agent": {
+        "reply": "Thanks for letting me know you got tonight's injections done. A bit of redness and itching right at the injection site is a commonly reported reaction and usually settles on its own within a day or so — it's not the same as an infection, and it doesn't sound alarming from what you've described. I'll flag it for your care team either way, and let's also get your dosing schedule nailed down so you're not left guessing.",
+        "follow_up_questions": [
+          "How big is the red, itchy area roughly (like a coin or bigger), and does it feel warm or firm to the touch?",
+          "Any fever, chills, or feeling unwell tonight?",
+          "Was tonight's injection completing your very first dose from the office visit, or was it a later scheduled dose — and do you remember roughly when your first injection was?"
+        ],
+        "record_update": {
+          "pain_0_10": null,
+          "symptoms": [
+            {
+              "name": "inflammatory nodules",
+              "location": "bilateral axillae and inframammary folds",
+              "severity_0_10": null,
+              "status": "stable"
+            },
+            {
+              "name": "injection site redness and itching",
+              "location": "abdomen (injection site)",
+              "severity_0_10": null,
+              "status": "new"
+            }
+          ],
+          "sites": [
+            "bilateral axillae",
+            "inframammary folds",
+            "abdomen (injection site)"
+          ],
+          "drainage": "unknown",
+          "new_lesion_count": 0,
+          "systemic": [],
+          "triggers": [],
+          "meds_taken": [
+            "adalimumab home injections completed tonight"
+          ],
+          "med_adherence": "on_track",
+          "functional_impact": null,
+          "mood": "mild uncertainty/worry about whether site reaction is normal"
+        },
+        "flags": [
+          {
+            "type": "anomaly",
+            "severity": "watch",
+            "rationale": "Patient reports redness and itching at home injection site(s) tonight; chart only documents mild transient stinging during in-office administration with no reaction on observation, so this delayed local symptom isn't yet corroborated against a clinician exam.",
+            "evidence": [
+              "\"the spots are a bit red and itchy where i injected\"",
+              "encounter note: \"tolerated well with only mild transient injection-site stinging; observed 20 minutes without reaction\""
+            ]
+          },
+          {
+            "type": "anomaly",
+            "severity": "info",
+            "rationale": "Patient is unsure which dose in the adalimumab schedule tonight's injection was and doesn't recall the next dose timing/amount, raising risk of a scheduling mix-up without reinforcement.",
+            "evidence": [
+              "\"i already forget when the next dose is and how much\""
+            ]
+          },
+          {
+            "type": "med_adherence",
+            "severity": "info",
+            "rationale": "Patient confirms she completed tonight's planned home injections.",
+            "evidence": [
+              "\"did my home injections tonight like we planned\""
+            ]
+          }
+        ],
+        "anomalies": [
+          "Patient's message doesn't specify which dose in the adalimumab titration (completing the day-1 160mg loading dose, the day-15 80mg dose, or a weekly 40mg maintenance dose) tonight's injection was — cannot confirm against schedule without clarification.",
+          "New localized injection-site redness/itching reported hours after injection; chart only documents brief stinging at time of in-office administration, so this is a new, undocumented symptom to track."
+        ],
+        "advice": [
+          "Mild redness and itching right at an injection site for a day or two afterward is commonly reported and usually not a sign of trouble — avoid scratching or rubbing the area, and a clean cool compress can help with the itch.",
+          "Don't inject into that exact same spot next time; keep rotating between abdomen (away from the belly button) and thigh as you were shown.",
+          "Contact the office if the redness grows noticeably, feels warm or hard, spreads outward, or if you develop a fever or feel unwell — that's the threshold your care team gave you.",
+          "Let's get your exact next dose date and amount confirmed with the office rather than guessing, so you're not off schedule."
+        ],
+        "escalation": "none",
+        "clinician_summary": "S/O: Pt reports completing planned home adalimumab injection(s) tonight with new mild redness/itching at the injection site; no fever or systemic symptoms reported, exact position in the induction schedule unclear. A/R: Likely benign injection-site reaction but unconfirmed by exam; recommend reinforcing/confirming dosing schedule with patient and reassessing site if it worsens per usual hold-dose criteria."
+      }
+    }
+  ]
+}

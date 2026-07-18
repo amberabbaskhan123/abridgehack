@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Gochi+Hand&family=Baloo+2:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e4d8;--paper:#f6f0e2;--ink:#221f26;--card:#fffcf3;--acc1:#ff48b0;--acc2:#00a99d;--acc3:#ffb511;--body:#cfe8dd;--bd:#221f26;--sh:5px 5px 0 var(--ink);--shsm:3px 3px 0 var(--ink);--rad:14px 5px 12px 6px;--radsm:8px 3px 9px 4px;--fd:'Archivo Black',sans-serif;--fh:'Gochi Hand',cursive;--fhs:normal;--bw:2px;--tapeo:1;--grain:repeating-linear-gradient(0deg,rgba(34,31,38,.025) 0 1px,transparent 1px 3px)}
+a{color:#00a99d}a:hover{color:#ff48b0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{transform:scale(.95) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,72,176,.5)}50%{box-shadow:0 0 0 12px rgba(255,72,176,0)}}
+</style>
+</helmet>
+<div style="{{ themeVars }}">
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#e9e4d8;font-family:Archivo,sans-serif">
+<div style="width:390px;height:844px;max-height:100vh;background:var(--paper);background-image:var(--grain);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;position:relative;border:1px solid rgba(34,31,38,.2)">
+
+<sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:26px 26px 34px">
+  <div style="display:flex;align-items:center;justify-content:space-between;min-height:36px">
+    <sc-if value="{{ obHasBack }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ obBack }}" style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:14px;color:var(--ink)">←</button>
+    </sc-if>
+    <sc-if value="{{ obNoBack }}" hint-placeholder-val="{{ true }}"><div style="width:34px"></div></sc-if>
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{ obDots }}" as="d" hint-placeholder-count="4">
+        <div style="width:8px;height:8px;border-radius:50%;background:{{ d.c }};border:1.5px solid var(--bd)"></div>
+      </sc-for>
+    </div>
+    <div style="width:34px"></div>
+  </div>
+
+  <sc-if value="{{ ob0 }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;flex-direction:column;animation:rise .3s ease both">
+      <div style="position:relative;align-self:flex-start;margin-top:22px">
+        <div style="position:absolute;top:-12px;left:-14px;width:64px;height:20px;background:var(--acc3);opacity:var(--tapeo);transform:rotate(-5deg);border:1px solid rgba(0,0,0,.12)"></div>
+        <div style="font-family:var(--fd);font-size:15px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 12px;transform:rotate(-1.5deg)">vyrelith</div>
+      </div>
+      <h1 style="font-family:var(--fd);font-size:44px;line-height:1.02;margin:26px 0 0;text-wrap:pretty">we believe you.</h1>
+      <p style="font-family:var(--fh);font-style:var(--fhs);font-size:22px;line-height:1.3;margin:14px 0 0;color:var(--acc1)">the pain is real. you didn't cause it. and you shouldn't have to prove it alone.</p>
+      <p style="font-size:15px;line-height:1.55;margin:18px 0 0;max-width:32ch">years of "it's just a boil." years of being dismissed. this app is your receipts — built with women who live with HS.</p>
+      <div style="flex:1"></div>
+      <div style="font-size:11.5px;opacity:.65;margin:0 0 12px">no data sold, no products pushed, nothing shared without you. ever.</div>
+      <button onClick="{{ obNext }}" style="font-family:var(--fd);font-size:16px;background:var(--acc1);color:var(--ink);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:16px;cursor:pointer" style-active="transform:translate(2px,2px)">make it mine — 1 minute →</button>
+      <button onClick="{{ obSkip }}" style="background:none;border:none;font-size:12.5px;font-weight:600;opacity:.6;margin-top:12px;cursor:pointer;color:var(--ink);text-decoration:underline">skip — just show me the app</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ob1 }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;animation:rise .3s ease both">
+      <h2 style="font-family:var(--fd);font-size:28px;line-height:1.1;margin:24px 0 0">what should this carry for you?</h2>
+      <p style="font-size:13.5px;line-height:1.5;margin:10px 0 0;opacity:.8">pick anything. we'll put it front and center — and leave the rest out of your way.</p>
+      <div style="display:flex;flex-direction:column;gap:11px;margin-top:20px">
+        <sc-for list="{{ goalOpts }}" as="g" hint-placeholder-count="4">
+          <button onClick="{{ g.onTap }}" style="text-align:left;display:flex;gap:12px;align-items:center;background:{{ g.bg }};border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:{{ g.sh }};padding:14px;cursor:pointer;font-family:Archivo,sans-serif;color:var(--ink)">
+            <div style="width:24px;height:24px;flex:none;border-radius:50%;border:var(--bw) solid var(--bd);background:{{ g.dot }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">{{ g.check }}</div>
+            <div><div style="font-family:var(--fd);font-size:14.5px">{{ g.t }}</div><div style="font-size:12px;opacity:.8;margin-top:2px;line-height:1.4">{{ g.s }}</div></div>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex:1"></div>
+      <button onClick="{{ obNext }}" style="font-family:var(--fd);font-size:15px;background:var(--acc1);color:var(--ink);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:15px;cursor:pointer" style-active="transform:translate(2px,2px)">{{ goalCta }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ob2 }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;animation:rise .3s ease both">
+      <h2 style="font-family:var(--fd);font-size:28px;line-height:1.1;margin:24px 0 0">how should it feel?</h2>
+      <p style="font-size:13.5px;line-height:1.5;margin:10px 0 0;opacity:.8">bodies and moods change — you can switch anytime.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+        <sc-for list="{{ themeOpts }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.onTap }}" style="text-align:left;background:{{ t.cardBg }};color:{{ t.cardInk }};border:{{ t.cardBorder }};border-radius:{{ t.cardRad }};box-shadow:{{ t.cardSh }};padding:15px 16px;cursor:pointer;position:relative;font-family:Archivo,sans-serif">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="font-family:{{ t.font }};font-style:{{ t.fontStyle }};font-size:18px">{{ t.name }}</div>
+              <div style="display:flex;gap:5px">
+                <span style="width:15px;height:15px;border-radius:50%;background:{{ t.c1 }};border:1.5px solid {{ t.cardInk }}"></span>
+                <span style="width:15px;height:15px;border-radius:50%;background:{{ t.c2 }};border:1.5px solid {{ t.cardInk }}"></span>
+                <span style="width:15px;height:15px;border-radius:50%;background:{{ t.c3 }};border:1.5px solid {{ t.cardInk }}"></span>
+              </div>
+            </div>
+            <div style="font-size:12.5px;line-height:1.45;margin-top:6px;opacity:.85">{{ t.desc }}</div>
+            <sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:-9px;right:14px;font-size:10px;font-weight:800;letter-spacing:.06em;background:{{ t.c1 }};color:{{ t.cardInk }};border:1.5px solid {{ t.cardInk }};border-radius:99px;padding:2px 9px">✓ this one</div>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div style="flex:1"></div>
+      <button onClick="{{ obNext }}" style="font-family:var(--fd);font-size:15px;background:var(--acc1);color:var(--ink);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:15px;cursor:pointer" style-active="transform:translate(2px,2px)">feels right →</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ob3 }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;animation:rise .3s ease both">
+      <h2 style="font-family:var(--fd);font-size:28px;line-height:1.1;margin:24px 0 0">where does it usually show up?</h2>
+      <p style="font-size:13.5px;line-height:1.5;margin:10px 0 0;opacity:.8">this seeds your map so logging starts pre-filled. private, always — and you can add spots later.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+        <sc-for list="{{ siteOpts }}" as="o" hint-placeholder-count="6">
+          <button onClick="{{ o.onTap }}" style="font-size:13px;font-weight:700;background:{{ o.bg }};border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:{{ o.sh }};padding:13px 8px;cursor:pointer;color:var(--ink);font-family:Archivo,sans-serif">{{ o.label }}</button>
+        </sc-for>
+      </div>
+      <div style="font-family:var(--fh);font-style:var(--fhs);font-size:16px;color:var(--acc2);margin-top:16px;text-align:center">most of us have 2–3. there's nothing shameful on this list.</div>
+      <div style="flex:1"></div>
+      <button onClick="{{ obFinish }}" style="font-family:var(--fd);font-size:16px;background:var(--acc1);color:var(--ink);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:16px;cursor:pointer" style-active="transform:translate(2px,2px)">build my map →</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div style="font-family:var(--fd);font-size:19px">vyrelith</div>
+    <div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc2)">hey, still here with you</div>
+  </div>
+  <sc-if value="{{ hasGoals }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <sc-for list="{{ goalChips }}" as="g" hint-placeholder-count="2">
+        <div style="font-size:10.5px;font-weight:700;background:var(--card);border:1.5px solid var(--bd);border-radius:99px;padding:3px 10px">{{ g }}</div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="position:relative;margin-top:14px;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:16px 14px 14px">
+    <div style="position:absolute;top:-11px;right:26px;width:62px;height:20px;background:var(--acc2);opacity:var(--tapeo);transform:rotate(3deg);border:1px solid rgba(0,0,0,.12)"></div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-family:var(--fd);font-size:16px">your body, your record</div>
+      <button onClick="{{ flipSide }}" style="font-size:11.5px;font-weight:600;background:var(--paper);border:var(--bw) solid var(--bd);border-radius:99px;padding:5px 11px;cursor:pointer;color:var(--ink)">{{ sideLabel }} ⇄</button>
+    </div>
+    <div style="position:relative;width:220px;height:340px;margin:10px auto 0">
+      <div style="position:absolute;left:80px;top:0;width:60px;height:60px;border-radius:50%;background:var(--body);border:var(--bw) solid var(--bd)"></div>
+      <div style="position:absolute;left:60px;top:66px;width:100px;height:140px;border-radius:34px;background:var(--body);border:var(--bw) solid var(--bd)"></div>
+      <div style="position:absolute;left:26px;top:72px;width:30px;height:110px;border-radius:16px;background:var(--body);border:var(--bw) solid var(--bd);transform:rotate(6deg)"></div>
+      <div style="position:absolute;left:164px;top:72px;width:30px;height:110px;border-radius:16px;background:var(--body);border:var(--bw) solid var(--bd);transform:rotate(-6deg)"></div>
+      <div style="position:absolute;left:64px;top:206px;width:42px;height:126px;border-radius:20px;background:var(--body);border:var(--bw) solid var(--bd)"></div>
+      <div style="position:absolute;left:114px;top:206px;width:42px;height:126px;border-radius:20px;background:var(--body);border:var(--bw) solid var(--bd)"></div>
+      <sc-for list="{{ markers }}" as="m" hint-placeholder-count="3">
+        <button onClick="{{ m.onTap }}" style="position:absolute;left:{{ m.x }};top:{{ m.y }};transform:translate(-50%,-50%);width:{{ m.size }};height:{{ m.size }};border-radius:50%;background:{{ m.color }};border:var(--bw) solid var(--ink);cursor:pointer;padding:0;transition:width .3s,height .3s,background .3s;animation:pop .3s ease both"></button>
+      </sc-for>
+    </div>
+    <div style="font-family:var(--fh);font-style:var(--fhs);font-size:14.5px;color:var(--acc1);text-align:center;margin-top:2px">tap a mark to see its story</div>
+    <div style="margin-top:8px">
+      <div style="display:flex;justify-content:flex-end">
+        <div style="font-size:11.5px;font-weight:700;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:99px">wk of {{ weekLabel }}</div>
+      </div>
+      <input type="range" min="0" max="7" value="{{ week }}" onChange="{{ setWeek }}" style="width:100%;accent-color:var(--acc1);margin-top:6px;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;font-size:9.5px;opacity:.6;font-weight:600"><span>may 25</span><span>jun 15</span><span>jul 13</span></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+    <button onClick="{{ goHandoff }}" style="text-align:left;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:13px;cursor:pointer;font-family:Archivo,sans-serif;color:var(--ink)" style-active="transform:translate(2px,2px)">
+      <div style="font-family:var(--fd);font-size:22px;color:var(--acc2)">82%</div>
+      <div style="font-family:var(--fd);font-size:12.5px;margin-top:2px">doctor summary ready</div>
+      <div style="font-size:11px;opacity:.75;margin-top:3px;line-height:1.4">14 entries · 8 weeks of proof. the version they'll listen to →</div>
+    </button>
+    <button onClick="{{ goTrials }}" style="text-align:left;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:13px;cursor:pointer;font-family:Archivo,sans-serif;color:var(--ink)" style-active="transform:translate(2px,2px)">
+      <div style="font-family:var(--fd);font-size:22px;color:var(--acc1)">3</div>
+      <div style="font-family:var(--fd);font-size:12.5px;margin-top:2px">trials may match you</div>
+      <div style="font-size:11px;opacity:.75;margin-top:3px;line-height:1.4">based on what you've tried. explore, zero pressure →</div>
+    </button>
+  </div>
+  <div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc2);margin-top:14px;text-align:center">every snap makes the record stronger. that's the whole chore.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCapture }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;animation:rise .25s ease both;overflow-y:auto">
+  <sc-if value="{{ capStep0 }}" hint-placeholder-val="{{ true }}">
+  <div style="flex:1;background:#17151b;display:flex;flex-direction:column;color:#f6f0e2">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px">
+      <button onClick="{{ goHome }}" style="background:none;border:none;color:#f6f0e2;font-size:22px;cursor:pointer;padding:4px">✕</button>
+      <div style="font-family:var(--fd);font-size:14px;letter-spacing:.08em">snap it</div>
+      <div style="width:30px"></div>
+    </div>
+    <div style="flex:1;margin:6px 20px;position:relative;border-radius:14px;background:repeating-linear-gradient(45deg,#221f28 0 12px,#1b1820 12px 24px);border:1.5px dashed rgba(246,240,226,.4)">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+        <div style="font-family:ui-monospace,monospace;font-size:11.5px;opacity:.7">[ camera viewfinder ]</div>
+        <div style="font-family:var(--fh);font-style:var(--fhs);font-size:17px;color:var(--acc1)">no framing, no lighting, no chore.</div>
+      </div>
+      <div style="position:absolute;top:14px;left:14px;width:26px;height:26px;border-top:3px solid var(--acc3);border-left:3px solid var(--acc3)"></div>
+      <div style="position:absolute;top:14px;right:14px;width:26px;height:26px;border-top:3px solid var(--acc3);border-right:3px solid var(--acc3)"></div>
+      <div style="position:absolute;bottom:14px;left:14px;width:26px;height:26px;border-bottom:3px solid var(--acc3);border-left:3px solid var(--acc3)"></div>
+      <div style="position:absolute;bottom:14px;right:14px;width:26px;height:26px;border-bottom:3px solid var(--acc3);border-right:3px solid var(--acc3)"></div>
+    </div>
+    <div style="padding:22px 0 34px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <button onClick="{{ capSnap }}" style="width:76px;height:76px;border-radius:50%;background:var(--acc1);border:4px solid #f6f0e2;cursor:pointer;animation:pulse 2s infinite"></button>
+      <div style="font-size:11.5px;opacity:.75">this takes seconds. we do the rest.</div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ capStep1 }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;padding:20px 20px 30px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button onClick="{{ goHome }}" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink)">✕</button>
+      <div style="font-family:var(--fd);font-size:15px">got it. quick check —</div>
+      <div style="width:26px"></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:12px">
+      <div style="width:54px;height:54px;flex:none;border-radius:10px;background:repeating-linear-gradient(45deg,#e8ddc9 0 6px,#ded2ba 6px 12px);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:8.5px;text-align:center;line-height:1.3">your<br>photo</div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6">looks like it's your</div>
+        <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
+          <sc-for list="{{ locOpts }}" as="l" hint-placeholder-count="2">
+            <button onClick="{{ l.onTap }}" style="font-size:12px;font-weight:700;background:{{ l.bg }};color:{{ l.fg }};border:var(--bw) solid var(--bd);border-radius:99px;padding:5px 12px;cursor:pointer">{{ l.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--fh);font-style:var(--fhs);font-size:16px;color:var(--acc1)">how rough is it?</div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <sc-for list="{{ sevOpts }}" as="s" hint-placeholder-count="3">
+          <button onClick="{{ s.onTap }}" style="flex:1;font-family:var(--fd);font-size:13px;background:{{ s.bg }};color:{{ s.fg }};border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:{{ s.sh }};padding:12px 4px;cursor:pointer">{{ s.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--fh);font-style:var(--fhs);font-size:16px;color:var(--acc1)">what's it doing?</div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <sc-for list="{{ typeOpts }}" as="t" hint-placeholder-count="2">
+          <button onClick="{{ t.onTap }}" style="flex:1;font-size:12.5px;font-weight:700;background:{{ t.bg }};color:{{ t.fg }};border:var(--bw) solid var(--bd);border-radius:99px;padding:10px 4px;cursor:pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div style="font-family:var(--fh);font-style:var(--fhs);font-size:16px;color:var(--acc1)">pain right now</div>
+        <div style="font-family:var(--fd);font-size:15px">{{ pain }}/10</div>
+      </div>
+      <input type="range" min="0" max="10" value="{{ pain }}" onChange="{{ setPain }}" style="width:100%;accent-color:var(--acc2);margin-top:4px;cursor:pointer">
+    </div>
+    <button onClick="{{ toggleVoice }}" style="display:flex;align-items:center;gap:10px;background:{{ voiceBg }};border:var(--bw) dashed var(--bd);border-radius:var(--radsm);padding:12px;cursor:pointer;font-family:Archivo,sans-serif;color:var(--ink);text-align:left">
+      <div style="width:30px;height:30px;flex:none;border-radius:50%;background:var(--acc3);border:var(--bw) solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px">{{ voiceIcon }}</div>
+      <div style="font-size:12.5px;font-weight:600">{{ voiceLabel }}</div>
+    </button>
+    <div style="flex:1"></div>
+    <button onClick="{{ capSave }}" style="font-family:var(--fd);font-size:16px;background:var(--acc1);color:var(--ink);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:15px;cursor:pointer" style-active="transform:translate(2px,2px)">save it — done</button>
+  </div>
+  </sc-if>
+  <sc-if value="{{ capStep2 }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;gap:8px;text-align:center">
+    <div style="font-family:var(--fd);font-size:30px;color:var(--paper);background:var(--acc2);border:3px solid var(--bd);padding:12px 22px;transform:rotate(-6deg);animation:stamp .5s ease both;box-shadow:var(--sh)">LOGGED.</div>
+    <div style="font-family:var(--fh);font-style:var(--fhs);font-size:20px;color:var(--acc1);margin-top:18px">7 seconds. that was the whole chore.</div>
+    <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:14px 18px;margin-top:14px;max-width:290px">
+      <div style="font-size:13px;line-height:1.5">your doctor summary just got stronger: <b style="color:var(--acc2)">82% → 85%</b> · 15 entries. left pit now shows a <b>3-week recurrence pattern</b> — that's the kind of thing they can't wave away.</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:22px">
+      <button onClick="{{ goHandoff }}" style="font-size:13px;font-weight:700;background:var(--paper);border:var(--bw) solid var(--bd);border-radius:99px;padding:11px 16px;cursor:pointer;color:var(--ink)">see the summary</button>
+      <button onClick="{{ goHome }}" style="font-family:var(--fd);font-size:13px;background:var(--acc1);border:var(--bw) solid var(--bd);border-radius:99px;padding:11px 18px;cursor:pointer;color:var(--ink)">done, back to map</button>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSite }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ goHome }}" style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;color:var(--ink)">←</button>
+    <div style="font-family:var(--fd);font-size:20px">{{ selSiteLabel }}</div>
+    <div style="flex:1"></div>
+    <div style="display:flex;border:var(--bw) solid var(--bd);border-radius:99px;overflow:hidden;background:var(--card)">
+      <button onClick="{{ photoOff }}" style="font-size:11.5px;font-weight:700;padding:7px 12px;border:none;cursor:pointer;background:{{ absBg }};color:{{ absFg }}">abstract</button>
+      <button onClick="{{ photoOn }}" style="font-size:11.5px;font-weight:700;padding:7px 12px;border:none;cursor:pointer;background:{{ phBg }};color:{{ phFg }}">photos</button>
+    </div>
+  </div>
+  <sc-if value="{{ photoMode }}" hint-placeholder-val="{{ false }}">
+    <div style="font-size:11.5px;background:var(--acc3);border:1.5px solid var(--bd);border-radius:var(--radsm);padding:9px 12px;margin-top:12px;line-height:1.45;color:var(--ink)"><b>you chose to look.</b> that's yours to control — flip back anytime. photos never leave this phone without you.</div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+    <sc-for list="{{ siteEntries }}" as="e" hint-placeholder-count="4">
+      <div style="display:flex;gap:12px;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:12px">
+        <sc-if value="{{ photoMode }}" hint-placeholder-val="{{ false }}">
+          <div style="width:58px;height:58px;flex:none;border-radius:10px;border:1.5px solid var(--bd);background:repeating-linear-gradient(45deg,#e5d7c4 0 6px,#dccbb4 6px 12px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:8px;text-align:center;line-height:1.3">photo<br>{{ e.date }}</div>
+        </sc-if>
+        <sc-if value="{{ abstractMode }}" hint-placeholder-val="{{ true }}">
+          <div style="width:58px;height:58px;flex:none;border-radius:10px;border:1.5px solid var(--bd);background:var(--paper);display:flex;align-items:center;justify-content:center">
+            <div style="width:{{ e.dotSize }};height:{{ e.dotSize }};border-radius:50%;background:{{ e.dotColor }};border:var(--bw) solid var(--ink)"></div>
+          </div>
+        </sc-if>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div style="font-family:var(--fd);font-size:13px">wk of {{ e.date }}</div>
+            <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:{{ e.sevBg }};color:var(--ink);border:1.5px solid var(--bd);border-radius:99px;padding:2px 9px">{{ e.sevLabel }}</div>
+          </div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;line-height:1.45">{{ e.note }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc2);text-align:center;margin-top:16px">this history is exactly what makes doctors stop and look.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHandoff }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ goHome }}" style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;color:var(--ink)">←</button>
+    <div><div style="font-family:var(--fd);font-size:17px">the handoff</div><div style="font-family:var(--fh);font-style:var(--fhs);font-size:14.5px;color:var(--acc1)">here's the version they'll listen to.</div></div>
+  </div>
+  <div style="margin-top:14px;background:#ffffff;border:1px solid #c9c9c9;border-radius:4px;padding:20px 18px;font-family:Helvetica,Arial,sans-serif;color:#111111;box-shadow:0 2px 8px rgba(0,0,0,.12)">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:8px">
+      <div style="font-size:15px;font-weight:700">Patient Symptom Summary</div>
+      <div style="font-size:9.5px;color:#555">Generated Jul 13, 2026</div>
+    </div>
+    <div style="font-size:9.5px;color:#555;margin-top:6px">Patient-recorded data · 8-week observation period (May 25 – Jul 13) · 15 photo-documented entries</div>
+    <div style="font-size:11px;line-height:1.6;margin-top:12px"><b>Presentation:</b> Recurrent painful inflamed nodules and abscesses in intertriginous regions — bilateral axillae, left inguinal fold, inframammary fold — with documented recurrence at fixed sites over 8 consecutive weeks. Episodes of spontaneous drainage recorded on 4 occasions.</div>
+    <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:10.5px">
+      <tbody>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px;background:#f4f4f4;font-weight:700;width:46%">Estimated Hurley stage</td><td style="border:1px solid #ccc;padding:6px 8px">II (recurrent abscesses, sinus tract formation suspected, L axilla)</td></tr>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px;background:#f4f4f4;font-weight:700">Prior incision &amp; drainage</td><td style="border:1px solid #ccc;padding:6px 8px">2 (ER, Nov 2025; urgent care, Mar 2026)</td></tr>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px;background:#f4f4f4;font-weight:700">Treatments tried / failed</td><td style="border:1px solid #ccc;padding:6px 8px">Topical clindamycin (8 wks, no response); doxycycline course (partial, relapsed); OTC drawing salves</td></tr>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px;background:#f4f4f4;font-weight:700">Pain (self-reported)</td><td style="border:1px solid #ccc;padding:6px 8px">Median 6/10 during flares; sleep disruption noted 5 of 8 weeks</td></tr>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px;background:#f4f4f4;font-weight:700">Photo documentation</td><td style="border:1px solid #ccc;padding:6px 8px">15 time-stamped images across 5 anatomical sites (available on request)</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;border:1.5px solid #111;padding:10px 12px;font-size:11px;line-height:1.55;background:#fafafa"><b>Note for clinician:</b> Presentation is consistent with hidradenitis suppurativa. Consider dermatology referral for staging and management.</div>
+    <div style="font-size:8.5px;color:#777;margin-top:10px;line-height:1.5">This summary is generated from patient-recorded observations for discussion with a clinician. It is not a diagnosis and not a medical device output.</div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:14px">
+    <button style="flex:1;font-family:var(--fd);font-size:13px;background:var(--acc2);color:var(--paper);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:12px;cursor:pointer">share / print</button>
+    <button style="flex:1;font-size:12.5px;font-weight:700;background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:12px;cursor:pointer;color:var(--ink)">save as PDF</button>
+  </div>
+  <div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc2);text-align:center;margin-top:12px">plain on purpose. sterile is a costume — and it works.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrials }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ goHome }}" style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;color:var(--ink)">←</button>
+    <div><div style="font-family:var(--fd);font-size:17px">trials near you</div><div style="font-family:var(--fh);font-style:var(--fhs);font-size:14.5px;color:var(--acc1)">options, not advice. you're in charge.</div></div>
+  </div>
+  <div style="font-size:12px;line-height:1.5;background:var(--card);border:1.5px dashed var(--bd);border-radius:var(--radsm);padding:10px 12px;margin-top:12px">matched from your record: <b>Hurley II</b> · <b>antibiotics tried &amp; failed</b> · <b>biologic-naive</b>. that history is literally what these teams are looking for.</div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+    <sc-for list="{{ trials }}" as="t" hint-placeholder-count="3">
+      <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--shsm);padding:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:{{ t.phaseBg }};border:1.5px solid var(--bd);border-radius:99px;padding:3px 10px;color:var(--ink)">{{ t.phase }}</div>
+          <div style="font-size:11px;font-weight:700;opacity:.7">{{ t.dist }}</div>
+        </div>
+        <div style="font-family:var(--fd);font-size:14.5px;margin-top:8px;line-height:1.3">{{ t.name }}</div>
+        <div style="font-size:12px;opacity:.85;line-height:1.5;margin-top:4px">{{ t.desc }}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">
+          <sc-for list="{{ t.matches }}" as="m" hint-placeholder-count="2">
+            <div style="font-size:10.5px;font-weight:700;background:var(--paper);border:1.5px solid var(--bd);border-radius:99px;padding:3px 9px">✓ {{ m }}</div>
+          </sc-for>
+        </div>
+        <button style="width:100%;margin-top:11px;font-size:12.5px;font-weight:800;background:var(--acc3);border:var(--bw) solid var(--bd);border-radius:99px;padding:10px;cursor:pointer;color:var(--ink)">explore this trial →</button>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:10.5px;opacity:.65;line-height:1.5;margin-top:12px;text-align:center">listings come from public registries. talking to a study team is exploration, not treatment, and never required.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCrew }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="display:flex;align-items:baseline;justify-content:space-between">
+    <div><div style="font-family:var(--fd);font-size:19px">the pit crew</div><div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc1)">the people who actually get it</div></div>
+    <div style="font-size:11px;font-weight:700;background:var(--acc2);color:var(--paper);border:1.5px solid var(--bd);border-radius:99px;padding:4px 10px">38 here now</div>
+  </div>
+  <div style="font-size:11.5px;background:var(--card);border:1.5px dashed var(--bd);border-radius:var(--radsm);padding:9px 12px;margin-top:12px">no real names. no face photos. no lurking brands. just us.</div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+    <sc-for list="{{ posts }}" as="p" hint-placeholder-count="3">
+      <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--shsm);padding:14px">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="width:32px;height:32px;border-radius:50%;background:{{ p.color }};border:var(--bw) solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:12px;color:var(--ink)">{{ p.initial }}</div>
+          <div style="font-size:12.5px;font-weight:800">{{ p.handle }}</div>
+          <div style="font-size:10.5px;opacity:.55">{{ p.time }}</div>
+        </div>
+        <div style="font-size:13.5px;line-height:1.55;margin-top:9px">{{ p.body }}</div>
+        <div style="display:flex;gap:8px;margin-top:11px">
+          <button onClick="{{ p.onMeToo }}" style="font-size:11.5px;font-weight:800;background:{{ p.meTooBg }};border:1.5px solid var(--bd);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--ink)">♥ me too · {{ p.meToo }}</button>
+          <button style="font-size:11.5px;font-weight:700;background:var(--paper);border:1.5px solid var(--bd);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--ink)">{{ p.replies }} replied</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <button style="width:100%;margin-top:14px;font-family:var(--fd);font-size:14px;background:var(--acc1);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:14px;cursor:pointer;color:var(--ink)" style-active="transform:translate(2px,2px)">say something — anonymously</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isZine }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;overflow-y:auto;padding:20px 20px 110px;animation:rise .28s ease both">
+  <div style="position:relative;background:var(--ink);color:var(--paper);border-radius:var(--rad);padding:18px 16px;box-shadow:var(--sh);border:var(--bw) solid var(--bd)">
+    <div style="position:absolute;top:-10px;left:22px;width:60px;height:20px;background:var(--acc3);opacity:var(--tapeo);transform:rotate(-4deg);border:1px solid rgba(0,0,0,.15)"></div>
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7">your record · issue 08</div>
+    <div style="font-family:var(--fd);font-size:24px;margin-top:4px;line-height:1.05">the body kept receipts.</div>
+    <div style="font-family:var(--fh);font-style:var(--fhs);font-size:15px;color:var(--acc3);margin-top:6px">8 weeks documented. patterns, not proof — but patterns are power.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+    <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:var(--fd);font-size:13.5px">cycle overlay</div>
+        <button onClick="{{ toggleCycle }}" style="width:46px;height:26px;border-radius:99px;border:var(--bw) solid var(--bd);cursor:pointer;background:{{ cycleBg }};position:relative;padding:0"><span style="position:absolute;top:2px;left:{{ cycleKnob }};width:16px;height:16px;border-radius:50%;background:var(--card);border:1.5px solid var(--bd);transition:left .2s"></span></button>
+      </div>
+      <sc-if value="{{ cycleOn }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:12.5px;line-height:1.55;margin-top:8px">flares clustered in the <b style="color:var(--acc1)">week before your period in 6 of 8 weeks</b>. lots of us see this — bring it up with derm, it can shape treatment.</div>
+        <div style="display:flex;gap:3px;margin-top:10px;height:48px;align-items:flex-end">
+          <sc-for list="{{ cycleBars }}" as="b" hint-placeholder-count="8">
+            <div style="flex:1;height:{{ b.h }};background:{{ b.c }};border:1.5px solid var(--bd);border-radius:3px"></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:3px;margin-top:3px">
+          <sc-for list="{{ cycleBars }}" as="b" hint-placeholder-count="8">
+            <div style="flex:1;text-align:center;font-size:7.5px;font-weight:700;opacity:.6">{{ b.l }}</div>
+          </sc-for>
+        </div>
+        <div style="font-size:10px;opacity:.6;margin-top:5px">bar height = flare load · highlighted = pre-menstrual week</div>
+      </sc-if>
+      <sc-if value="{{ cycleOff }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;opacity:.7;margin-top:8px;line-height:1.5">off by default. turn it on only if it's useful to you — this is your record, not homework.</div>
+      </sc-if>
+    </div>
+    <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:14px">
+      <div style="font-family:var(--fd);font-size:13.5px">loudest site</div>
+      <div style="font-size:12.5px;line-height:1.55;margin-top:5px"><b style="color:var(--acc2)">left pit</b> flared in 7 of 8 weeks, with a ~3-week recur-and-drain rhythm. that rhythm is a classic HS signature — it's on page one of your doctor summary.</div>
+    </div>
+    <div style="background:var(--card);border:var(--bw) solid var(--bd);border-radius:var(--radsm);box-shadow:var(--shsm);padding:14px">
+      <div style="font-family:var(--fd);font-size:13.5px">what we're NOT saying</div>
+      <div style="font-size:12.5px;line-height:1.55;margin-top:5px">no root causes, no blame, no "have you tried yoga." correlations are clues for your clinician — never a verdict on you.</div>
+    </div>
+  </div>
+  <button style="width:100%;margin-top:14px;font-family:var(--fd);font-size:14px;background:var(--acc3);border:var(--bw) solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:14px;cursor:pointer;color:var(--ink)" style-active="transform:translate(2px,2px)">share this page →</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;background:var(--ink);border-radius:99px;padding:8px 10px;box-shadow:0 6px 18px rgba(34,31,38,.35)">
+  <button onClick="{{ goHome }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0">
+    <div style="width:20px;height:20px;border-radius:6px;background:{{ navBodyC }}"></div>
+    <span style="font-size:9.5px;font-weight:800;color:{{ navBodyC }}">body</span>
+  </button>
+  <button onClick="{{ goCrew }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0">
+    <div style="display:flex;gap:2px"><span style="width:9px;height:9px;border-radius:50%;background:{{ navCrewC }};margin-top:6px"></span><span style="width:9px;height:9px;border-radius:50%;background:{{ navCrewC }};margin-top:3px"></span><span style="width:9px;height:9px;border-radius:50%;background:{{ navCrewC }};margin-top:6px"></span></div>
+    <span style="font-size:9.5px;font-weight:800;color:{{ navCrewC }}">crew</span>
+  </button>
+  <button onClick="{{ goCapture }}" style="width:60px;height:60px;flex:none;border-radius:50%;background:var(--acc1);border:3px solid var(--paper);cursor:pointer;margin:-22px 6px 0;box-shadow:0 4px 0 rgba(34,31,38,.6);display:flex;align-items:center;justify-content:center;animation:pulse 3s infinite">
+    <div style="width:20px;height:20px;border-radius:5px;border:3px solid var(--ink);position:relative"><span style="position:absolute;top:-9px;left:2px;width:8px;height:5px;background:var(--acc1);border:2.5px solid var(--ink);border-bottom:none;border-radius:3px 3px 0 0"></span></div>
+  </button>
+  <button onClick="{{ goZine }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0">
+    <div style="width:18px;height:20px;border:2.5px solid {{ navZineC }};border-radius:2px 7px 2px 2px"></div>
+    <span style="font-size:9.5px;font-weight:800;color:{{ navZineC }}">record</span>
+  </button>
+  <button onClick="{{ goHandoff }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0">
+    <div style="width:18px;height:20px;background:{{ navDocC }};border-radius:2px;display:flex;flex-direction:column;gap:2px;padding:4px 3px;box-sizing:border-box"><span style="height:2px;background:var(--ink)"></span><span style="height:2px;background:var(--ink)"></span><span style="height:2px;background:var(--ink);width:60%"></span></div>
+    <span style="font-size:9.5px;font-weight:800;color:{{ navDocC }}">handoff</span>
+  </button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:430,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;riot&quot;,&quot;options&quot;:[&quot;riot&quot;,&quot;haven&quot;,&quot;ledger&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;theme (also picked in onboarding)&quot;}}">
+class Component extends DCLogic {
+  state = { screen: 'onboard', obStep: 0, goalsSel: {}, sitesSel: { lpit: true, groin: true }, theme: null,
+    week: 7, side: 'front', capStep: 0, capLoc: 'lpit', capSev: 2, capType: 0, pain: 6, voice: false,
+    selSite: 'lpit', photoMode: false, cycleOn: true, meToos: {} };
+
+  // three women, three registers — not recolors
+  themes = {
+    riot: { // early 20s, undiagnosed, done being polite — zine, marker, tape
+      label:'riot', desc:'loud & on your side. cut-paper, marker, zero filter — for when you\'re done being polite about it.',
+      paper:'#f6f0e2', ink:'#221f26', card:'#fffcf3', acc1:'#ff48b0', acc2:'#00a99d', acc3:'#ffb511', body:'#cfe8dd',
+      bd:'#221f26', bw:'2px', rad:'14px 5px 12px 6px', radsm:'8px 3px 9px 4px',
+      sh:'5px 5px 0 #221f26', shsm:'3px 3px 0 #221f26',
+      fd:"'Archivo Black',sans-serif", fh:"'Gochi Hand',cursive", fhs:'normal', tape:1,
+      grain:'repeating-linear-gradient(0deg,rgba(34,31,38,.025) 0 1px,transparent 1px 3px)' },
+    haven: { // mid-flare, exhausted, new mom energy — soft, low-noise, gentle
+      label:'haven', desc:'quiet & gentle. low light, soft edges, nothing shouting — for tired days when everything hurts.',
+      paper:'#f7f0ea', ink:'#4a4149', card:'#fffdfb', acc1:'#c9849e', acc2:'#8fa898', acc3:'#dfc08c', body:'#ecdfd5',
+      bd:'rgba(74,65,73,.30)', bw:'1.5px', rad:'22px', radsm:'16px',
+      sh:'0 12px 26px rgba(74,65,73,.12)', shsm:'0 4px 12px rgba(74,65,73,.10)',
+      fd:"'Baloo 2',sans-serif", fh:"'Baloo 2',sans-serif", fhs:'normal', tape:0, grain:'none' },
+    ledger: { // late 30s, long-diagnosed, runs the appointment — composed, editorial
+      label:'ledger', desc:'calm & put-together. hairlines, serif, everything in order — like your favorite stationery.',
+      paper:'#f4f2ec', ink:'#26231f', card:'#fdfcf8', acc1:'#a04a35', acc2:'#43604f', acc3:'#b98f3e', body:'#ddd6c6',
+      bd:'rgba(38,35,31,.30)', bw:'1px', rad:'10px', radsm:'8px',
+      sh:'0 1px 0 rgba(38,35,31,.16), 0 10px 22px rgba(38,35,31,.07)', shsm:'0 1px 3px rgba(38,35,31,.14)',
+      fd:"'Lora',serif", fh:"'Lora',serif", fhs:'italic', tape:0, grain:'none' }
+  };
+
+  goals = [
+    { id:'proof',    t:'proof for doctors',           s:'a clinical summary they can\'t dismiss' },
+    { id:'trials',   t:'a trial i might qualify for', s:'options matched to what you\'ve already tried' },
+    { id:'patterns', t:'my patterns, honestly',       s:'cycle, sites, rhythms — surfaced gently, no blame' },
+    { id:'people',   t:'people who get it',           s:'anonymous, scoped, zero brands — the antidote to alone' }
+  ];
+  siteList = [
+    { id:'lpit', label:'armpits' }, { id:'groin', label:'groin' }, { id:'breast', label:'under the breasts' },
+    { id:'thigh', label:'inner thighs' }, { id:'butt', label:'butt / folds' }, { id:'other', label:'somewhere else' }
+  ];
+  siteLabels = { lpit:'left pit', rpit:'right pit', breast:'under-breast', groin:'groin', thigh:'inner thigh', butt:'butt' };
+  sites = {
+    front: [
+      { id:'lpit', x:'157px', y:'86px' }, { id:'rpit', x:'62px', y:'86px' }, { id:'breast', x:'88px', y:'118px' },
+      { id:'groin', x:'110px', y:'196px' }, { id:'thigh', x:'104px', y:'240px' }
+    ],
+    back: [ { id:'butt', x:'110px', y:'206px' }, { id:'lpit', x:'62px', y:'86px' } ]
+  };
+  weeks = ['may 25','jun 1','jun 8','jun 15','jun 22','jun 29','jul 6','jul 13'];
+  flares = { lpit:[1,2,3,3,2,1,2,3], rpit:[0,1,1,0,0,0,1,0], breast:[0,0,1,1,0,0,0,1], groin:[0,0,1,2,2,1,0,1], thigh:[0,0,0,0,1,2,1,0], butt:[1,1,0,0,0,1,1,0] };
+  notes = { 3:'rough week — deep, hot, kept me up. drained on thursday.', 2:'sore and swollen, under the skin. wearing a bra hurt.', 1:'quiet-ish. a small bump, tender if pressed.' };
+
+  go(screen){ this.setState({ screen }); }
+
+  renderVals() {
+    const s = this.state;
+    const themeKey = s.theme || this.props.theme || 'riot';
+    const T = this.themes[themeKey] || this.themes.riot;
+    const themeVars = { display:'contents',
+      '--paper':T.paper,'--ink':T.ink,'--card':T.card,'--acc1':T.acc1,'--acc2':T.acc2,'--acc3':T.acc3,'--body':T.body,
+      '--bd':T.bd,'--bw':T.bw,'--rad':T.rad,'--radsm':T.radsm,'--sh':T.sh,'--shsm':T.shsm,
+      '--fd':T.fd,'--fh':T.fh,'--fhs':T.fhs,'--tapeo':T.tape,'--grain':T.grain };
+    const sevColors = [null, T.acc2, T.acc3, T.acc1], sevNames = [null,'quiet','sore','rough'];
+    const ob = s.screen==='onboard';
+    const obDots = [0,1,2,3].map(i => ({ c: i<=s.obStep ? T.acc1 : 'transparent' }));
+    const goalCount = Object.values(s.goalsSel).filter(Boolean).length;
+    const goalOpts = this.goals.map(g => { const on = !!s.goalsSel[g.id]; return {
+      t:g.t, s:g.s, bg: on?'var(--card)':'var(--paper)', dot: on?T.acc2:'transparent', check: on?'✓':'',
+      sh: on?'var(--shsm)':'none', onTap:()=>this.setState(st=>({goalsSel:{...st.goalsSel,[g.id]:!st.goalsSel[g.id]}})) };});
+    const themeOpts = Object.keys(this.themes).map(k => { const t = this.themes[k]; const sel = themeKey===k; return {
+      name:t.label, desc:t.desc, c1:t.acc1, c2:t.acc2, c3:t.acc3, cardBg:t.card, cardInk:t.ink,
+      cardBorder:(sel?'2.5px':t.bw)+' solid '+(sel?t.ink:t.bd), cardRad:t.rad, cardSh:sel?t.sh:'none',
+      font:t.fd, fontStyle:t.fhs, selected:sel, onTap:()=>this.setState({theme:k}) };});
+    const siteOpts = this.siteList.map(o => { const on = !!s.sitesSel[o.id]; return {
+      label:(on?'✓ ':'')+o.label, bg:on?T.acc3:'var(--card)', sh:on?'var(--shsm)':'none',
+      onTap:()=>this.setState(st=>({sitesSel:{...st.sitesSel,[o.id]:!st.sitesSel[o.id]}})) };});
+    const markers = this.sites[s.side].filter(t => this.flares[t.id][s.week] > 0).map(t => {
+      const lvl = this.flares[t.id][s.week];
+      return { x:t.x, y:t.y, size:(8+lvl*7)+'px', color:sevColors[lvl], onTap:()=>this.setState({screen:'site', selSite:t.id}) };});
+    const locOpts = ['lpit','groin'].map(id => ({ label:(id===s.capLoc?'✓ ':'')+this.siteLabels[id]+(id==='lpit'?' (from your map)':''),
+      bg:id===s.capLoc?T.acc2:'var(--paper)', fg:id===s.capLoc?T.paper:'var(--ink)', onTap:()=>this.setState({capLoc:id}) }));
+    const sevOpts = [1,2,3].map(v => ({ label:sevNames[v], bg:v===s.capSev?sevColors[v]:'var(--paper)', fg:'var(--ink)', sh:v===s.capSev?'var(--shsm)':'none', onTap:()=>this.setState({capSev:v}) }));
+    const typeOpts = ['under the skin','draining / open'].map((label,i) => ({ label, bg:i===s.capType?T.acc3:'var(--paper)', fg:'var(--ink)', onTap:()=>this.setState({capType:i}) }));
+    const entries = (this.flares[s.selSite]||[]).map((lvl,i)=>({lvl,i})).filter(e=>e.lvl>0).reverse().map(e => ({
+      date:this.weeks[e.i], dotSize:(8+e.lvl*7)+'px', dotColor:sevColors[e.lvl], sevLabel:sevNames[e.lvl], sevBg:sevColors[e.lvl], note:this.notes[e.lvl] }));
+    const totals = this.weeks.map((_,i)=>Object.values(this.flares).reduce((a,f)=>a+f[i],0));
+    const pre = [1,0,0,1,0,0,1,1];
+    const cycleBars = totals.map((t,i)=>({ h:(6+t*6)+'px', c: pre[i]?T.acc1:T.body, l:(i+1)+'' }));
+    const posts = [
+      { id:'p1', initial:'M', color:T.acc1, handle:'marrow', time:'2h', replies:17, base:38, body:'ER doc actually READ my summary yesterday. first time in 6 years someone said the words "this looks like HS." i cried in the parking lot. good tears.' },
+      { id:'p2', initial:'S', color:T.acc2, handle:'softarmor', time:'7h', replies:9, base:24, body:'starting a biologic next week and i\'m scared. no one around me gets it. how did your first month go — honestly?' },
+      { id:'p3', initial:'J', color:T.acc3, handle:'junedrain', time:'1d', replies:12, base:51, body:'reminder for whoever needs it: you did not cause this. not your deodorant, not your weight, not your hygiene. genetics + immune system. that\'s it.' }
+    ].map(p => ({ ...p, meToo:p.base + (s.meToos[p.id]?1:0), meTooBg: s.meToos[p.id]?T.acc1:'var(--paper)', onMeToo:()=>this.setState(st=>({meToos:{...st.meToos,[p.id]:!st.meToos[p.id]}})) }));
+    const trials = [
+      { phase:'phase 3', phaseBg:T.acc2, dist:'12 mi · UCSF', name:'IL-17 inhibitor for moderate-to-severe HS', desc:'for people with Hurley II–III who\'ve tried antibiotics. all study care covered.', matches:['Hurley II','antibiotics failed','age 18–45'] },
+      { phase:'phase 2', phaseBg:T.acc3, dist:'remote OK', name:'JAK inhibitor, decentralized study', desc:'app-based check-ins, meds shipped. designed for people without a derm nearby.', matches:['no current biologic','photo history'] },
+      { phase:'registry', phaseBg:T.acc1, dist:'online', name:'HS patient registry & natural-history study', desc:'no meds — your documented history helps map how HS actually progresses in women.', matches:['8+ wks tracked','skin of color cohort'] }
+    ];
+    const goalChips = this.goals.filter(g=>s.goalsSel[g.id]).map(g=>'★ '+g.t);
+    const navC = (on)=> on ? T.acc3 : 'rgba(246,240,226,.55)';
+    return {
+      themeVars,
+      isOnboard:ob, ob0:ob&&s.obStep===0, ob1:ob&&s.obStep===1, ob2:ob&&s.obStep===2, ob3:ob&&s.obStep===3,
+      obDots, obHasBack:ob&&s.obStep>0, obNoBack:!ob||s.obStep===0,
+      obNext:()=>this.setState({obStep:Math.min(3,s.obStep+1)}),
+      obBack:()=>this.setState({obStep:Math.max(0,s.obStep-1)}),
+      obSkip:()=>this.go('home'), obFinish:()=>this.go('home'),
+      goalOpts, goalCta: goalCount ? 'carry these '+goalCount+' →' : 'skip — decide later →',
+      themeOpts, siteOpts,
+      isHome:s.screen==='home', isCapture:s.screen==='capture', isSite:s.screen==='site',
+      isHandoff:s.screen==='handoff', isTrials:s.screen==='trials', isCrew:s.screen==='crew', isZine:s.screen==='zine',
+      showNav: !['onboard','capture'].includes(s.screen),
+      hasGoals: goalChips.length>0, goalChips,
+      goHome:()=>this.go('home'), goCapture:()=>this.setState({screen:'capture', capStep:0, voice:false}),
+      goCrew:()=>this.go('crew'), goZine:()=>this.go('zine'), goHandoff:()=>this.go('handoff'), goTrials:()=>this.go('trials'),
+      week:s.week, setWeek:e=>this.setState({week:+e.target.value}), weekLabel:this.weeks[s.week],
+      sideLabel:s.side, flipSide:()=>this.setState({side:s.side==='front'?'back':'front'}),
+      markers,
+      capStep0:s.capStep===0, capStep1:s.capStep===1, capStep2:s.capStep===2,
+      capSnap:()=>this.setState({capStep:1}), capSave:()=>this.setState({capStep:2}),
+      locOpts, sevOpts, typeOpts,
+      pain:s.pain, setPain:e=>this.setState({pain:+e.target.value}),
+      toggleVoice:()=>this.setState({voice:!s.voice}),
+      voiceBg: s.voice?T.acc3:'var(--card)', voiceIcon: s.voice?'■':'●',
+      voiceLabel: s.voice?'recording… tap to stop (totally optional)':'add a voice note instead of typing (optional)',
+      selSiteLabel:this.siteLabels[s.selSite], siteEntries:entries,
+      photoMode:s.photoMode, abstractMode:!s.photoMode,
+      photoOn:()=>this.setState({photoMode:true}), photoOff:()=>this.setState({photoMode:false}),
+      absBg:!s.photoMode?T.ink:'transparent', absFg:!s.photoMode?T.paper:'var(--ink)',
+      phBg:s.photoMode?T.ink:'transparent', phFg:s.photoMode?T.paper:'var(--ink)',
+      trials, posts,
+      cycleOn:s.cycleOn, cycleOff:!s.cycleOn, toggleCycle:()=>this.setState({cycleOn:!s.cycleOn}),
+      cycleBg:s.cycleOn?T.acc2:'var(--paper)', cycleKnob:s.cycleOn?'24px':'2px', cycleBars,
+      navBodyC:navC(s.screen==='home'||s.screen==='site'), navCrewC:navC(s.screen==='crew'),
+      navZineC:navC(s.screen==='zine'), navDocC:navC(s.screen==='handoff'||s.screen==='trials')
+    };
+  }
+}
+</script>
+</body>
+</html>
