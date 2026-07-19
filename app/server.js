@@ -1150,7 +1150,15 @@ async function runAgentStream(patient, checkins, message, onTextDelta) {
     let text;
     if (api) {
       const parts = buildPromptParts(patient, checkins, message, { stream: true });
-      ({ text } = await streamClaudeAPI(parts, { onTextDelta, model: apiModelId(CLAUDE_MODEL) }));
+      try {
+        ({ text } = await streamClaudeAPI(parts, { onTextDelta, model: apiModelId(CLAUDE_MODEL) }));
+      } catch (eApi) {
+        // API unavailable (credits, auth, outage) — fall back to CLI streaming
+        // (billed on the Claude plan) rather than degrading the check-in.
+        console.warn(`[agent] API stream failed (${String(eApi.message).slice(0, 120)}); falling back to CLI streaming`);
+        const prompt = buildPrompt(patient, checkins, message, { stream: true });
+        ({ text } = await spawnClaudeStream(prompt, { onTextDelta }));
+      }
     } else {
       const prompt = buildPrompt(patient, checkins, message, { stream: true });
       ({ text } = await spawnClaudeStream(prompt, { onTextDelta }));
@@ -1168,12 +1176,16 @@ async function runAgentStream(patient, checkins, message, onTextDelta) {
     console.warn(`[agent] streaming attempt failed: ${e1.message}; retrying once non-streaming`);
     try {
       if (api) {
-        const parts = buildPromptParts(patient, checkins, message, { stream: false });
-        const raw = await callClaudeAPIOnce(parts, { model: apiModelId(CLAUDE_MODEL) });
-        const obj = extractJsonObject(raw);
-        const norm = normalizeAgent(obj);
-        if (!norm) throw new Error('agent JSON missing/invalid required keys');
-        return norm;
+        try {
+          const parts = buildPromptParts(patient, checkins, message, { stream: false });
+          const raw = await callClaudeAPIOnce(parts, { model: apiModelId(CLAUDE_MODEL) });
+          const obj = extractJsonObject(raw);
+          const norm = normalizeAgent(obj);
+          if (!norm) throw new Error('agent JSON missing/invalid required keys');
+          return norm;
+        } catch (eApi2) {
+          console.warn(`[agent] API retry failed (${String(eApi2.message).slice(0, 120)}); falling back to CLI`);
+        }
       }
       return await callClaudeOnce(buildPrompt(patient, checkins, message, { stream: false }));
     } catch (e2) {
@@ -1293,14 +1305,19 @@ function generateTrace(patientId, at, patient, priorCheckins, message, agent) {
     return;
   }
   const prompt = buildTracePrompt(patient, priorCheckins, message, agent);
+  const viaCli = () =>
+    spawnClaude(prompt, { model: CLAUDE_TRACE_MODEL, timeoutMs: TRACE_TIMEOUT_MS }).then((stdout) => {
+      const outer = JSON.parse(stdout);
+      const result = outer && typeof outer.result === 'string' ? outer.result : null;
+      if (result == null) throw new Error('claude output missing .result string');
+      return result;
+    });
   const traceText = useApiTransport()
-    ? callClaudeAPIOnce(prompt, { model: apiModelId(CLAUDE_TRACE_MODEL), timeoutMs: TRACE_TIMEOUT_MS })
-    : spawnClaude(prompt, { model: CLAUDE_TRACE_MODEL, timeoutMs: TRACE_TIMEOUT_MS }).then((stdout) => {
-        const outer = JSON.parse(stdout);
-        const result = outer && typeof outer.result === 'string' ? outer.result : null;
-        if (result == null) throw new Error('claude output missing .result string');
-        return result;
-      });
+    ? callClaudeAPIOnce(prompt, { model: apiModelId(CLAUDE_TRACE_MODEL), timeoutMs: TRACE_TIMEOUT_MS }).catch((eApi) => {
+        console.warn(`[trace] API failed (${String(eApi.message).slice(0, 120)}); falling back to CLI`);
+        return viaCli();
+      })
+    : viaCli();
   traceText
     .then((result) => {
       const steps = normalizeTraceSteps(extractJsonObject(result || ''));

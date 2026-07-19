@@ -584,6 +584,127 @@
           }
         ]
       }
+    },
+    {
+      "at": "2026-07-19T01:13:43.434Z",
+      "patient_message": "quick check in, finished the antibiotics today. everything still calm, no new spots",
+      "agent": {
+        "reply": "Everything still calm and finishing the antibiotics without any new spots is exactly what we were hoping for — that's a really good place to be. I'll note that the course is done and things have settled, and I've passed a quick update along to Dr. Cortez's team so your chart stays current. Keep an eye on that thigh spot as it finishes healing, and message me anytime something changes.",
+        "follow_up_questions": [
+          "Has the thigh spot fully closed and stopped draining, or is there still a little tenderness there?",
+          "Are you back to walking comfortably with no soreness in that leg?"
+        ],
+        "record_update": {
+          "pain_0_10": null,
+          "symptoms": [
+            {
+              "name": "inflamed nodule",
+              "location": "left inner thigh",
+              "severity_0_10": null,
+              "status": "improving",
+              "quote": "everything still calm, no new spots"
+            },
+            {
+              "name": "inflamed nodule",
+              "location": "left inframammary fold",
+              "severity_0_10": null,
+              "status": "improving",
+              "quote": "everything still calm"
+            },
+            {
+              "name": "inflamed nodule",
+              "location": "right inframammary fold",
+              "severity_0_10": null,
+              "status": "stable"
+            },
+            {
+              "name": "inflamed nodule",
+              "location": "left axilla",
+              "severity_0_10": null,
+              "status": "stable"
+            },
+            {
+              "name": "inflamed nodule",
+              "location": "right axilla",
+              "severity_0_10": null,
+              "status": "stable"
+            }
+          ],
+          "sites": [
+            "left inner thigh",
+            "left inframammary fold",
+            "right inframammary fold",
+            "left axilla",
+            "right axilla"
+          ],
+          "drainage": "unknown",
+          "new_lesion_count": 0,
+          "systemic": [
+            "fatigue"
+          ],
+          "triggers": [
+            "friction"
+          ],
+          "meds_taken": [
+            "topical clindamycin",
+            "completed 7-day nursing-safe oral antibiotic course"
+          ],
+          "med_adherence": "on_track",
+          "functional_impact": "Reports everything calm with no new lesions after completing the oral antibiotic course; post-drainage left inner thigh site continuing to settle.",
+          "mood": null
+        },
+        "flags": [
+          {
+            "type": "abscess",
+            "severity": "info",
+            "rationale": "Previously drained left inner thigh abscess continues to resolve; patient completed the full nursing-safe oral antibiotic course with no new or worsening symptoms.",
+            "evidence": [
+              "patient: \"finished the antibiotics today\"",
+              "patient: \"everything still calm, no new spots\""
+            ]
+          },
+          {
+            "type": "med_adherence",
+            "severity": "info",
+            "rationale": "Completed the dermatology-prescribed nursing-safe oral antibiotic course as planned; specific agent still not named by patient.",
+            "evidence": [
+              "patient: \"finished the antibiotics today\"",
+              "chart: prior check-in noted 1-week nursing-safe oral antibiotic started by dermatology"
+            ]
+          },
+          {
+            "type": "flare",
+            "severity": "info",
+            "rationale": "Known inframammary and axillary HS sites remain quiet; overall flare well-controlled.",
+            "evidence": [
+              "patient: \"everything still calm, no new spots\""
+            ]
+          }
+        ],
+        "anomalies": [
+          "Left inner thigh remains a site not documented in the chart (chart lists only bilateral axillae and inframammary folds); now resolved/resolving after in-person drainage — worth formally adding to documented sites.",
+          "Name of the completed nursing-safe oral antibiotic still not specified by the patient."
+        ],
+        "advice": [
+          "Keep gently pat-drying and watching the thigh spot as it finishes healing; a little residual firmness as it closes is normal.",
+          "Stick with the soft, breathable nursing bras and prompt changing of damp pads to keep friction off the inframammary folds.",
+          "Message me if any spot flares back up, starts draining again, or you develop a fever, so I can loop in your care team quickly."
+        ],
+        "escalation": "none",
+        "clinician_summary": "27yo ~6mo postpartum, exclusively breastfeeding, HS (Hurley I-II): completed the nursing-safe oral antibiotic course today with the previously drained left inner thigh abscess resolving and known inframammary/axillary sites quiet; no new lesions or systemic signs. Routine update only.",
+        "notifications": [
+          {
+            "to": "Dr. Alana Cortez",
+            "role": "dermatologist",
+            "urgency": "routine",
+            "message": "FYI update: Brianna Holt completed her nursing-safe oral antibiotic course today; the drained left inner thigh abscess is resolving and inframammary/axillary HS sites remain quiet, no new lesions or systemic signs. No action needed now — flagged for the record given the thigh was an undocumented site."
+          }
+        ]
+      },
+      "trace": {
+        "status": "pending",
+        "steps": []
+      }
     }
   ]
 }
